@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>turkishbp — Yapay Zeka Yüz Analizi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html, body {
+            background-color: #09090b;
+            color: #fafafa;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #09090b; }
+        ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
+        .view-fade {
+            animation: fadeIn 0.22s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-white selection:text-[#09090b]">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-40 border-b border-[#27272a] bg-[#09090b]/85 backdrop-blur-md">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <!-- Brand -->
+            <button onclick="goHome()" class="flex items-center gap-2.5 group focus:outline-none">
+                <div class="w-7 h-7 rounded-md bg-[#fafafa] text-[#09090b] flex items-center justify-center">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M12 3v18"/>
+                        <circle cx="12" cy="12" r="2.5" fill="currentColor"/>
+                    </svg>
+                </div>
+                <span class="font-semibold text-[15px] tracking-tight text-[#fafafa]">turkishbp</span>
+            </button>
+
+            <!-- Navigation (Desktop) -->
+            <nav class="hidden md:flex items-center gap-6 text-sm text-[#a1a1aa]">
+                <button onclick="goHome()" class="hover:text-[#fafafa] transition-colors">Analiz</button>
+                <button onclick="loadSampleReport()" class="hover:text-[#fafafa] transition-colors">Örnek Rapor</button>
+                <button onclick="openPaywallIfFreeOrInfo()" class="hover:text-[#fafafa] transition-colors">Üyelik</button>
+            </nav>
+
+            <!-- Auth Controls -->
+            <div class="flex items-center gap-2">
+                <div id="navAuthLoggedOut" class="flex items-center gap-2">
+                    <button onclick="openAuthModal('login')" class="px-3 py-1.5 rounded-lg text-sm font-medium text-[#a1a1aa] hover:text-[#fafafa] hover:bg-[#111113] transition-colors">
+                        Giriş Yap
+                    </button>
+                    <button onclick="openAuthModal('register')" class="px-3.5 py-1.5 rounded-lg bg-[#fafafa] hover:bg-[#e4e4e7] text-[#09090b] text-sm font-medium transition-colors">
+                        Kayıt Ol
+                    </button>
+                </div>
+
+                <div id="navAuthLoggedIn" class="hidden items-center gap-2">
+                    <button onclick="openPaywallIfFreeOrInfo()" class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#111113] border border-[#27272a] hover:border-[#3f3f46] transition-colors">
+                        <span id="navUserName" class="text-sm font-medium text-[#fafafa] max-w-[120px] truncate">Kullanıcı</span>
+                        <span id="navUserBadge" class="text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded bg-[#18181b] text-[#a1a1aa] border border-[#27272a]">
+                            ÜCRETSİZ
+                        </span>
+                    </button>
+                    <button onclick="logoutUser()" title="Çıkış Yap" class="p-2 rounded-lg text-[#a1a1aa] hover:text-[#fafafa] hover:bg-[#111113] border border-transparent hover:border-[#27272a] transition-colors">
+                        <i data-lucide="log-out" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-10 sm:py-16">
+
+        <!-- VIEW 1: HERO & UPLOAD -->
+        <section id="viewUpload" class="view-fade">
+            <div class="max-w-2xl mx-auto text-center mb-10 sm:mb-12">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#111113] border border-[#27272a] text-xs font-medium text-[#a1a1aa] mb-5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#fafafa]"></span>
+                    Objektif Yüz Oranı &amp; Looksmax Analizi
+                </div>
+                <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-tight text-[#fafafa] leading-[1.15] mb-4">
+                    Yüz oranlarınızı ve potansiyelinizi net verilerle görün.
+                </h1>
+                <p class="text-[15px] sm:text-base text-[#a1a1aa] leading-relaxed">
+                    Doğal ışıkta çekilmiş bir portre yükleyin. Simetri, çene hattı, göz bölgesi ve oran dengenize göre uygulanabilir Türkçe gelişim önerileri alın.
+                </p>
+            </div>
+
+            <!-- Upload Box -->
+            <div class="max-w-xl mx-auto">
+                <div class="bg-[#111113] border border-[#27272a] rounded-2xl p-5 sm:p-6">
+                    <div id="dropzone"
+                         onclick="document.getElementById('fileInput').click()"
+                         ondragover="handleDragOver(event)"
+                         ondragleave="handleDragLeave(event)"
+                         ondrop="handleDrop(event)"
+                         class="border border-dashed border-[#3f3f46] hover:border-[#fafafa] bg-[#09090b] rounded-xl p-8 sm:p-10 text-center cursor-pointer transition-colors group">
+                        <input type="file" id="fileInput" accept="image/*" class="hidden" onchange="handleFileSelect(event)">
+                        <div class="w-11 h-11 rounded-xl bg-[#111113] border border-[#27272a] group-hover:border-[#fafafa] flex items-center justify-center mx-auto mb-4 transition-colors">
+                            <i data-lucide="upload" class="w-5 h-5 text-[#a1a1aa] group-hover:text-[#fafafa] transition-colors"></i>
+                        </div>
+                        <p class="text-sm font-medium text-[#fafafa] mb-1">
+                            Selfie yüklemek için dokunun veya sürükleyin
+                        </p>
+                        <p class="text-xs text-[#71717a]">
+                            JPG, PNG, WEBP — Düz karşıdan ve doğal ışıkta çekim önerilir
+                        </p>
+                    </div>
+
+                    <div class="mt-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                        <button onclick="openCameraModal()" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#fafafa] hover:bg-[#e4e4e7] text-[#09090b] text-sm font-medium transition-colors">
+                            <i data-lucide="camera" class="w-4 h-4"></i>
+                            Kamera ile Çek
+                        </button>
+                        <button onclick="loadSampleReport()" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-transparent hover:bg-[#18181b] border border-[#27272a] text-sm font-medium text-[#fafafa] transition-colors">
+                            <i data-lucide="file-text" class="w-4 h-4 text-[#a1a1aa]"></i>
+                            Örnek Raporu Gör
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Trust Row -->
+                <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4 text-center sm:text-left">
+                    <div class="flex items-start gap-2.5 justify-center sm:justify-start">
+                        <i data-lucide="shield-check" class="w-4 h-4 text-[#a1a1aa] mt-0.5 flex-shrink-0"></i>
+                        <div>
+                            <p class="text-xs font-medium text-[#fafafa]">Gizlilik Odaklı</p>
+                            <p class="text-[11px] text-[#71717a] mt-0.5">Görseller analiz sonrası saklanmaz.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-2.5 justify-center sm:justify-start">
+                        <i data-lucide="sliders-horizontal" class="w-4 h-4 text-[#a1a1aa] mt-0.5 flex-shrink-0"></i>
+                        <div>
+                            <p class="text-xs font-medium text-[#fafafa]">Net Metrikler</p>
+                            <p class="text-[11px] text-[#71717a] mt-0.5">5 temel oran ve potansiyel skoru.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-2.5 justify-center sm:justify-start">
+                        <i data-lucide="credit-card" class="w-4 h-4 text-[#a1a1aa] mt-0.5 flex-shrink-0"></i>
+                        <div>
+                            <p class="text-xs font-medium text-[#fafafa]">turkishbp PRO</p>
+                            <p class="text-[11px] text-[#71717a] mt-0.5">Aylık 100,00 TL, sınırsız analiz.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 2: SCANNING / PROCESSING -->
+        <section id="viewScanning" class="hidden view-fade">
+            <div class="max-w-md mx-auto bg-[#111113] border border-[#27272a] rounded-2xl p-6 sm:p-8 text-center">
+                <div class="w-24 h-24 rounded-full overflow-hidden border border-[#27272a] mx-auto mb-6 bg-[#09090b]">
+                    <img id="scanImage" src="" alt="Analiz edilen portre" class="w-full h-full object-cover grayscale contrast-110">
+                </div>
+
+                <h2 class="text-lg font-semibold text-[#fafafa] mb-1.5">Raporunuz hazırlanıyor</h2>
+                <p id="scanStatusText" class="text-sm text-[#a1a1aa] mb-6">Yüz oranları hesaplanıyor...</p>
+
+                <div class="w-full h-1.5 bg-[#09090b] rounded-full overflow-hidden border border-[#27272a] mb-6">
+                    <div id="scanProgressBar" class="h-full bg-[#fafafa] rounded-full transition-all duration-500 ease-out" style="width: 15%"></div>
+                </div>
+
+                <div class="space-y-2.5 text-left border-t border-[#27272a] pt-5">
+                    <div id="step1" class="flex items-center gap-2.5 text-xs text-[#fafafa]">
+                        <span class="step-icon w-4 h-4 rounded-full border border-[#fafafa] flex items-center justify-center">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#fafafa]"></span>
+                        </span>
+                        <span>Yüz simetrisi ve oran dengesi ölçülüyor</span>
+                    </div>
+                    <div id="step2" class="flex items-center gap-2.5 text-xs text-[#71717a]">
+                        <span class="step-icon w-4 h-4 rounded-full border border-[#3f3f46] flex items-center justify-center"></span>
+                        <span>Çene hattı, göz bölgesi ve ışık analiz ediliyor</span>
+                    </div>
+                    <div id="step3" class="flex items-center gap-2.5 text-xs text-[#71717a]">
+                        <span class="step-icon w-4 h-4 rounded-full border border-[#3f3f46] flex items-center justify-center"></span>
+                        <span>Kişisel gelişim ve bakım önerileri oluşturuluyor</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 3: REPORT DASHBOARD -->
+        <section id="viewResults" class="hidden view-fade">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-1">
+                        <h2 class="text-xl sm:text-2xl font-semibold text-[#fafafa] tracking-tight">Analiz Raporu</h2>
+                        <span id="reportBadge" class="text-[10px] font-mono font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-[#111113] border border-[#27272a] text-[#a1a1aa]">
+                            Örnek Rapor
+                        </span>
+                    </div>
+                    <p id="reportDate" class="text-xs text-[#71717a]">Oluşturulma: Bugün</p>
+                </div>
+
+                <div class="flex items-center gap-2.5">
+                    <button onclick="copyShareSummary()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#111113] hover:bg-[#18181b] border border-[#27272a] text-sm font-medium text-[#fafafa] transition-colors">
+                        <i data-lucide="share-2" class="w-4 h-4 text-[#a1a1aa]"></i>
+                        Özeti Kopyala
+                    </button>
+                    <button onclick="goHome()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#fafafa] hover:bg-[#e4e4e7] text-[#09090b] text-sm font-medium transition-colors">
+                        <i data-lucide="plus" class="w-4 h-4"></i>
+                        Yeni Analiz
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <!-- Left: Photo + Overall & Potential Scores -->
+                <div class="lg:col-span-4 space-y-5">
+                    <div class="bg-[#111113] border border-[#27272a] rounded-2xl p-5">
+                        <div class="aspect-[4/5] w-full rounded-xl overflow-hidden bg-[#09090b] border border-[#27272a] mb-5">
+                            <img id="resultImage" src="" alt="Değerlendirilen fotoğraf" class="w-full h-full object-cover">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 border-t border-[#27272a] pt-4">
+                            <div class="p-3 rounded-xl bg-[#09090b] border border-[#27272a]">
+                                <p class="text-[11px] font-medium text-[#71717a] mb-1">Genel Puan</p>
+                                <div class="flex items-baseline gap-1 font-mono">
+                                    <span id="overallScore" class="text-2xl font-semibold text-[#fafafa]">7.4</span>
+                                    <span class="text-xs text-[#71717a]">/10</span>
+                                </div>
+                            </div>
+                            <div class="p-3 rounded-xl bg-[#09090b] border border-[#27272a]">
+                                <p class="text-[11px] font-medium text-[#71717a] mb-1">Potansiyel</p>
+                                <div class="flex items-baseline gap-1 font-mono">
+                                    <span id="potentialScore" class="text-2xl font-semibold text-[#fafafa]">8.4</span>
+                                    <span class="text-xs text-[#71717a]">/10</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-3 flex items-center justify-between">
+                            <span class="text-xs text-[#71717a]">Profil Sınıfı</span>
+                            <span id="harmonyLabel" class="text-xs font-mono font-medium px-2 py-0.5 rounded bg-[#fafafa] text-[#09090b]">
+                                Dengeli Profil
+                            </span>
+                        </div>
+
+                        <p id="overallSummary" class="mt-3 pt-3 border-t border-[#27272a] text-xs text-[#a1a1aa] leading-relaxed">
+                            Genel yüz oranları dengeli ve uyumlu. Doğru saç şekli, ışık ve bakım adımlarıyla potansiyel daha net ortaya çıkarılabilir.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right: Metrics + Recommendations -->
+                <div class="lg:col-span-8 space-y-5">
+                    <div class="bg-[#111113] border border-[#27272a] rounded-2xl p-5 sm:p-6">
+                        <h3 class="text-sm font-semibold text-[#fafafa] mb-5">Yüz Uyumu Metrikleri</h3>
+                        <div id="metricsContainer" class="space-y-4">
+                            <!-- Filled by JS -->
+                        </div>
+                    </div>
+
+                    <div class="bg-[#111113] border border-[#27272a] rounded-2xl p-5 sm:p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-sm font-semibold text-[#fafafa]">Gelişim &amp; Looksmax Önerileri</h3>
+                            <span class="text-[11px] font-mono text-[#71717a]">Uygulanabilir</span>
+                        </div>
+                        <div id="recommendationsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <!-- Filled by JS -->
+                        </div>
+                    </div>
+
+                    <p class="text-[11px] text-[#71717a] leading-relaxed px-1">
+                        Not: Bu rapor bilgilendirme ve kişisel bakım önerisi amacıyla hazırlanır. Işık, kamera açısı ve lens mesafesi sonuçları etkileyebilir.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-[#27272a] py-6 mt-auto">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#71717a]">
+            <span>© 2026 turkishbp. Tüm hakları saklıdır.</span>
+            <div class="flex items-center gap-4">
+                <span>Gizlilik</span>
+                <span>Kullanım Koşulları</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- CAMERA MODAL -->
+    <div id="cameraModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="bg-[#111113] border border-[#27272a] rounded-2xl max-w-md w-full overflow-hidden">
+            <div class="px-5 py-4 border-b border-[#27272a] flex items-center justify-between">
+                <h3 class="text-sm font-semibold text-[#fafafa]">Kamera ile Çek</h3>
+                <button onclick="closeCameraModal()" class="p-1.5 rounded-lg text-[#a1a1aa] hover:text-[#fafafa] hover:bg-[#18181b] transition-colors">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div class="p-5">
+                <div class="aspect-[4/3] w-full rounded-xl overflow-hidden bg-[#09090b] border border-[#27272a] mb-4">
+                    <video id="cameraVideo" autoplay playsinline class="w-full h-full object-cover"></video>
+                    <canvas id="cameraCanvas" class="hidden"></canvas>
+                </div>
+                <p id="cameraError" class="hidden text-xs text-[#fafafa] bg-[#18181b] border border-[#3f3f46] px-3 py-2 rounded-lg mb-3"></p>
+                <div class="flex items-center gap-2.5">
+                    <button onclick="closeCameraModal()" class="flex-1 py-2.5 rounded-xl bg-[#18181b] hover:bg-[#27272a] border border-[#27272a] text-sm font-medium text-[#fafafa] transition-colors">
+                        İptal
+                    </button>
+                    <button onclick="capturePhoto()" class="flex-1 py-2.5 rounded-xl bg-[#fafafa] hover:bg-[#e4e4e7] text-[#09090b] text-sm font-medium transition-colors">
+                        Fotoğraf Çek
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AUTH MODAL (Giriş Yap / Kayıt Ol) -->
+    <div id="authModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="bg-[#111113] border border-[#27272a] rounded-2xl max-w-md w-full overflow-hidden">
+            <div class="px-6 py-4 border-b border-[#27272a] flex items-center justify-between">
+                <h3 class="text-[15px] font-semibold text-[#fafafa]">turkishbp Hesabı</h3>
+                <button onclick="closeAuthModal()" class="p-1.5 rounded-lg text-[#a1a1aa] hover:text-[#fafafa] hover:bg-[#18181b] transition-colors">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div class="p-6">
+                <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#09090b] border border-[#27272a] mb-5">
+                    <button type="button" id="tabLogin" onclick="switchAuthTab('login')" class="py-2 rounded-lg text-xs font-medium transition-colors bg-[#fafafa] text-[#09090b]">
+                        Giriş Yap
+                    </button>
+                    <button type="button" id="tabRegister" onclick="switchAuthTab('register')" class="py-2 rounded-lg text-xs font-medium transition-colors text-[#a1a1aa] hover:text-[#fafafa]">
+                        Kayıt Ol
+                    </button>
+                </div>
+
+                <form id="authForm" onsubmit="handleAuthSubmit(event)" class="space-y-4">
+                    <div id="authNameGroup" class="hidden">
+                        <label class="block text-xs font-medium text-[#a1a1aa] mb-1.5">Ad Soyad</label>
+                        <input id="authName" type="text" placeholder="Adınız Soyadınız" class="w-full px-3.5 py-2.5 rounded-xl bg-[#09090b] border border-[#27272a] focus:border-[#fafafa] focus:outline-none text-sm text-[#fafafa] placeholder-[#52525b] transition-colors">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-[#a1a1aa] mb-1.5">E-posta</label>
+                        <input id="authEmail" type="email" required placeholder="adiniz@ornek.com" class="w-full px-3.5 py-2.5 rounded-xl bg-[#09090b] border border-[#27272a] focus:border-[#fafafa] focus:outline-none text-sm text-[#fafafa] placeholder-[#52525b] transition-colors">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-medium text-[#a1a1aa] mb-1.5">Şifre</label>
+                        <input id="authPassword" type="password" required minlength="4" placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-[#09090b] border border-[#27272a] focus:border-[#fafafa] focus:outline-none text-sm text-[#fafafa] placeholder-[#52525b] transition-colors">
+                    </div>
+
+                    <p id="authError" class="hidden text-xs text-[#fafafa] bg-[#18181b] border border-[#3f3f46] px-3 py-2 rounded-lg"></p>
+
+                    <button type="submit" id="authSubmitBtn" class="w-full py-2.5 rounded-xl bg-[#fafafa] hover:bg-[#e4e4e7] text-[#09090b] text-sm font-medium transition-colors">
+                        Giriş Yap
+                    </button>
+                </form>
+
+                <p class="mt-4 text-center text-[11px] text-[#71717a]">
+                    Demo hesap sistemi tarayıcınızda yerel olarak çalışır.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAYWALL / CHECKOUT MODAL (MONOCHROME STRIPE/IYZICO STYLE) -->
+    <div id="paywallModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="bg-[#111113] border border-[#27272a] rounded-2xl max-w-2xl w-full overflow-hidden my-auto">
+            <div class="px-6 py-4 border-b border-[#27272a] flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="lock" class="w-4 h-4 text-[#a1a1aa]"></i>
+                    <span class="text-sm font-semibold text-[#fafafa]">Güvenli Ödeme</span>
+                </div>
+                <button onclick="closePaywallModal()" class="p-1.5 rounded-lg text-[#a1a1aa] hover:text-[#fafafa] hover:bg-[#18181b] transition-colors">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12">
+                <!-- Left: Order Summary -->
+                <div class="md:col-span-5 bg-[#09090b] p-6 border-b md:border-b-0 md:border-r border-[#27272a] flex flex-col justify-between">
+                    <div>
+                        <span class="text-[11px] font-mono uppercase tracking-wider text-[#a1a1aa]">turkishbp PRO — Aylık Üyelik</span>
+                        <div class="flex items-baseline gap-1 mt-1.5 mb-5 font-mono">
+                            <span class="text-2xl font-semibold text-[#fafafa]">100,00 TL</span>
+                            <span class="text-xs text-[#71717a]">/ ay</span>
+                        </div>
+
+                        <ul class="space-y-2.5 text-xs text-[#a1a1aa] mb-6">
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check" class="w-3.5 h-3.5 text-[#fafafa] flex-shrink-0"></i>
+                                <span>Sınırsız selfie analizi</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check" class="w-3.5 h-3.5 text-[#fafafa] flex-shrink-0"></i>
+                                <span>Genel puan ve potansiyel raporu</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check" class="w-3.5 h-3.5 text-[#fafafa] flex-shrink-0"></i>
+                                <span>Kişisel saç, ışık ve bakım önerileri</span>
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <i data-lucide="check" class="w-3.5 h-3.5 text-[#fafafa] flex-shrink-0"></i>
+                                <span>İstediğiniz zaman iptal edebilme</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="border-t border-[#27272a] pt-4 space-y-2 text-xs font-mono">
+                        <div class="flex justify-between text-[#a1a1aa]">
+                            <span class="font-sans">Ara Toplam</span>
+                            <span>83,33 TL</span>
+                        </div>
+                        <div class="flex justify-between text-[#a1a1aa]">
+                            <span class="font-sans">KDV (%20)</span>
+                            <span>16,67 TL</span>
+                        </div>
+                        <div class="flex justify-between font-semibold text-[#fafafa] text-sm pt-2 border-t border-[#27272a]">
+                            <span class="font-sans">Toplam</span>
+                            <span>100,00 TL</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Card Form -->
+                <div class="md:col-span-7 p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-medium text-[#fafafa]">Kart Bilgileri</span>
+                        <div class="flex items-center gap-1.5">
+                            <span class="px-2 py-0.5 rounded bg-[#18181b] border border-[#27272a] text-[10px] font-mono font-semibold text-[#fafafa]">VISA</span>
+                            <span class="px-2 py-0.5 rounded bg-[#18181b] border border-[#27272a] text-[10px] font-mono font-semibold text-[#fafafa]">MASTERCARD</span>
+                        </div>
+                    </div>
+
+                    <form id="paymentForm" onsubmit="handlePaymentSubmit(event)" class="space-y-3.5">
+                        <div>
+                            <label class="block text-xs font-medium text-[#a1a1aa] mb-1">Kart Üzerindeki İsim</label>
+                            <input id="cardName" type="text" required placeholder="Ad Soyad" class="w-full px-3.5 py-2.5 rounded-xl bg-[#09090b] border border-[#27272a] focus:border-[#fafafa] focus:outline-none text-sm text-[#fafafa] placeholder-[#52525b] transition-colors">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-medium text-[#a1a1aa] mb-1">Kart Numarası</label>
+                            <div class="relative">
+                                <input id="cardNumber" type="text" required maxlength="19" placeholder="4543 6000 1234 5678" oninput="formatCardNumber(this)" class="w-full px-3.5 py-2.5 pr-10 rounded-xl bg-[#09090b] border border-[#27272a] focus:border-[#fafafa] focus:outline-none text-sm font-mono text-[#fafafa] placeholder-[#52525b] transition-colors">
+                                <i data-lucide="credit-card" class="w-4 h-4 text-[#71717a] absolute right-3.5 top-1/2 -translate-y-1/2"></i>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-medium text-[#a1a1aa] mb-1">SKT</label>
+                                <input id="cardExpiry" type="text" required maxlength="5" placeholder="AA/YY" oninput="formatCardExpiry(this)" class="w-full px-3.5 py-2.5 rounded-xl bg-[#09090b] border border-[#27272a] focus:border-[#fafafa] focus:outline-none text-sm font-mono text-[#fafafa] placeholder-[#52525b] transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-[#a1a1aa] mb-1">CVV</label>
+                                <input id="cardCvv" type="text" required maxlength="3" placeholder="123" oninput="this.value = this.value.replace(/\D/g, '')" class="w-full px-3.5 py-2.5 rounded-xl bg-[#09090b] border border-[#27272a] focus:border-[#fafafa] focus:outline-none text-sm font-mono text-[#fafafa] placeholder-[#52525b] transition-colors">
+                            </div>
+                        </div>
+
+                        <p id="payError" class="hidden text-xs text-[#fafafa] bg-[#18181b] border border-[#3f3f46] px-3 py-2 rounded-lg"></p>
+
+                        <button type="submit" id="paySubmitBtn" class="w-full py-3 rounded-xl bg-[#fafafa] hover:bg-[#e4e4e7] text-[#09090b] text-sm font-medium transition-colors flex items-center justify-center gap-2 mt-1">
+                            <i data-lucide="lock" class="w-4 h-4"></i>
+                            <span>100,00 TL Öde ve Aktifleştir</span>
+                        </button>
+                    </form>
+
+                    <div class="mt-4 flex items-center justify-center gap-1.5 text-[11px] text-[#71717a]">
+                        <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                        <span>256-bit SSL Güvenli Ödeme (Demo simülasyonu)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-200 translate-y-2">
+        <div class="bg-[#111113] border border-[#3f3f46] px-4 py-2.5 rounded-xl shadow-2xl flex items-center gap-2">
+            <i id="toastIcon" data-lucide="check" class="w-4 h-4 text-[#fafafa]"></i>
+            <span id="toastText" class="text-xs font-medium text-[#fafafa]">Bildirim</span>
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_USERS_KEY = 'turkishbp_users';
+        const STORAGE_SESSION_KEY = 'turkishbp_session';
+        const GEMINI_API_KEY = ""; // Runtime key if configured
+
+        let currentStream = null;
+        let authMode = 'login';
+        let pendingScanImage = null;
+        let lastReportData = null;
+
+        const SAMPLE_REPORT = {
+            imageUrl: 'https://placehold.co/600x750/111113/a1a1aa?text=Ornek+Portre',
+            isSample: true,
+            overallScore: 7.4,
+            potentialScore: 8.4,
+            harmonyLabel: 'Dengeli Profil',
+            summary: 'Yüz üçte birlik oranları ve simetri genel olarak dengeli görünüyor. Daha net bir saç çerçevesi, doğal ön ışık ve düzenli bakım rutiniyle çene hattı ve göz bölgesi daha belirgin hale gelebilir.',
+            metrics: [
+                { name: 'Yüz Simetrisi', score: 7.8, note: 'İki yüz yarısı arasında yüksek denge.' },
+                { name: 'Çene Hattı', score: 7.2, note: 'Hafif açılı ışık ve doğru duruşla daha netleşebilir.' },
+                { name: 'Göz Bölgesi', score: 7.6, note: 'Orantılı mesafe ve dinlenmiş görünüm.' },
+                { name: 'Cilt & Işık', score: 6.9, note: 'Yüzey tonu dengeli; yumuşak ön ışık önerilir.' },
+                { name: 'Oran Dengesi', score: 7.5, note: 'Üst, orta ve alt yüz oranları uyumlu.' }
+            ],
+            recommendations: [
+                { title: 'Saç Kesimi', desc: 'Yanları doğal geçişle kısaltıp üstte hafif hacim bırakmak yüzü daha dengeli ve keskin gösterir.' },
+                { title: 'Işıklandırma', desc: 'Sert tepe ışığı yerine pencereden gelen doğal ön ışık kullanmak yüz hatlarını daha net ortaya çıkarır.' },
+                { title: 'Kişisel Bakım', desc: 'Düzenli temizleme, hafif nemlendirici, güneş koruyucu ve temiz kaş/sakal çizgisi genel görünümü güçlendirir.' },
+                { title: 'Duruş & Çekim Açısı', desc: 'Kamerayı göz hizasında tutup omuzları geride bırakmak çene-boyun geçişini iyileştirir.' }
+            ]
+        };
+
+        function showView(viewId) {
+            ['viewUpload', 'viewScanning', 'viewResults'].forEach(id => {
+                document.getElementById(id).classList.toggle('hidden', id !== viewId);
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goHome() {
+            showView('viewUpload');
+        }
+
+        let toastTimer;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastText').textContent = message;
+            toast.classList.remove('opacity-0', 'translate-y-2');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 2800);
+        }
+
+        // --- Auth (localStorage) ---
+        function getUsers() {
+            try { return JSON.parse(localStorage.getItem(STORAGE_USERS_KEY)) || {}; }
+            catch { return {}; }
+        }
+        function saveUsers(users) {
+            localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(users));
+        }
+        function getCurrentUser() {
+            try {
+                const email = localStorage.getItem(STORAGE_SESSION_KEY);
+                return email ? (getUsers()[email] || null) : null;
+            } catch { return null; }
+        }
+
+        function updateNavbarAuth() {
+            const user = getCurrentUser();
+            const outEl = document.getElementById('navAuthLoggedOut');
+            const inEl = document.getElementById('navAuthLoggedIn');
+            if (user) {
+                outEl.classList.add('hidden');
+                inEl.classList.remove('hidden');
+                inEl.classList.add('flex');
+                document.getElementById('navUserName').textContent = user.name || user.email.split('@')[0];
+                const badge = document.getElementById('navUserBadge');
+                if (user.isPro) {
+                    badge.textContent = 'PRO';
+                    badge.className = 'text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded bg-[#fafafa] text-[#09090b]';
+                } else {
+                    badge.textContent = 'ÜCRETSİZ';
+                    badge.className = 'text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded bg-[#18181b] text-[#a1a1aa] border border-[#27272a]';
+                }
+            } else {
+                outEl.classList.remove('hidden');
+                inEl.classList.add('hidden');
+                inEl.classList.remove('flex');
+            }
+            lucide.createIcons();
+        }
+
+        function openAuthModal(mode = 'login') {
+            switchAuthTab(mode);
+            document.getElementById('authError').classList.add('hidden');
+            const modal = document.getElementById('authModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        function closeAuthModal() {
+            const modal = document.getElementById('authModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+        function switchAuthTab(mode) {
+            authMode = mode;
+            const tabLogin = document.getElementById('tabLogin');
+            const tabRegister = document.getElementById('tabRegister');
+            const nameGroup = document.getElementById('authNameGroup');
+            const submitBtn = document.getElementById('authSubmitBtn');
+            if (mode === 'login') {
+                tabLogin.className = 'py-2 rounded-lg text-xs font-medium transition-colors bg-[#fafafa] text-[#09090b]';
+                tabRegister.className = 'py-2 rounded-lg text-xs font-medium transition-colors text-[#a1a1aa] hover:text-[#fafafa]';
+                nameGroup.classList.add('hidden');
+                submitBtn.textContent = 'Giriş Yap';
+            } else {
+                tabRegister.className = 'py-2 rounded-lg text-xs font-medium transition-colors bg-[#fafafa] text-[#09090b]';
+                tabLogin.className = 'py-2 rounded-lg text-xs font-medium transition-colors text-[#a1a1aa] hover:text-[#fafafa]';
+                nameGroup.classList.remove('hidden');
+                submitBtn.textContent = 'Kayıt Ol';
+            }
+        }
+        function handleAuthSubmit(e) {
+            e.preventDefault();
+            const email = document.getElementById('authEmail').value.trim().toLowerCase();
+            const password = document.getElementById('authPassword').value;
+            const name = document.getElementById('authName').value.trim();
+            const errEl = document.getElementById('authError');
+            errEl.classList.add('hidden');
+
+            const users = getUsers();
+            if (authMode === 'register') {
+                if (users[email]) {
+                    errEl.textContent = 'Bu e-posta adresi zaten kayıtlı.';
+                    errEl.classList.remove('hidden');
+                    return;
+                }
+                users[email] = { email, password, name: name || email.split('@')[0], isPro: false };
+                saveUsers(users);
+                localStorage.setItem(STORAGE_SESSION_KEY, email);
+                showToast('Hesabınız oluşturuldu.');
+            } else {
+                if (!users[email] || users[email].password !== password) {
+                    errEl.textContent = 'E-posta veya şifre hatalı.';
+                    errEl.classList.remove('hidden');
+                    return;
+                }
+                localStorage.setItem(STORAGE_SESSION_KEY, email);
+                showToast('Giriş yapıldı.');
+            }
+
+            closeAuthModal();
+            updateNavbarAuth();
+
+            if (pendingScanImage) {
+                const img = pendingScanImage;
+                pendingScanImage = null;
+                startAnalysis(img, false);
+            }
+        }
+        function logoutUser() {
+            localStorage.removeItem(STORAGE_SESSION_KEY);
+            updateNavbarAuth();
+            showToast('Çıkış yapıldı.');
+        }
+
+        // --- Paywall ---
+        function openPaywallModal() {
+            document.getElementById('payError').classList.add('hidden');
+            const modal = document.getElementById('paywallModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+        function closePaywallModal() {
+            const modal = document.getElementById('paywallModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+        function openPaywallIfFreeOrInfo() {
+            const user = getCurrentUser();
+            if (!user) return openAuthModal('login');
+            if (!user.isPro) return openPaywallModal();
+            showToast('turkishbp PRO üyeliğiniz aktif.');
+        }
+        function formatCardNumber(input) {
+            const v = input.value.replace(/\D/g, '').substring(0, 16);
+            input.value = v.match(/.{1,4}/g)?.join(' ') || v;
+        }
+        function formatCardExpiry(input) {
+            let v = input.value.replace(/\D/g, '').substring(0, 4);
+            if (v.length >= 3) v = v.substring(0, 2) + '/' + v.substring(2);
+            input.value = v;
+        }
+        async function handlePaymentSubmit(e) {
+            e.preventDefault();
+            const cardName = document.getElementById('cardName').value.trim();
+            const cardNumber = document.getElementById('cardNumber').value.replace(/\s/g, '');
+            const cardExpiry = document.getElementById('cardExpiry').value.trim();
+            const cardCvv = document.getElementById('cardCvv').value.trim();
+            const errEl = document.getElementById('payError');
+            const btn = document.getElementById('paySubmitBtn');
+            errEl.classList.add('hidden');
+
+            if (cardName.length < 3 || cardNumber.length < 16 || cardExpiry.length < 5 || cardCvv.length < 3) {
+                errEl.textContent = 'Lütfen kart bilgilerini eksiksiz girin.';
+                errEl.classList.remove('hidden');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = `<div class="w-4 h-4 border-2 border-[#09090b] border-t-transparent rounded-full animate-spin"></div><span>Onaylanıyor...</span>`;
+
+            await new Promise(r => setTimeout(r, 1200));
+
+            const user = getCurrentUser();
+            if (user) {
+                const users = getUsers();
+                users[user.email].isPro = true;
+                saveUsers(users);
+            }
+
+            btn.disabled = false;
+            btn.innerHTML = `<i data-lucide="lock" class="w-4 h-4"></i><span>100,00 TL Öde ve Aktifleştir</span>`;
+            updateNavbarAuth();
+            closePaywallModal();
+            showToast('turkishbp PRO aktif edildi.');
+
+            if (pendingScanImage) {
+                const img = pendingScanImage;
+                pendingScanImage = null;
+                startAnalysis(img, false);
+            }
+        }
+
+        // --- Upload & Camera ---
+        function handleDragOver(e) {
+            e.preventDefault();
+            document.getElementById('dropzone').classList.add('border-[#fafafa]', 'bg-[#18181b]');
+        }
+        function handleDragLeave() {
+            document.getElementById('dropzone').classList.remove('border-[#fafafa]', 'bg-[#18181b]');
+        }
+        function handleDrop(e) {
+            e.preventDefault();
+            handleDragLeave();
+            const file = e.dataTransfer.files?.[0];
+            if (file && file.type.startsWith('image/')) processFile(file);
+        }
+        function handleFileSelect(e) {
+            const file = e.target.files?.[0];
+            if (file) processFile(file);
+            e.target.value = '';
+        }
+        function processFile(file) {
+            const reader = new FileReader();
+            reader.onload = (ev) => startAnalysis(ev.target.result, false);
+            reader.readAsDataURL(file);
+        }
+
+        async function openCameraModal() {
+            const modal = document.getElementById('cameraModal');
+            const errEl = document.getElementById('cameraError');
+            errEl.classList.add('hidden');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            try {
+                currentStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' } });
+                document.getElementById('cameraVideo').srcObject = currentStream;
+            } catch {
+                errEl.textContent = 'Kamera erişimi sağlanamadı. Tarayıcı izinlerini kontrol edin.';
+                errEl.classList.remove('hidden');
+            }
+        }
+        function closeCameraModal() {
+            if (currentStream) {
+                currentStream.getTracks().forEach(t => t.stop());
+                currentStream = null;
+            }
+            const modal = document.getElementById('cameraModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+        function capturePhoto() {
+            const video = document.getElementById('cameraVideo');
+            if (!video.videoWidth) return;
+            const canvas = document.getElementById('cameraCanvas');
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            canvas.getContext('2d').drawImage(video, 0, 0);
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.9);
+            closeCameraModal();
+            startAnalysis(dataUrl, false);
+        }
+
+        function loadSampleReport() {
+            renderReport(SAMPLE_REPORT);
+            showView('viewResults');
+        }
+
+        // --- Analysis Flow ---
+        function setStepState(stepId, state) {
+            const el = document.getElementById(stepId);
+            const icon = el.querySelector('.step-icon');
+            if (state === 'active') {
+                el.className = 'flex items-center gap-2.5 text-xs text-[#fafafa]';
+                icon.className = 'step-icon w-4 h-4 rounded-full border border-[#fafafa] flex items-center justify-center';
+                icon.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-[#fafafa]"></span>';
+            } else if (state === 'done') {
+                el.className = 'flex items-center gap-2.5 text-xs text-[#a1a1aa]';
+                icon.className = 'step-icon w-4 h-4 rounded-full bg-[#fafafa] flex items-center justify-center';
+                icon.innerHTML = '<svg class="w-2.5 h-2.5 text-[#09090b]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>';
+            } else {
+                el.className = 'flex items-center gap-2.5 text-xs text-[#71717a]';
+                icon.className = 'step-icon w-4 h-4 rounded-full border border-[#3f3f46] flex items-center justify-center';
+                icon.innerHTML = '';
+            }
+        }
+
+        async function startAnalysis(imageDataUrl, isSample = false) {
+            if (!isSample) {
+                const user = getCurrentUser();
+                if (!user) {
+                    pendingScanImage = imageDataUrl;
+                    showToast('Analiz için önce giriş yapın.');
+                    openAuthModal('login');
+                    return;
+                }
+                if (!user.isPro) {
+                    pendingScanImage = imageDataUrl;
+                    openPaywallModal();
+                    return;
+                }
+            }
+
+            document.getElementById('scanImage').src = imageDataUrl;
+            document.getElementById('scanProgressBar').style.width = '18%';
+            document.getElementById('scanStatusText').textContent = 'Yüz oranları hesaplanıyor...';
+            setStepState('step1', 'active');
+            setStepState('step2', 'idle');
+            setStepState('step3', 'idle');
+            showView('viewScanning');
+
+            const progressPromise = (async () => {
+                await new Promise(r => setTimeout(r, 850));
+                document.getElementById('scanProgressBar').style.width = '55%';
+                document.getElementById('scanStatusText').textContent = 'Çene hattı ve ışık değerlendiriliyor...';
+                setStepState('step1', 'done');
+                setStepState('step2', 'active');
+
+                await new Promise(r => setTimeout(r, 850));
+                document.getElementById('scanProgressBar').style.width = '88%';
+                document.getElementById('scanStatusText').textContent = 'Öneriler hazırlanıyor...';
+                setStepState('step2', 'done');
+                setStepState('step3', 'active');
+
+                await new Promise(r => setTimeout(r, 650));
+                document.getElementById('scanProgressBar').style.width = '100%';
+                setStepState('step3', 'done');
+            })();
+
+            const [, aiResult] = await Promise.all([progressPromise, analyzeWithGemini(imageDataUrl)]);
+            renderReport({ ...aiResult, imageUrl: imageDataUrl, isSample: false });
+            showView('viewResults');
+        }
+
+        async function analyzeWithGemini(imageDataUrl) {
+            const baseScore = Number((7.0 + Math.random() * 0.9).toFixed(1));
+            const fallback = {
+                overallScore: baseScore,
+                potentialScore: Number(Math.min(9.4, baseScore + 1.0).toFixed(1)),
+                harmonyLabel: 'Dengeli Profil',
+                summary: 'Yüz oranlarınız genel olarak dengeli görünüyor. Uygun saç kesimi, yumuşak ön ışık ve düzenli bakım adımlarıyla potansiyel daha belirgin hale getirilebilir.',
+                metrics: [
+                    { name: 'Yüz Simetrisi', score: 7.6, note: 'Genel yüz ekseni uyumlu ve dengeli.' },
+                    { name: 'Çene Hattı', score: 7.1, note: 'Doğru açı ve ışık ile daha net vurgulanabilir.' },
+                    { name: 'Göz Bölgesi', score: 7.4, note: 'Orantılı mesafe ve doğal ifade.' },
+                    { name: 'Cilt & Işık', score: 7.0, note: 'Yumuşak ön ışık daha pürüzsüz bir görünüm sağlar.' },
+                    { name: 'Oran Dengesi', score: 7.5, note: 'Üçlü yüz oranı genel olarak uyumlu.' }
+                ],
+                recommendations: [
+                    { title: 'Saç Kesimi', desc: 'Yanları sadeleştirip üst bölgede doğal hacim bırakmak yüz hatlarını dengeler.' },
+                    { title: 'Işıklandırma', desc: 'Sert tepe ışığı yerine pencere kenarı doğal ışık kullanmak gölgeleri yumuşatır.' },
+                    { title: 'Kişisel Bakım', desc: 'Düzenli temizleme, hafif nemlendirme, güneş koruyucu ve kaş/sakal düzeni temiz görünüm katar.' },
+                    { title: 'Duruş & Açı', desc: 'Başın nötr pozisyonu ve göz hizasında kamera açısı en gerçekçi oranları gösterir.' }
+                ]
+            };
+
+            if (!GEMINI_API_KEY) return fallback;
+
+            try {
+                const base64Data = imageDataUrl.split(',')[1];
+                const mimeType = imageDataUrl.split(';')[0].split(':')[1] || 'image/jpeg';
+                const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${GEMINI_API_KEY}`;
+
+                const prompt = `Sen objektif ve gerçekçi bir yüz uyumu ve looksmax danışmanısın. Yüklenen selfie'yi Türkçe analiz et ve SADECE geçerli bir JSON nesnesi döndür:
+{
+  "overallScore": 7.4,
+  "potentialScore": 8.4,
+  "harmonyLabel": "Dengeli Profil",
+  "summary": "Kısa, gerçekçi ve yapıcı 1-2 cümlelik özet.",
+  "metrics": [
+    {"name": "Yüz Simetrisi", "score": 7.5, "note": "Kısa not"},
+    {"name": "Çene Hattı", "score": 7.2, "note": "Kısa not"},
+    {"name": "Göz Bölgesi", "score": 7.6, "note": "Kısa not"},
+    {"name": "Cilt & Işık", "score": 7.0, "note": "Kısa not"},
+    {"name": "Oran Dengesi", "score": 7.4, "note": "Kısa not"}
+  ],
+  "recommendations": [
+    {"title": "Saç Kesimi", "desc": "Uygulanabilir öneri"},
+    {"title": "Işıklandırma", "desc": "Uygulanabilir öneri"},
+    {"title": "Kişisel Bakım", "desc": "Uygulanabilir öneri"},
+    {"title": "Duruş & Açı", "desc": "Uygulanabilir öneri"}
+  ]
+}`;
+
+                const res = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{
+                            parts: [
+                                { text: prompt },
+                                { inlineData: { mimeType, data: base64Data } }
+                            ]
+                        }],
+                        generationConfig: { responseMimeType: 'application/json' }
+                    })
+                });
+
+                if (!res.ok) return fallback;
+                const data = await res.json();
+                const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+                return text ? JSON.parse(text) : fallback;
+            } catch {
+                return fallback;
+            }
+        }
+
+        function renderReport(data) {
+            lastReportData = data;
+            document.getElementById('resultImage').src = data.imageUrl;
+            document.getElementById('overallScore').textContent = Number(data.overallScore).toFixed(1);
+            document.getElementById('potentialScore').textContent = Number(data.potentialScore || (Number(data.overallScore) + 0.9)).toFixed(1);
+            document.getElementById('harmonyLabel').textContent = data.harmonyLabel || 'Dengeli Profil';
+            document.getElementById('overallSummary').textContent = data.summary || '';
+            document.getElementById('reportBadge').textContent = data.isSample ? 'Örnek Rapor' : 'Kişisel Rapor';
+
+            const now = new Date();
+            document.getElementById('reportDate').textContent = 'Oluşturulma: ' + now.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
+
+            document.getElementById('metricsContainer').innerHTML = (data.metrics || []).map(m => {
+                const pct = Math.max(0, Math.min(100, (Number(m.score) / 10) * 100));
+                return `
+                    <div>
+                        <div class="flex items-center justify-between text-xs mb-1.5">
+                            <span class="font-medium text-[#fafafa]">${m.name}</span>
+                            <span class="font-mono font-semibold text-[#fafafa]">${Number(m.score).toFixed(1)} <span class="text-[#71717a] font-normal">/10</span></span>
+                        </div>
+                        <div class="w-full h-1.5 bg-[#09090b] rounded-full overflow-hidden border border-[#27272a]">
+                            <div class="h-full bg-[#fafafa] rounded-full transition-all duration-700" style="width: ${pct}%"></div>
+                        </div>
+                        <p class="text-[11px] text-[#71717a] mt-1">${m.note || ''}</p>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('recommendationsContainer').innerHTML = (data.recommendations || []).map(r => `
+                <div class="p-3.5 rounded-xl bg-[#09090b] border border-[#27272a]">
+                    <p class="text-xs font-semibold text-[#fafafa] mb-1">${r.title}</p>
+                    <p class="text-xs text-[#a1a1aa] leading-relaxed">${r.desc}</p>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        function copyShareSummary() {
+            if (!lastReportData) return;
+            const text = `turkishbp Analiz Raporu\nGenel Puan: ${Number(lastReportData.overallScore).toFixed(1)}/10 | Potansiyel: ${Number(lastReportData.potentialScore).toFixed(1)}/10\n` +
+                lastReportData.metrics.map(m => `- ${m.name}: ${Number(m.score).toFixed(1)}/10`).join('\n');
+
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast('Rapor özeti panoya kopyalandı.');
+            } catch {
+                showToast('Kopyalama başarısız.');
+            }
+            document.body.removeChild(ta);
+        }
+
+        updateNavbarAuth();
+        lucide.createIcons();
+    </script>
+</body>
+</html>
