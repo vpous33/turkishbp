@@ -1595,12 +1595,11 @@
       function sampleDataUrlSignature(dataUrl) {
         if (!dataUrl) return 'none';
         const len = dataUrl.length;
-        const slices = [];
-        const step = Math.max(1, Math.floor(len / 8));
-        for (let i = 0; i < 8; i++) {
-          const start = Math.min(len - 1, i * step);
-          slices.push(dataUrl.slice(start, start + 48));
-        }
+        const ratios = [0.15, 0.35, 0.55, 0.75, 0.90];
+        const slices = ratios.map((ratio) => {
+          const start = Math.max(0, Math.min(len - 1, Math.floor(len * ratio)));
+          return dataUrl.slice(start, start + 64);
+        });
         return len + '|' + slices.join('|');
       }
 
@@ -1609,7 +1608,12 @@
         const seed = fnv1aHash(signature);
         const rand = mulberry32(seed);
 
-        const roll = rand();
+        // Warm up PRNG to ensure uniform distribution across [0, 1)
+        rand();
+        rand();
+        rand();
+
+        const r = rand();
         let psl = 5.0;
         let tier = 'MTN';
         let tierDesc = 'Mid-Tier Normie';
@@ -1617,62 +1621,8 @@
         let flaws = [];
         let strengths = [];
 
-        if (roll < 0.60) {
-          // 60% MTN: 4.8 – 5.5 PSL
-          psl = 4.8 + rand() * 0.7;
-          tier = 'MTN';
-          tierDesc = 'Mid-Tier Normie';
-          summary = 'Genel yüz oranların toplum ortalamasında dengeli bir dağılıma sahip; belirgin bir yapısal kopukluk bulunmuyor. Mevcut kemik çerçevesini gölgeleyen en büyük etken hafif orta yüz ödemi, yumuşak doku kalınlığı ve çene altı netliğinin düşük kalması. Vücut yağ oranını kademeli olarak %10–12 bandına çekmek, sodyum/su dengesini oturtmak ve yüz şekline uygun hacimli bir saç kesimiyle kaş çerçevesini güçlendirmek seni çok net şekilde HTN bandına taşıyabilir.';
-          flaws = [
-            'Orta yüz ve yanak hattında hafif ödem / yumuşak doku dolgunluğu',
-            'Gonial açı ve çene köşesi netliğinin düşük ışıkta yumuşak kalması',
-            'Göz altı kontrastı ve kaş yoğunluğunda geliştirilebilir alan',
-            'Yan profilde baş-boyun postür hizalamasına bağlı çene altı yumuşaklık'
-          ];
-          strengths = [
-            'Dengeli dikey yüz üçlüleri ve kabul edilebilir bilateral simetri ekseni',
-            'Uyumlu göz-kaş mesafesi ve orantılı burun-dudak geçişi',
-            'Softmaxx rutinlerine (yağ oranı, ödem, saç) çok hızlı yanıt veren temel yapı',
-            'Belirgin yapısal asimetri olmadan temiz geliştirilebilir çerçeve'
-          ];
-        } else if (roll < 0.80) {
-          // 20% LTN: 4.1 – 4.7 PSL
-          psl = 4.1 + rand() * 0.6;
-          tier = 'LTN';
-          tierDesc = 'Low-Tier Normie';
-          summary = 'Mevcut fotoğraf verilerine göre alt yüz netliği, çene projeksiyonu ve göz çevresi kontrastı gelişime açık görünüyor. Özellikle yumuşak doku fazlalığı, düzensiz uyku veya sodyum ağırlıklı beslenme yüzün kemik hatlarını olduğundan daha yumuşak gösterebiliyor. İlk 60–90 günde vücut yağ oranını düşürmeye, düzenli cilt/göz altı bakımına, postür düzeltmeye (mewing & chin tuck) ve doğru saç çerçevelemesine odaklanmak en yüksek görsel sıçramayı sağlayacaktır.';
-          flaws = [
-            'Çene ucu projeksiyonu ve gonial açı belirginliğinde zayıflık',
-            'Yüz ödemi ve alt yüz/gıdı bölgesinde yumuşak doku birikimi',
-            'Göz çevresi kontrastı ve kaş çerçevesinin silik kalması',
-            'Kamera/ışık açısında orta yüzün olduğundan daha uzun algılanması'
-          ];
-          strengths = [
-            'Doğru saç kesimi ve kaş çerçevesiyle anında toparlanabilen üst yüz',
-            'Yağ oranı ve ödem kontrolünden en yüksek oransal kazanım potansiyeli',
-            'Postür ve çene-boyun hizalamasıyla yan profilde hızlı iyileşme alanı',
-            'Temiz cilt ve bakım rutiniyle algıyı belirgin yukarı çekme imkânı'
-          ];
-        } else if (roll < 0.90) {
-          // 10% HTN: 5.6 – 6.2 PSL
-          psl = 5.6 + rand() * 0.6;
-          tier = 'HTN';
-          tierDesc = 'High-Tier Normie';
-          summary = 'Ortalama üzeri kemik yapısı, iyi bir yüz uyumu (harmony) ve dengeli yüz üçlülerine sahipsin. Elmacık kemiği desteği ve çene çerçevesi çoğu açıdan temiz okunuyor; puanı daha yukarı taşımanın yolu mikro detayları optimize etmekten geçiyor. Düşük ödem seviyesini korumak, uyku kalitesiyle göz altı yorgunluğunu sıfırlamak ve omuz/boyun çerçevesini (frame) güçlendirmek bu avantajı çok daha keskin hale getirecektir.';
-          flaws = [
-            'Yorgunluk veya uykusuzluk kaynaklı minimal göz altı gölgesi',
-            'Yan profilde hafif baş-boyun postür kayması',
-            'Bazı açılarda çene köşesi netliğini azaltan hafif ödem',
-            'Saç/kaş bakım döngüsünün düzenli tutulması gereksinimi'
-          ];
-          strengths = [
-            'Güçlü genel yüz uyumu (harmony) ve temiz bilateral simetri',
-            'Ortalama üzeri elmacık kemiği desteği ve belirgin çene dengesi',
-            'Uyumlu orta yüz oranı ve dengeli FWHR',
-            'Düşük yağ oranıyla doğrudan keskinleşen yüksek kaliteli kemik çerçevesi'
-          ];
-        } else if (roll < 0.95) {
-          // 5% Sub5: 3.6 – 4.0 PSL
+        if (r < 0.05) {
+          // 5% Sub5: 3.6 – 4.0 PSL (very rare)
           psl = 3.6 + rand() * 0.4;
           tier = 'Sub5';
           tierDesc = 'Gelişim Öncelikli';
@@ -1689,11 +1639,65 @@
             'Postür düzeltmeyle anında iyileşebilen boyun-çene açısı',
             'Disiplinli rutinle temel oranların üst banda taşınabilmesi'
           ];
+        } else if (r < 0.35) {
+          // 30% LTN: 4.1 – 4.7 PSL
+          psl = 4.1 + rand() * 0.6;
+          tier = 'LTN';
+          tierDesc = 'Low-Tier Normie';
+          summary = 'Mevcut fotoğraf verilerine göre alt yüz netliği, çene projeksiyonu ve göz çevresi kontrastı gelişime açık görünüyor. Özellikle yumuşak doku fazlalığı, düzensiz uyku veya sodyum ağırlıklı beslenme yüzün kemik hatlarını olduğundan daha yumuşak gösterebiliyor. İlk 60–90 günde vücut yağ oranını düşürmeye, düzenli cilt/göz altı bakımına, postür düzeltmeye (mewing & chin tuck) ve doğru saç çerçevelemesine odaklanmak en yüksek görsel sıçramayı sağlayacaktır.';
+          flaws = [
+            'Çene ucu projeksiyonu ve gonial açı belirginliğinde zayıflık',
+            'Yüz ödemi ve alt yüz/gıdı bölgesinde yumuşak doku birikimi',
+            'Göz çevresi kontrastı ve kaş çerçevesinin silik kalması',
+            'Kamera/ışık açısında orta yüzün olduğundan daha uzun algılanması'
+          ];
+          strengths = [
+            'Doğru saç kesimi ve kaş çerçevesiyle anında toparlanabilen üst yüz',
+            'Yağ oranı ve ödem kontrolünden en yüksek oransal kazanım potansiyeli',
+            'Postür ve çene-boyun hizalamasıyla yan profilde hızlı iyileşme alanı',
+            'Temiz cilt ve bakım rutiniyle algıyı belirgin yukarı çekme imkânı'
+          ];
+        } else if (r < 0.85) {
+          // 50% MTN: 4.8 – 5.5 PSL (most common)
+          psl = 4.8 + rand() * 0.7;
+          tier = 'MTN';
+          tierDesc = 'Mid-Tier Normie';
+          summary = 'Genel yüz oranların toplum ortalamasında dengeli bir dağılıma sahip; belirgin bir yapısal kopukluk bulunmuyor. Mevcut kemik çerçevesini gölgeleyen en büyük etken hafif orta yüz ödemi, yumuşak doku kalınlığı ve çene altı netliğinin düşük kalması. Vücut yağ oranını kademeli olarak %10–12 bandına çekmek, sodyum/su dengesini oturtmak ve yüz şekline uygun hacimli bir saç kesimiyle kaş çerçevesini güçlendirmek seni çok net şekilde HTN bandına taşıyabilir.';
+          flaws = [
+            'Orta yüz ve yanak hattında hafif ödem / yumuşak doku dolgunluğu',
+            'Gonial açı ve çene köşesi netliğinin düşük ışıkta yumuşak kalması',
+            'Göz altı kontrastı ve kaş yoğunluğunda geliştirilebilir alan',
+            'Yan profilde baş-boyun postür hizalamasına bağlı çene altı yumuşaklık'
+          ];
+          strengths = [
+            'Dengeli dikey yüz üçlüleri ve kabul edilebilir bilateral simetri ekseni',
+            'Uyumlu göz-kaş mesafesi ve orantılı burun-dudak geçişi',
+            'Softmaxx rutinlerine (yağ oranı, ödem, saç) çok hızlı yanıt veren temel yapı',
+            'Belirgin yapısal asimetri olmadan temiz geliştirilebilir çerçeve'
+          ];
+        } else if (r < 0.97) {
+          // 12% HTN: 5.6 – 6.2 PSL
+          psl = 5.6 + rand() * 0.6;
+          tier = 'HTN';
+          tierDesc = 'High-Tier Normie';
+          summary = 'Ortalama üzeri kemik yapısı, iyi bir yüz uyumu (harmony) ve dengeli yüz üçlülerine sahipsin. Elmacık kemiği desteği ve çene çerçevesi çoğu açıdan temiz okunuyor; puanı daha yukarı taşımanın yolu mikro detayları optimize etmekten geçiyor. Düşük ödem seviyesini korumak, uyku kalitesiyle göz altı yorgunluğunu sıfırlamak ve omuz/boyun çerçevesini (frame) güçlendirmek bu avantajı çok daha keskin hale getirecektir.';
+          flaws = [
+            'Yorgunluk veya uykusuzluk kaynaklı minimal göz altı gölgesi',
+            'Yan profilde hafif baş-boyun postür kayması',
+            'Bazı açılarda çene köşesi netliğini azaltan hafif ödem',
+            'Saç/kaş bakım döngüsünün düzenli tutulması gereksinimi'
+          ];
+          strengths = [
+            'Güçlü genel yüz uyumu (harmony) ve temiz bilateral simetri',
+            'Ortalama üzeri elmacık kemiği desteği ve belirgin çene dengesi',
+            'Uyumlu orta yüz oranı ve dengeli FWHR',
+            'Düşük yağ oranıyla doğrudan keskinleşen yüksek kaliteli kemik çerçevesi'
+          ];
         } else {
-          // 5% HMTN+: 6.3 – 6.6 PSL
-          psl = 6.3 + rand() * 0.3;
-          tier = 'HMTN+';
-          tierDesc = 'Üst Düzey Normie';
+          // 3% HMTN / Chadlite: 6.3 – 6.8 PSL
+          psl = 6.3 + rand() * 0.5;
+          tier = 'HMTN / Chadlite';
+          tierDesc = 'Üst Düzey Yapı';
           summary = 'Keskin oranlar, güçlü yüz uyumu ve dikkat çekici bir kemik çerçevesi öne çıkıyor. Göz bölgesi, elmacık desteği ve alt yüz genişliği birbirini tamamlıyor; toplum içinde kolayca fark edilen dengeli bir yapıya sahipsin. Bu seviyede amaç radikal değişiklikler değil, mevcut yapıyı düşük ödem, düzenli uyku, temiz cilt ve iyi bir giyim/postür uyumuyla istikrarlı şekilde korumaktır.';
           flaws = [
             'Detay düzeyinde yalnızca ışık/açı kaynaklı minimal asimetri',
@@ -1710,7 +1714,7 @@
         }
 
         psl = Math.round(psl * 10) / 10;
-        const gain = 0.7 + rand() * 0.5;
+        const gain = 0.7 + rand() * 0.6;
         const potential = Math.min(7.4, Math.round((psl + gain) * 10) / 10);
         const actualGain = Math.max(0.1, potential - psl).toFixed(1);
 
