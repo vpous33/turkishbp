@@ -378,14 +378,82 @@
                 <span class="rounded-xl border border-[#fafafa] bg-[#fafafa] px-3.5 py-1.5 text-sm font-extrabold text-[#09090b]">7.8 PSL</span>
               </div>
               <div class="relative mt-5 aspect-square w-full overflow-hidden rounded-xl border border-[#27272a] bg-[#09090b]" style="background-image: linear-gradient(to right, rgba(39,39,42,0.55) 1px, transparent 1px), linear-gradient(to bottom, rgba(39,39,42,0.55) 1px, transparent 1px); background-size: 24px 24px;">
-                <svg viewBox="0 0 240 240" class="h-full w-full p-4" fill="none">
-                  <line x1="120" y1="10" x2="120" y2="230" stroke="#3f3f46" stroke-width="0.9" stroke-dasharray="4 4" />
-                  <line x1="20" y1="98" x2="220" y2="98" stroke="#3f3f46" stroke-width="0.9" stroke-dasharray="3 3" />
-                  <path d="M74 96C74 64 94 42 120 42C146 42 166 64 166 96C166 132 154 164 134 184C128 190 124 196 120 196C116 196 112 190 106 184C86 164 74 132 74 96Z" stroke="#a1a1aa" stroke-width="1.5" />
-                  <path d="M86 98C93 91 103 91 111 98C103 104 93 104 86 98Z" stroke="#fafafa" stroke-width="1.5" />
-                  <path d="M154 98C147 91 137 91 129 98C137 104 147 104 154 98Z" stroke="#fafafa" stroke-width="1.5" />
-                  <polyline points="77,130 89,166 120,196 151,166 163,130" stroke="#fafafa" stroke-width="1.5" />
-                  <text x="168" y="169" fill="#fafafa" font-size="7.5" font-family="Inter, sans-serif">GONION</text>
+                <svg viewBox="0 0 240 240" class="h-full w-full p-2" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="STACY yüksek detaylı monokrom portre">
+                  <defs>
+                    <linearGradient id="stacyHairGrad" x1="120" y1="12" x2="120" y2="232" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#27272a" />
+                      <stop offset="55%" stop-color="#18181b" />
+                      <stop offset="100%" stop-color="#09090b" />
+                    </linearGradient>
+                    <radialGradient id="stacyCheekGlow" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#fafafa" stop-opacity="0.16" />
+                      <stop offset="100%" stop-color="#fafafa" stop-opacity="0" />
+                    </radialGradient>
+                  </defs>
+
+                  <!-- Biometric Harmony Guides -->
+                  <line x1="120" y1="8" x2="120" y2="234" stroke="#3f3f46" stroke-width="0.7" stroke-dasharray="3 3" />
+                  <line x1="22" y1="98" x2="218" y2="98" stroke="#3f3f46" stroke-width="0.7" stroke-dasharray="3 3" />
+                  <line x1="62" y1="168" x2="178" y2="168" stroke="#3f3f46" stroke-width="0.6" stroke-dasharray="2 3" />
+
+                  <!-- Back Flowing Hair Silhouette -->
+                  <path d="M56 96C50 48 80 18 120 18C160 18 190 48 184 96C194 134 202 178 196 226L172 226C174 190 166 168 158 148L82 148C74 168 66 190 68 226L44 226C38 178 46 134 56 96Z" fill="url(#stacyHairGrad)" stroke="#52525b" stroke-width="1.2" />
+
+                  <!-- Slender Neck & Clavicle Hints -->
+                  <path d="M101 168L98 206C94 214 82 220 72 226L168 226C158 220 146 214 142 206L139 168" fill="#09090b" stroke="#71717a" stroke-width="1.2" />
+                  <path d="M78 214C94 218 106 216 116 212" stroke="#52525b" stroke-width="1" stroke-linecap="round" />
+                  <path d="M162 214C146 218 134 216 124 212" stroke="#52525b" stroke-width="1" stroke-linecap="round" />
+
+                  <!-- Sculpted V-Tapered Face Shape -->
+                  <path d="M76 92C76 62 94 44 120 44C146 44 164 62 164 92C164 114 160 136 150 152C140 168 128 182 120 184C112 182 100 168 90 152C80 136 76 114 76 92Z" fill="#09090b" stroke="#d4d4d8" stroke-width="1.5" />
+
+                  <!-- High Cheekbone Contour Shading -->
+                  <ellipse cx="94" cy="122" rx="14" ry="8" transform="rotate(-12 94 122)" fill="url(#stacyCheekGlow)" />
+                  <ellipse cx="146" cy="122" rx="14" ry="8" transform="rotate(12 146 122)" fill="url(#stacyCheekGlow)" />
+                  <path d="M84 128C90 138 98 148 104 156" stroke="#3f3f46" stroke-width="1" stroke-linecap="round" />
+                  <path d="M156 128C150 138 142 148 136 156" stroke="#3f3f46" stroke-width="1" stroke-linecap="round" />
+
+                  <!-- Arched Sleek Eyebrows -->
+                  <path d="M82 86C91 79 102 79 112 84" stroke="#fafafa" stroke-width="2.1" stroke-linecap="round" />
+                  <path d="M158 86C149 79 138 79 128 84" stroke="#fafafa" stroke-width="2.1" stroke-linecap="round" />
+
+                  <!-- Upturned Fox / Almond Eyes (+6 deg Canthal Tilt) -->
+                  <g>
+                    <!-- Left Eye -->
+                    <path d="M83 101C90 92 102 91 111 97C103 104 91 105 83 101Z" fill="#18181b" stroke="#fafafa" stroke-width="1.4" />
+                    <path d="M82 100L77 95M86 96L82 91M91 93L89 88" stroke="#fafafa" stroke-width="1.1" stroke-linecap="round" />
+                    <circle cx="97" cy="98" r="3.8" fill="#09090b" stroke="#fafafa" stroke-width="1" />
+                    <circle cx="97" cy="98" r="1.8" fill="#fafafa" />
+                    <circle cx="98.6" cy="96.6" r="0.9" fill="#09090b" />
+                    <!-- Right Eye -->
+                    <path d="M157 101C150 92 138 91 129 97C137 104 149 105 157 101Z" fill="#18181b" stroke="#fafafa" stroke-width="1.4" />
+                    <path d="M158 100L163 95M154 96L158 91M149 93L151 88" stroke="#fafafa" stroke-width="1.1" stroke-linecap="round" />
+                    <circle cx="143" cy="98" r="3.8" fill="#09090b" stroke="#fafafa" stroke-width="1" />
+                    <circle cx="143" cy="98" r="1.8" fill="#fafafa" />
+                    <circle cx="144.6" cy="96.6" r="0.9" fill="#09090b" />
+                  </g>
+
+                  <!-- Slim Straight Nasal Bridge & Tip -->
+                  <path d="M117 98L115 126C116 129 124 129 125 126L123 98" stroke="#a1a1aa" stroke-width="1.1" stroke-linecap="round" />
+                  <path d="M114 127C117 130 123 130 126 127" stroke="#fafafa" stroke-width="1.2" stroke-linecap="round" />
+
+                  <!-- Full Contoured Lips (Cupid's Bow) -->
+                  <path d="M104 146C110 142 115 140 120 143C125 140 130 142 136 146C128 154 112 154 104 146Z" fill="#27272a" stroke="#fafafa" stroke-width="1.3" stroke-linejoin="round" />
+                  <path d="M106 146.5C114 147.5 126 147.5 134 146.5" stroke="#09090b" stroke-width="0.9" />
+                  <path d="M112 151.5C117 154 123 154 128 151.5" stroke="#d4d4d8" stroke-width="0.9" stroke-linecap="round" />
+
+                  <!-- Front Layered Hair Framing Face -->
+                  <path d="M120 26C92 26 68 48 64 88C60 122 52 156 50 202M120 26C148 26 172 48 176 88C180 122 188 156 190 202" stroke="#d4d4d8" stroke-width="1.3" stroke-linecap="round" />
+                  <path d="M120 34C100 42 84 64 76 92C72 116 66 144 62 186" stroke="#fafafa" stroke-width="1.2" stroke-linecap="round" opacity="0.85" />
+                  <path d="M120 34C140 42 156 64 164 92C168 116 174 144 178 186" stroke="#fafafa" stroke-width="1.2" stroke-linecap="round" opacity="0.85" />
+                  <path d="M120 22C108 38 96 52 82 64M120 22C132 38 144 52 158 64" stroke="#71717a" stroke-width="1.1" stroke-linecap="round" />
+
+                  <!-- Sleek V-Jawline Highlight -->
+                  <polyline points="82,134 94,160 120,184 146,160 158,134" stroke="#fafafa" stroke-width="1.5" stroke-linejoin="round" />
+                  <circle cx="94" cy="160" r="2.2" fill="#fafafa" />
+                  <circle cx="146" cy="160" r="2.2" fill="#fafafa" />
+                  <text x="152" y="163" fill="#fafafa" font-size="6.8" font-weight="600" font-family="Inter, sans-serif">GONION</text>
+                  <text x="14" y="96" fill="#a1a1aa" font-size="6.5" font-family="Inter, sans-serif">+6° TILT</text>
                 </svg>
               </div>
               <p class="mt-4 text-xs leading-relaxed text-zinc-400">Yüksek elmacık desteği, pozitif canthal tilt, kompakt orta yüz oranı ve yumuşak geçişli simetrik çene ucu.</p>
@@ -407,13 +475,75 @@
                 <span class="rounded-xl border border-[#fafafa] bg-[#fafafa] px-3.5 py-1.5 text-sm font-extrabold text-[#09090b]">8.0 PSL</span>
               </div>
               <div class="relative mt-5 aspect-square w-full overflow-hidden rounded-xl border border-[#27272a] bg-[#09090b]" style="background-image: linear-gradient(to right, rgba(39,39,42,0.55) 1px, transparent 1px), linear-gradient(to bottom, rgba(39,39,42,0.55) 1px, transparent 1px); background-size: 24px 24px;">
-                <svg viewBox="0 0 240 240" class="h-full w-full p-4" fill="none">
-                  <line x1="120" y1="10" x2="120" y2="230" stroke="#3f3f46" stroke-width="0.9" stroke-dasharray="4 4" />
-                  <path d="M68 92C68 56 88 34 120 34C152 34 172 56 172 92V148L162 176L136 196H104L78 176L68 148V92Z" stroke="#a1a1aa" stroke-width="1.5" />
-                  <polygon points="84,98 99,94 111,98 99,101" stroke="#fafafa" stroke-width="1.5" />
-                  <polygon points="156,98 141,94 129,98 141,101" stroke="#fafafa" stroke-width="1.5" />
-                  <polyline points="68,132 78,176 104,196 136,196 162,176 172,132" stroke="#fafafa" stroke-width="1.7" />
-                  <text x="169" y="179" fill="#fafafa" font-size="7.5" font-family="Inter, sans-serif">GONION</text>
+                <svg viewBox="0 0 240 240" class="h-full w-full p-2" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="CHAD yüksek detaylı monokrom portre">
+                  <defs>
+                    <linearGradient id="chadHairGrad" x1="120" y1="14" x2="120" y2="96" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#3f3f46" />
+                      <stop offset="100%" stop-color="#09090b" />
+                    </linearGradient>
+                  </defs>
+
+                  <!-- Biometric Alignment Guides -->
+                  <line x1="120" y1="8" x2="120" y2="234" stroke="#3f3f46" stroke-width="0.7" stroke-dasharray="3 3" />
+                  <line x1="20" y1="98" x2="220" y2="98" stroke="#3f3f46" stroke-width="0.7" stroke-dasharray="3 3" />
+                  <line x1="56" y1="170" x2="184" y2="170" stroke="#3f3f46" stroke-width="0.6" stroke-dasharray="2 3" />
+
+                  <!-- Thick Proportional Neck & Sternocleidomastoid Lines -->
+                  <path d="M84 166L78 226H162L156 166" fill="#09090b" stroke="#71717a" stroke-width="1.5" />
+                  <path d="M90 176L108 222" stroke="#52525b" stroke-width="1.2" stroke-linecap="round" />
+                  <path d="M150 176L132 222" stroke="#52525b" stroke-width="1.2" stroke-linecap="round" />
+                  <path d="M48 226L82 212M192 226L158 212" stroke="#3f3f46" stroke-width="1.4" stroke-linecap="round" />
+
+                  <!-- Voluminous Textured Male Hair (Curtain / Flow) -->
+                  <path d="M62 90C58 52 78 20 120 20C162 20 182 52 178 90L168 82C168 58 148 44 120 44C92 44 72 58 72 82L62 90Z" fill="url(#chadHairGrad)" stroke="#d4d4d8" stroke-width="1.4" stroke-linejoin="round" />
+                  <path d="M66 64C84 44 102 36 120 42C138 36 156 44 174 64" stroke="#fafafa" stroke-width="1.2" stroke-linecap="round" opacity="0.85" />
+                  <path d="M76 50C92 32 108 28 120 34C132 28 148 32 164 50" stroke="#a1a1aa" stroke-width="1.1" stroke-linecap="round" />
+                  <path d="M120 20L116 44M120 20L124 44M88 30L84 56M152 30L156 56" stroke="#71717a" stroke-width="0.9" stroke-linecap="round" />
+
+                  <!-- Wide, Square, Sharp Male Cranium & Jawline -->
+                  <path d="M68 88C68 58 90 44 120 44C150 44 172 58 172 88V140L162 172L138 192H102L78 172L68 140V88Z" fill="#09090b" stroke="#d4d4d8" stroke-width="1.6" stroke-linejoin="round" />
+
+                  <!-- Hollow Cheek Geometric Contour Planes -->
+                  <path d="M74 122L94 134L84 156" fill="#18181b" fill-opacity="0.7" stroke="#52525b" stroke-width="0.9" />
+                  <path d="M166 122L146 134L156 156" fill="#18181b" fill-opacity="0.7" stroke="#52525b" stroke-width="0.9" />
+                  <line x1="72" y1="118" x2="90" y2="128" stroke="#a1a1aa" stroke-width="0.9" opacity="0.6" />
+                  <line x1="168" y1="118" x2="150" y2="128" stroke="#a1a1aa" stroke-width="0.9" opacity="0.6" />
+
+                  <!-- Low-Set, Straight, Strong Eyebrows -->
+                  <path d="M78 89L112 91" stroke="#fafafa" stroke-width="3.2" stroke-linecap="round" />
+                  <path d="M162 89L128 91" stroke="#fafafa" stroke-width="3.2" stroke-linecap="round" />
+
+                  <!-- Narrow Deep-Set Hunter Eyes (+4 deg Tilt) -->
+                  <g>
+                    <!-- Left Hunter Eye -->
+                    <path d="M80 99L98 94.5L112 99L98 102.5Z" fill="#18181b" stroke="#fafafa" stroke-width="1.4" stroke-linejoin="round" />
+                    <path d="M83 103.5C91 104.8 101 104.5 109 102.5" stroke="#71717a" stroke-width="0.9" stroke-linecap="round" />
+                    <circle cx="98" cy="98.5" r="2.6" fill="#fafafa" />
+                    <circle cx="98" cy="98.5" r="1.2" fill="#09090b" />
+                    <!-- Right Hunter Eye -->
+                    <path d="M160 99L142 94.5L128 99L142 102.5Z" fill="#18181b" stroke="#fafafa" stroke-width="1.4" stroke-linejoin="round" />
+                    <path d="M157 103.5C149 104.8 139 104.5 131 102.5" stroke="#71717a" stroke-width="0.9" stroke-linecap="round" />
+                    <circle cx="142" cy="98.5" r="2.6" fill="#fafafa" />
+                    <circle cx="142" cy="98.5" r="1.2" fill="#09090b" />
+                  </g>
+
+                  <!-- Defined Masculine Nose Bridge & Philtrum -->
+                  <path d="M115 96L113 130C115 133 125 133 127 130L125 96" stroke="#a1a1aa" stroke-width="1.2" stroke-linecap="round" />
+                  <path d="M112 131C116 134 124 134 128 131" stroke="#fafafa" stroke-width="1.4" stroke-linecap="round" />
+                  <line x1="118" y1="136" x2="118" y2="146" stroke="#3f3f46" stroke-width="0.8" />
+                  <line x1="122" y1="136" x2="122" y2="146" stroke="#3f3f46" stroke-width="0.8" />
+
+                  <!-- Straight Masculine Lips -->
+                  <path d="M100 150C110 148 130 148 140 150C132 155 108 155 100 150Z" fill="#27272a" stroke="#fafafa" stroke-width="1.3" stroke-linejoin="round" />
+                  <line x1="102" y1="150.2" x2="138" y2="150.2" stroke="#09090b" stroke-width="1" />
+                  <path d="M108 164H132" stroke="#52525b" stroke-width="1" stroke-linecap="round" />
+
+                  <!-- Crisp Square Bigonial Jawline & Chin -->
+                  <polyline points="68,128 78,172 102,192 138,192 162,172 172,128" stroke="#fafafa" stroke-width="2" stroke-linejoin="round" />
+                  <circle cx="78" cy="172" r="2.4" fill="#fafafa" />
+                  <circle cx="162" cy="172" r="2.4" fill="#fafafa" />
+                  <text x="167" y="175" fill="#fafafa" font-size="6.8" font-weight="700" font-family="Inter, sans-serif">GONION</text>
+                  <text x="12" y="96" fill="#a1a1aa" font-size="6.5" font-family="Inter, sans-serif">+4° TILT</text>
                 </svg>
               </div>
               <p class="mt-4 text-xs leading-relaxed text-zinc-400">Keskin gonial açı, belirgin çene genişliği (bigonial width), alçak/düz kaş yapısı ve dengeli yüz üçlüleri.</p>
