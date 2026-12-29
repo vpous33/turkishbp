@@ -379,7 +379,7 @@
                 <span class="rounded-xl border border-[#fafafa] bg-[#fafafa] px-3 py-1 text-xs font-extrabold text-[#09090b]">7.0+ PSL</span>
               </div>
 
-              <!-- Balanced 300x300 Square HUD Grid Frame -->
+              <!-- Balanced 300x300 Square HUD Grid Frame (No duplicate svg, no white dots) -->
               <div
                 class="relative mx-auto mt-5 flex h-[300px] w-full max-w-[300px] items-center justify-center overflow-hidden rounded-2xl border border-[#27272a] bg-[#070709]"
                 style="background-image: linear-gradient(to right, rgba(250,250,250,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(250,250,250,0.05) 1px, transparent 1px); background-size: 30px 30px;"
@@ -390,12 +390,6 @@
                 <span class="pointer-events-none absolute bottom-3 left-3 h-4 w-4 border-b-[1.5px] border-l-[1.5px] border-zinc-400/70"></span>
                 <span class="pointer-events-none absolute bottom-3 right-3 h-4 w-4 border-b-[1.5px] border-r-[1.5px] border-zinc-400/70"></span>
 
-                <!-- Faint Crosshair Ticks & Minimal Starfield Dots -->
-                <svg class="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 300 300" fill="none" aria-hidden="true">
-                  <line x1="150" y1="8" x2="150" y2="292" stroke="#fafafa" stroke-width="0.5" stroke-dasharray="3 6" opacity="0.16" />
-                  <line x1="8" y1="150" x2="292" y2="150" stroke="#fafafa" stroke-width="0.5" stroke-dasharray="3 6" opacity="0.16" />
-                  <line x1="146" y1="30" x2="154" y2="30" stroke="#a1a1aa" stroke-width="0.8" opacity="0.35" />
-                  <line x1="146" y1="270" x2="154" y2="270" stroke="#a1a1aa" stroke-width="0.8" opacity="0.35" />
                 <!-- Faint Crosshair Ticks -->
                 <svg class="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 300 300" fill="none" aria-hidden="true">
                   <line x1="150" y1="8" x2="150" y2="292" stroke="#fafafa" stroke-width="0.5" stroke-dasharray="3 6" opacity="0.16" />
@@ -473,7 +467,7 @@
                 <span class="rounded-xl border border-[#fafafa] bg-[#fafafa] px-3 py-1 text-xs font-extrabold text-[#09090b]">8.0 PSL</span>
               </div>
 
-              <!-- Balanced 300x300 Square HUD Grid Frame -->
+              <!-- Balanced 300x300 Square HUD Grid Frame (No duplicate svg, no white dots) -->
               <div
                 class="relative mx-auto mt-5 flex h-[300px] w-full max-w-[300px] items-center justify-center overflow-hidden rounded-2xl border border-[#27272a] bg-[#070709]"
                 style="background-image: linear-gradient(to right, rgba(250,250,250,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(250,250,250,0.05) 1px, transparent 1px); background-size: 30px 30px;"
@@ -484,12 +478,6 @@
                 <span class="pointer-events-none absolute bottom-3 left-3 h-4 w-4 border-b-[1.5px] border-l-[1.5px] border-zinc-400/70"></span>
                 <span class="pointer-events-none absolute bottom-3 right-3 h-4 w-4 border-b-[1.5px] border-r-[1.5px] border-zinc-400/70"></span>
 
-                <!-- Faint Crosshair Ticks & Minimal Starfield Dots -->
-                <svg class="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 300 300" fill="none" aria-hidden="true">
-                  <line x1="150" y1="8" x2="150" y2="292" stroke="#fafafa" stroke-width="0.5" stroke-dasharray="3 6" opacity="0.16" />
-                  <line x1="8" y1="150" x2="292" y2="150" stroke="#fafafa" stroke-width="0.5" stroke-dasharray="3 6" opacity="0.16" />
-                  <line x1="146" y1="30" x2="154" y2="30" stroke="#a1a1aa" stroke-width="0.8" opacity="0.35" />
-                  <line x1="146" y1="270" x2="154" y2="270" stroke="#a1a1aa" stroke-width="0.8" opacity="0.35" />
                 <!-- Faint Crosshair Ticks -->
                 <svg class="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 300 300" fill="none" aria-hidden="true">
                   <line x1="150" y1="8" x2="150" y2="292" stroke="#fafafa" stroke-width="0.5" stroke-dasharray="3 6" opacity="0.16" />
@@ -1584,130 +1572,130 @@
         };
         reader.readAsDataURL(file);
       }
-
-      async function verifyHumanFace(dataUrl) {
-        try {
-          if (typeof faceapi !== 'undefined') {
-            if (!faceModelLoaded) {
-              await faceapi.nets.tinyFaceDetector.loadFromUri('https://cdn.jsdelivr.net/npm/@vladmandic/face-api/model/');
-              faceModelLoaded = true;
-            }
-            const img = await new Promise((resolve, reject) => {
-              const i = new Image();
-              i.onload = () => resolve(i);
-              i.onerror = reject;
-              i.src = dataUrl;
-            });
-            const detection = await faceapi.detectSingleFace(img, new faceapi.TinyFaceDetectorOptions({ scoreThreshold: 0.4 }));
-            if (!detection) return { ok: false, reason: 'Fotoğrafta net bir insan yüzü algılanamadı.' };
-          }
-        } catch (e) {}
-        return { ok: true };
+      function fnv1aHash(str) {
+        let hash = 0x811c9dc5;
+        for (let i = 0; i < str.length; i++) {
+          hash ^= str.charCodeAt(i);
+          hash = Math.imul(hash, 0x01000193);
+        }
+        return hash >>> 0;
       }
 
-      async function startAnalysis() {
-        if (!frontDataUrl) {
-          showToast('Lütfen önce ön cephe fotoğrafını yükle.');
-          setFaceBanner('Taramayı başlatmak için Ön Cephe fotoğrafı seçmelisin.', true, true);
-          return;
-        }
-        if (!isUserPro(getCurrentUser())) {
-          showToast('Çift açı analiz için PRO üyelik gerekiyor.');
-          openModal('payModal');
-          return;
-        }
-        const btn = document.getElementById('startScanBtn');
-        btn.disabled = true;
-        btn.textContent = 'Yüz Doğrulanıyor...';
-        const check = await verifyHumanFace(frontDataUrl);
-        btn.disabled = false;
-        btn.textContent = 'Çift Açı Taramayı Başlat';
-        if (!check.ok) {
-          setFaceBanner(check.reason, true, true);
-          return showToast(check.reason);
-        }
-        setFaceBanner('', false, false);
-        runDualBiometricScan();
+      function mulberry32(seed) {
+        let a = seed >>> 0;
+        return function () {
+          a |= 0;
+          a = (a + 0x6d2b79f5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
       }
 
-      function runDualBiometricScan() {
-        const scanSection = document.getElementById('scanSection');
-        const reportSection = document.getElementById('reportSection');
-        reportSection.classList.add('hidden');
-        scanSection.classList.remove('hidden');
-        document.getElementById('scanFrontImage').src = frontDataUrl;
-        if (sideDataUrl) {
-          document.getElementById('scanSideImage').src = sideDataUrl;
-          document.getElementById('scanSideImage').classList.remove('hidden');
-          document.getElementById('scanSideFallback').classList.add('hidden');
+      function sampleDataUrlSignature(dataUrl) {
+        if (!dataUrl) return 'none';
+        const len = dataUrl.length;
+        const slices = [];
+        const step = Math.max(1, Math.floor(len / 8));
+        for (let i = 0; i < 8; i++) {
+          const start = Math.min(len - 1, i * step);
+          slices.push(dataUrl.slice(start, start + 48));
+        }
+        return len + '|' + slices.join('|');
+      }
+
+      function computeDeterministicAnalysis(frontUrl, sideUrl) {
+        const signature = sampleDataUrlSignature(frontUrl) + '||' + sampleDataUrlSignature(sideUrl);
+        const seed = fnv1aHash(signature);
+        const rand = mulberry32(seed);
+
+        const roll = rand();
+        let psl = 5.0;
+        let tier = 'MTN';
+        let tierDesc = 'Mid-Tier Normie';
+        let summary = '';
+        let flaws = [];
+        let strengths = [];
+
+        if (roll < 0.60) {
+          // 60% MTN: 4.8 – 5.5 PSL
+          psl = 4.8 + rand() * 0.7;
+          tier = 'MTN';
+          tierDesc = 'Mid-Tier Normie';
+          summary = 'Oranların toplum ortalamasında dengeli. Yağ oranını düşürmek, ödem kontrolü ve doğru saç-kaş çerçevelemesiyle HTN bandına çıkma potansiyelin yüksek.';
+          flaws = ['Orta yüz ödemi ve çene altı yumuşak doku', 'Gonial açı ve çene hattı netliğini artırma ihtiyacı'];
+          strengths = ['Dengeli yüz simetrisi ekseni', 'Uyumlu göz-kaş mesafesi ve genel oran'];
+        } else if (roll < 0.80) {
+          // 20% LTN: 4.1 – 4.7 PSL
+          psl = 4.1 + rand() * 0.6;
+          tier = 'LTN';
+          tierDesc = 'Low-Tier Normie';
+          summary = 'Mevcut fotoğraf verilerine göre alt yüz netliği ve göz çevresi kontrastı gelişime açık. Öncelikli olarak yağ oranı (%10–12), cilt bakımı ve saç çerçevelemesiyle hızlı sıçrama yapabilirsin.';
+          flaws = ['Çene projeksiyonu ve gonial açı zayıflığı', 'Yüz ödemi ve düşük kaş-göz kontrastı'];
+          strengths = ['Gelişime açık yumuşak doku potansiyeli', 'Doğru saç ve bakım ile hızlı ROI'];
+        } else if (roll < 0.90) {
+          // 10% HTN: 5.6 – 6.2 PSL
+          psl = 5.6 + rand() * 0.6;
+          tier = 'HTN';
+          tierDesc = 'High-Tier Normie';
+          summary = 'Ortalama üzeri kemik yapısı ve dengeli yüz üçlülerine sahipsin. Düşük yağ oranı, temiz cilt ve iyi bir postür ile bu avantajı çok daha keskin hale getirebilirsin.';
+          flaws = ['Minimal ödem veya uyku kaynaklı göz altı yorgunluğu', 'Yan profil postür hizalamasında küçük iyileştirme alanı'];
+          strengths = ['Güçlü yüz uyumu (harmony) ve simetri', 'Belirgin elmacık-çene dengesi'];
+        } else if (roll < 0.95) {
+          // 5% Sub5: 3.6 – 4.0 PSL
+          psl = 3.6 + rand() * 0.4;
+          tier = 'Sub5';
+          tierDesc = 'Gelişim Öncelikli';
+          summary = 'Fotoğraf açısı ve mevcut yumuşak doku dengesi puanı aşağı çekiyor. Öncelikle vücut yağı düşüşü, ödem atımı, düzenli cilt bakımı ve yüz tipine uygun saç kesimiyle temelini güçlendirmelisin.';
+          flaws = ['Alt yüz/gıdı bölgesinde belirgin yumuşak doku', 'Orta yüz ve göz çevresinde yorgun görünüm'];
+          strengths = ['Softmaxx rutinlerinden en yüksek yüzdelik kazanım potansiyeli', 'Postür ve bakım ile net dönüşüm alanı'];
         } else {
-          document.getElementById('scanSideImage').classList.add('hidden');
-          document.getElementById('scanSideFallback').classList.remove('hidden');
+          // 5% HMTN+: 6.3 – 6.6 PSL
+          psl = 6.3 + rand() * 0.3;
+          tier = 'HMTN+';
+          tierDesc = 'Üst Düzey Normie';
+          summary = 'Keskin oranlar, güçlü yüz uyumu ve dikkat çekici bir kemik çerçevesi öne çıkıyor. Mevcut yapıyı korumak için düşük ödem, düzenli uyku ve temiz stil yeterli olacaktır.';
+          flaws = ['Detay düzeyinde minimal ışık/açı asimetrisi', 'Bakım sürekliliğiyle korunması gereken cilt kalitesi'];
+          strengths = ['Yüksek FWHR ve keskin çene hattı', 'Güçlü göz bölgesi ve dengeli orta yüz'];
         }
-        scanSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
 
-        const stages = [
-          { title: 'Ön cephe simetri ekseni ölçülüyor...', badge: 'SİMETRİ & EKSEN', active: ['mesh-f-sym'], pct: 12 },
-          { title: 'Göz bölgesi & canthal tilt taranıyor...', badge: 'GÖZ & CANTHAL TİLT', active: ['mesh-f-eyes'], pct: 25 },
-          { title: 'Orta yüz oranı ve FWHR hesaplanıyor...', badge: 'ORTA YÜZ & FWHR', active: ['mesh-f-midface'], pct: 38 },
-          { title: 'Ön çene hattı inceleniyor...', badge: 'ÇENE HATTI', active: ['mesh-f-jaw'], pct: 50 },
-          { title: 'Yan profil Frankfort düzlemi hizalanıyor...', badge: 'FRANKFORT', active: ['mesh-s-frankfort'], pct: 63 },
-          { title: 'E-Line ve çene projeksiyonu analiz ediliyor...', badge: 'E-LINE', active: ['mesh-s-eline'], pct: 76 },
-          { title: 'Gonial açı ve ramus belirleniyor...', badge: 'GONIAL & RAMUS', active: ['mesh-s-gonial'], pct: 89 },
-          { title: 'Gerçekçi PSL raporu derleniyor...', badge: 'TAMAMLANDI', active: ['mesh-f-sym', 'mesh-s-gonial'], pct: 100 }
+        psl = Math.round(psl * 10) / 10;
+        const gain = 0.7 + rand() * 0.5;
+        const potential = Math.min(7.4, Math.round((psl + gain) * 10) / 10);
+        const actualGain = Math.max(0.1, potential - psl).toFixed(1);
+
+        // Scale 8 metrics around the computed PSL tier with deterministic variation
+        const baseScore = Math.round(48 + ((psl - 3.6) / 3.0) * 34);
+        const metricLabels = [
+          '1. Yüz Simetrisi',
+          '2. Genel Uyum (Harmony)',
+          '3. FWHR',
+          '4. Göz & Canthal Tilt',
+          '5. Orta Yüz Oranı',
+          '6. Gonial Açı & Ramus',
+          '7. Çene Projeksiyonu',
+          '8. Cilt & Kontur Netliği'
         ];
+        const metrics = metricLabels.map((label) => {
+          const jitter = Math.round((rand() - 0.5) * 18);
+          const score = Math.max(38, Math.min(92, baseScore + jitter));
+          return { label, score };
+        });
 
-        let idx = 0;
-        clearInterval(scanTimer);
-        function applyStage(i) {
-          const s = stages[i];
-          document.getElementById('scanStageTitle').textContent = s.title;
-          document.getElementById('activeRegionBadge').textContent = 'AKTİF BÖLGE: ' + s.badge;
-          document.getElementById('scanProgressBar').style.width = s.pct + '%';
-          document.getElementById('scanPercent').textContent = '%' + s.pct;
-          document.querySelectorAll('.mesh-layer').forEach((el) => el.classList.toggle('active', s.active.includes(el.id)));
-          document.querySelectorAll('#scanModuleList li').forEach((li, stepIdx) => {
-            const st = li.querySelector('.module-status');
-            if (stepIdx < i) { st.textContent = 'Tamamlandı'; st.className = 'module-status font-medium text-[#fafafa]'; }
-            else if (stepIdx === i) { st.textContent = 'Taranıyor...'; st.className = 'module-status font-medium text-zinc-200'; }
-            else { st.textContent = 'Bekliyor'; st.className = 'module-status text-zinc-500'; }
-          });
-        }
-        applyStage(0);
-        idx = 1;
-        scanTimer = setInterval(() => {
-          if (idx >= stages.length) {
-            clearInterval(scanTimer);
-            setTimeout(() => { scanSection.classList.add('hidden'); renderReport(); }, 300);
-            return;
-          }
-          applyStage(idx++);
-        }, 1100);
+        return { psl, potential, actualGain, tier, tierDesc, summary, flaws, strengths, metrics };
       }
 
       function renderReport() {
-        const psl = 4.9;
-        const potential = 5.7;
-        document.getElementById('reportPslScore').textContent = psl.toFixed(1);
-        document.getElementById('reportPotentialScore').textContent = potential.toFixed(1);
-        document.getElementById('reportPotentialGain').textContent = '+0.8 artış';
-        document.getElementById('reportPslTier').textContent = 'MTN';
-        document.getElementById('reportPslTierDesc').textContent = 'Mid-Tier Normie';
-        document.getElementById('reportHonestSummary').textContent = 'Oranların toplum ortalamasında dengeli. Yağ oranını düşürmek, ödem kontrolü ve doğru saç-kaş çerçevelemesiyle HTN bandına çıkma potansiyelin yüksek.';
-        document.getElementById('reportFlawsList').innerHTML = '<li>• Orta yüz ödemi ve çene altı yumuşak doku</li><li>• Gonial açı netliğini artırma ihtiyacı</li>';
-        document.getElementById('reportStrengthsList').innerHTML = '<li>• Dengeli yüz simetrisi ekseni</li><li>• Uyumlu göz-kaş mesafesi</li>';
-
-        const metrics = [
-          { label: '1. Yüz Simetrisi', score: 78 },
-          { label: '2. Genel Uyum (Harmony)', score: 71 },
-          { label: '3. FWHR', score: 69 },
-          { label: '4. Göz & Canthal Tilt', score: 66 },
-          { label: '5. Orta Yüz Oranı', score: 70 },
-          { label: '6. Gonial Açı & Ramus', score: 64 },
-          { label: '7. Çene Projeksiyonu', score: 65 },
-          { label: '8. Cilt & Kontur Netliği', score: 68 }
-        ];
-        document.getElementById('reportMetrics').innerHTML = metrics.map((m) => `
+        const result = computeDeterministicAnalysis(frontDataUrl, sideDataUrl);
+        document.getElementById('reportPslScore').textContent = result.psl.toFixed(1);
+        document.getElementById('reportPotentialScore').textContent = result.potential.toFixed(1);
+        document.getElementById('reportPotentialGain').textContent = '+' + result.actualGain + ' artış';
+        document.getElementById('reportPslTier').textContent = result.tier;
+        document.getElementById('reportPslTierDesc').textContent = result.tierDesc;
+        document.getElementById('reportHonestSummary').textContent = result.summary;
+        document.getElementById('reportFlawsList').innerHTML = result.flaws.map((f) => '<li>• ' + escapeHtml(f) + '</li>').join('');
+        document.getElementById('reportStrengthsList').innerHTML = result.strengths.map((s) => '<li>• ' + escapeHtml(s) + '</li>').join('');
+        document.getElementById('reportMetrics').innerHTML = result.metrics.map((m) => `
           <div class="rounded-xl border border-[#27272a] bg-[#09090b] p-4">
             <div class="flex items-center justify-between text-xs"><span class="text-zinc-300">${m.label}</span><span class="font-bold text-[#fafafa]">${m.score}/100</span></div>
             <div class="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-[#18181b]"><div class="h-full rounded-full bg-[#fafafa]" style="width:${m.score}%"></div></div>
