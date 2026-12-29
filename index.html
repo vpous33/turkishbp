@@ -59,10 +59,19 @@
     <div class="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-3.5 sm:px-6 sm:py-4">
       <a href="#analiz" class="flex shrink-0 flex-nowrap items-center gap-2 sm:gap-2.5">
         <img
-          src="./logo.png?v=5"
+          src="./logo.png?v=6"
           alt="turkishbp logo"
           class="h-8 w-8 rounded-lg border border-zinc-700 bg-[#09090b] object-contain p-0.5 sm:h-9 sm:w-9"
+          onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden'); this.nextElementSibling.classList.add('flex');"
         />
+        <span class="hidden h-8 w-8 items-center justify-center rounded-lg border border-zinc-700 bg-[#09090b] sm:h-9 sm:w-9">
+          <svg viewBox="0 0 36 36" class="h-5 w-5 sm:h-6 sm:w-6" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="4" y="12" width="28" height="12" rx="6" fill="#09090b" stroke="#52525b" stroke-width="1.2" />
+            <line x1="18" y1="12" x2="18" y2="24" stroke="#3f3f46" stroke-width="1" />
+            <path d="M8.5 15.5H15.5" stroke="#fafafa" stroke-width="1.3" stroke-linecap="round" opacity="0.85" />
+            <path d="M20.5 15.5H27.5" stroke="#a1a1aa" stroke-width="1.1" stroke-linecap="round" opacity="0.55" />
+          </svg>
+        </span>
         <span class="text-base font-bold tracking-tight text-[#fafafa] sm:text-lg">turkishbp</span>
       </a>
 
