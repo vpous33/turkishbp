@@ -784,6 +784,42 @@
           ✕
         </button>
       </div>
+
+      <div class="mt-4 rounded-xl border border-[#27272a] bg-[#09090b] p-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="text-sm font-medium line-through decoration-red-500 decoration-2 text-zinc-400">500,00 TL</span>
+            <span class="rounded-full border border-red-500/30 bg-red-500/15 px-2.5 py-0.5 text-[10px] font-bold text-red-400">%40 İNDİRİM</span>
+          </div>
+          <span class="text-[11px] font-medium text-zinc-400">Tek Seferlik Ödeme</span>
+        </div>
+        <p class="mt-1.5 text-2xl font-extrabold text-[#fafafa]">300,00 TL <span class="text-sm font-semibold text-zinc-400">/ Ömür Boyu</span></p>
+        <ul class="mt-3 space-y-1.5 text-xs text-zinc-300">
+          <li>• Çift açı biyometrik tarama (Ön Cephe + Yan Profil 90°)</li>
+          <li>• 8 boyutlu dürüst PSL raporu ve 5 açılır-kapanır kart</li>
+          <li>• 18 metodun tamamında 3'er görselli adım adım PRO protokoller</li>
+        </ul>
+      </div>
+
+      <button type="button" onclick="window.openShopierCheckout()" class="mt-4 w-full rounded-xl bg-[#fafafa] py-3 text-sm font-bold text-[#09090b] transition hover:bg-zinc-200">
+        Satın Al — 300,00 TL
+      </button>
+      <p class="mt-2 text-center text-[11px] text-zinc-500">
+        Ödeme sonrası Shopier mesajında gelen aktivasyon kodunu aşağıya girerek PRO erişimini hemen açabilirsin.
+      </p>
+
+      <div class="mt-5 border-t border-[#27272a] pt-4">
+        <label for="proCodeInput" class="mb-1.5 block text-xs font-medium text-zinc-300">PRO Aktivasyon Kodu</label>
+        <div class="flex gap-2">
+          <input id="proCodeInput" type="text" placeholder="Örn: TBP-PRO-XXXXXX" class="w-full rounded-xl border border-[#27272a] bg-[#09090b] px-3.5 py-2.5 text-xs uppercase text-[#fafafa] placeholder-zinc-500 outline-none transition focus:border-zinc-500" />
+          <button type="button" onclick="window.activateProCode()" class="shrink-0 rounded-xl border border-[#fafafa] bg-[#fafafa] px-4 py-2.5 text-xs font-bold text-[#09090b] transition hover:bg-zinc-200">
+            Aktifleştir
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- STEP 1: PUBLIC OVERVIEW MODAL (#guideOverviewModal) — 2-COLUMN SIDE-BY-SIDE -->
   <div id="guideOverviewModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-3 sm:p-6 backdrop-blur-sm">
     <div class="flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-[#27272a] bg-[#18181b] shadow-2xl">
@@ -801,16 +837,9 @@
       </div>
 
       <div class="overflow-y-auto p-5 sm:p-6">
-        <div class="grid gap-6 lg:grid-cols-12">
-          <!-- LEFT COLUMN: Sticky Visual & Badges -->
-          <div class="lg:col-span-5 lg:sticky lg:top-0 lg:self-start space-y-4">
-            <div id="overviewModalDiagram" class="relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden rounded-xl border border-[#27272a] bg-[#09090b] p-4" style="background-image: linear-gradient(to right, rgba(39,39,42,0.45) 1px, transparent 1px), linear-gradient(to bottom, rgba(39,39,42,0.45) 1px, transparent 1px); background-size: 24px 24px;"></div>
-
-            <div class="grid grid-cols-2 gap-2.5">
-              <div class="rounded-xl border border-[#27272a] bg-[#09090b] p-3">
-                <p class="text-[10px] uppercase tracking-wider text-zinc-500">Zorluk</p>
-                <p id="overviewMetaDifficulty" class="mt-1 text-xs font-bold text-[#fafafa]">Orta</p>
-              </div>
+        <!-- 3 VERTICAL ILLUSTRATED STEP CARDS -->
+        <div id="guideModalBody" class="space-y-5 text-xs leading-relaxed text-zinc-300"></div>
+      </div>
               <div class="rounded-xl border border-[#27272a] bg-[#09090b] p-3">
                 <p class="text-[10px] uppercase tracking-wider text-zinc-500">Etki Süresi</p>
                 <p id="overviewMetaDuration" class="mt-1 text-xs font-bold text-[#fafafa]">4–12 Hafta</p>
@@ -942,419 +971,35 @@
 
     const GUIDES = [
       {
-        id: 'hammer',
-        title: 'Hammer Method',
-        subtitle: 'Çene & Masseter Aktivasyonu',
-        target: 'Alt yüz genişliği (bigonial width) ve çene köşesi kas dolgunluğu',
-        preview: 'Alt yüz genişliğini ve çene köşesi dolgunluğunu desteklemek için kontrollü masseter çalışması.',
-        overviewSummary: 'Çiğneme kaslarına (masseter) haftada belirli aralıklarla, çift taraflı ve kontrollü direnç uygulayarak alt yüz çerçevesinin daha köşeli görünmesini hedefler.',
-        svgCard: `
-          <svg viewBox="0 0 240 135" class="h-full w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M84 22C84 16 156 16 156 22V68L142 104L120 116L98 104L84 68V22Z" stroke="#52525b" stroke-width="1.4" />
-            <path d="M88 64L104 72L100 100L86 78Z" fill="#fafafa" fill-opacity="0.18" stroke="#fafafa" stroke-width="1.6" />
-            <path d="M152 64L136 72L140 100L154 78Z" fill="#fafafa" fill-opacity="0.18" stroke="#fafafa" stroke-width="1.6" />
-            <line x1="68" y1="84" x2="86" y2="84" stroke="#fafafa" stroke-width="1.2" stroke-dasharray="3 2" />
-            <line x1="154" y1="84" x2="172" y2="84" stroke="#fafafa" stroke-width="1.2" stroke-dasharray="3 2" />
-            <text x="16" y="87" fill="#a1a1aa" font-size="8" font-family="Inter, sans-serif">MASSETER</text>
-            <text x="176" y="87" fill="#a1a1aa" font-size="8" font-family="Inter, sans-serif">EŞİT YÜK</text>
-            <circle cx="96" cy="82" r="2.2" fill="#fafafa" />
-            <circle cx="144" cy="82" r="2.2" fill="#fafafa" />
-          </svg>`,
-        svgDetail: `
-          <svg viewBox="0 0 480 240" class="h-full w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M178 30C178 22 302 22 302 30V116L278 182L240 206L202 182L178 116V30Z" stroke="#71717a" stroke-width="1.6" />
-            <line x1="240" y1="16" x2="240" y2="222" stroke="#3f3f46" stroke-width="1" stroke-dasharray="4 4" />
-            <path d="M182 108L210 120L202 174L180 132Z" fill="#fafafa" fill-opacity="0.2" stroke="#fafafa" stroke-width="2" />
-            <path d="M298 108L270 120L278 174L300 132Z" fill="#fafafa" fill-opacity="0.2" stroke="#fafafa" stroke-width="2" />
-            <circle cx="182" cy="96" r="5" stroke="#fafafa" stroke-width="1.5" />
-            <circle cx="298" cy="96" r="5" stroke="#fafafa" stroke-width="1.5" />
-            <line x1="92" y1="96" x2="174" y2="96" stroke="#a1a1aa" stroke-width="1" />
-            <text x="20" y="99" fill="#fafafa" font-size="10" font-weight="600" font-family="Inter, sans-serif">TMJ EKLEMİ</text>
-            <line x1="92" y1="146" x2="180" y2="146" stroke="#fafafa" stroke-width="1.2" stroke-dasharray="3 2" />
-            <text x="16" y="149" fill="#fafafa" font-size="10" font-weight="600" font-family="Inter, sans-serif">SOL MASSETER</text>
-            <line x1="300" y1="146" x2="386" y2="146" stroke="#fafafa" stroke-width="1.2" stroke-dasharray="3 2" />
-            <text x="392" y="149" fill="#fafafa" font-size="10" font-weight="600" font-family="Inter, sans-serif">SAĞ MASSETER</text>
-            <path d="M196 196H284" stroke="#fafafa" stroke-width="1.2" stroke-dasharray="4 3" />
-            <text x="198" y="218" fill="#a1a1aa" font-size="9.5" font-family="Inter, sans-serif">BİGONİAL GENİŞLİK</text>
-          </svg>`,
-        sections: [
-          {
-            title: '1. Adım Adım Uygulama',
-            items: [
-              'Orta sertlikte şekersiz sakız (ör. Falım) veya başlangıç seviyesi çiğneme aparatı kullanın.',
-              'Hızlı ve sert değil, yavaş ve tam sıkış (2 saniye sık, 1 saniye gevşet) temposuyla çiğneyin.',
-              'Çalışma boyunca dudaklar kapalı, nefes burundan alınmalıdır.'
-            ]
-          },
-          {
-            title: '2. Haftalık Program & Süre',
-            items: [
-              'Haftada yalnızca 2–3 gün, toplam 10–15 dakika uygulayın.',
-              'Antrenman günleri arasında en az 48 saat dinlenme bırakın; masseter kası dinlenirken gelişir.'
-            ]
-          },
-          {
-            title: '3. Simetri & Sık Yapılan Hatalar',
-            items: [
-              'Sağ ve sol tarafla mutlaka eşit tekrar yapın; tek taraflı çiğneme alt yüz asimetrisini artırır.',
-              'İlk günden çok sert aparat kullanmak kas yerine ekleme (TMJ) yük bindirir.'
-            ]
-          }
-        ],
-        warning: 'TMJ Güvenlik Uyarısı: Çene ekleminde tıklama sesi, kilitlenme, eklem ağrısı veya şakaklarda baş ağrısı hissederseniz çalışmayı hemen bırakın.'
-      },
-      {
-        id: 'mewing',
-        title: 'Mewing & Chin Tuck',
-        subtitle: 'Dil Postürü & Boyun Hizası',
-        target: 'Çene altı yumuşak doku (submental line) ve baş-boyun postürü',
-        preview: 'Doğru dil postürü ve boyun hizalama ile çene altı dokuyu toparlayıp profil netliğini artırma.',
-        overviewSummary: 'Dilin arka kısmını yumuşak damağa yaslamak ve başı öne eğik postürden kurtarmak, yan profilde çene altı sarkmasını anında toparlar.',
-        svgCard: `
-          <svg viewBox="0 0 240 135" class="h-full w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M98 18C122 18 136 32 138 54L146 72L136 78L134 94C134 102 126 108 114 108H92V120" stroke="#71717a" stroke-width="1.5" />
-            <path d="M98 62C112 58 124 62 132 70" stroke="#fafafa" stroke-width="2" stroke-linecap="round" />
-            <line x1="114" y1="78" x2="114" y2="62" stroke="#fafafa" stroke-width="1.4" />
-            <polygon points="114,58 110,65 118,65" fill="#fafafa" />
-            <line x1="62" y1="98" x2="86" y2="98" stroke="#fafafa" stroke-width="1.3" />
-            <polygon points="58,98 65,94 65,102" fill="#fafafa" />
-            <text x="150" y="68" fill="#fafafa" font-size="8" font-family="Inter, sans-serif">DAMAK</text>
-            <text x="18" y="101" fill="#a1a1aa" font-size="8" font-family="Inter, sans-serif">CHIN TUCK</text>
-          </svg>`,
-        svgDetail: `
-          <svg viewBox="0 0 480 240" class="h-full w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M210 26C254 26 282 54 286 94L302 126L282 136L278 164C278 182 264 194 242 194H198V220" stroke="#71717a" stroke-width="2" />
-            <line x1="158" y1="22" x2="158" y2="220" stroke="#3f3f46" stroke-width="1" stroke-dasharray="4 4" />
-            <path d="M206 106C232 96 258 104 274 118" stroke="#fafafa" stroke-width="3" stroke-linecap="round" />
-            <line x1="236" y1="142" x2="236" y2="108" stroke="#fafafa" stroke-width="2" />
-            <polygon points="236,102 229,114 243,114" fill="#fafafa" />
-            <line x1="216" y1="186" x2="176" y2="186" stroke="#fafafa" stroke-width="2" />
-            <polygon points="168,186 180,179 180,193" fill="#fafafa" />
-            <line x1="274" y1="114" x2="338" y2="114" stroke="#a1a1aa" stroke-width="1" stroke-dasharray="3 2" />
-            <text x="344" y="117" fill="#fafafa" font-size="10" font-weight="600" font-family="Inter, sans-serif">DİL ARKA 1/3 DAMAKTA</text>
-            <line x1="262" y1="188" x2="338" y2="188" stroke="#a1a1aa" stroke-width="1" stroke-dasharray="3 2" />
-            <text x="344" y="191" fill="#fafafa" font-size="10" font-weight="600" font-family="Inter, sans-serif">SUBMENTAL TOPLAMA</text>
-            <text x="38" y="189" fill="#fafafa" font-size="10" font-weight="600" font-family="Inter, sans-serif">GERİYE HİZALA</text>
-          </svg>`,
-        sections: [
-          {
-            title: '1. Doğru Dil Pozisyonu (“NG” Tekniği)',
-            items: [
-              '“İNG” veya “NG” sesi çıkarın; dilin sadece ucu değil arka 1/3 kısmı da yumuşak damağa yapışmalıdır.',
-              'Dil ucu ön dişlere baskı yapmamalı, üst diş etinin hemen gerisinde durmalıdır.'
-            ]
-          },
-          {
-            title: '2. Chin Tuck Set & Süre Planı',
-            items: [
-              'Başınızı yukarı veya aşağı eğmeden çenenizi düz bir hat boyunca geriye çekip boynunuzu uzatın.',
-              'Günde 3 set × 10–15 tekrar veya sırt/baş duvara yaslı şekilde 30 saniye sabit tutma uygulayın.',
-              'Dişler birbirine hafif temas etmeli veya çok az açık olmalıdır; asla sıkmayın (clenching).'
-            ]
-          },
-          {
-            title: '3. Sık Yapılan Hatalar',
-            items: [
-              'Sadece dil ucunu damağa koymak çene altı dokuyu kaldırmaz.',
-              'Baş öne eğik (forward head posture) dururken yapılan mewing etkili olmaz.'
-            ]
-          }
-        ],
-        warning: 'Gerçekçi Beklenti: Yetişkinlerde kemik yapısı mucizevi şekilde değişmez. Ancak doğru postür gıdı altı yumuşak dokuyu anında toparlayıp boyun-çene açısını (submental line) belirgin şekilde keskinleştirir.'
-      },
-      {
-        id: 'debloat',
-        title: 'Vücut Yağı & Ödem Kontrolü',
-        subtitle: 'Yüz Konturu Netliği (Debloating)',
-        target: 'Elmacık kemiği görünürlüğü ve çene hattı (jawline) keskinliği',
-        preview: 'En yüksek görsel geri dönüş (ROI) sağlayan adım: elmacık ve çene hattını en hızlı belirginleştirme.',
-        overviewSummary: 'Yüzdeki mevcut kemik yapısının üzerini örten en büyük engel yağ oranı ve ödemdir. Sodyum-potasyum dengesi ve su kontrolü birkaç günde gözle görülür netlik sağlar.',
-        svgCard: `
-          <svg viewBox="0 0 240 135" class="h-full w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="44" y="24" width="152" height="86" rx="10" stroke="#27272a" stroke-width="1.2" />
-            <polyline points="62,92 98,78 134,58 178,40" stroke="#fafafa" stroke-width="2" />
-            <circle cx="62" cy="92" r="3" fill="#71717a" />
-            <circle cx="178" cy="40" r="3.5" fill="#fafafa" />
-            <text x="58" y="104" fill="#71717a" font-size="7.5" font-family="Inter, sans-serif">ÖDEMLİ</text>
-            <text x="150" y="34" fill="#fafafa" font-size="7.5" font-family="Inter, sans-serif">NET KONTUR</text>
-          </svg>`,
-        svgDetail: `
-          <svg viewBox="0 0 480 240" class="h-full w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="48" y="28" width="384" height="184" rx="14" stroke="#27272a" stroke-width="1.5" />
-            <line x1="88" y1="168" x2="392" y2="168" stroke="#3f3f46" stroke-width="1" />
-            <line x1="88" y1="68" x2="392" y2="68" stroke="#27272a" stroke-width="1" stroke-dasharray="4 4" />
-            <path d="M104 152 Q 190 128, 250 96 T 376 66" stroke="#fafafa" stroke-width="3" fill="none" />
-            <circle cx="104" cy="152" r="5" fill="#71717a" />
-            <circle cx="250" cy="96" r="5" fill="#d4d4d8" />
-            <circle cx="376" cy="66" r="6" fill="#fafafa" />
-            <text x="88" y="190" fill="#a1a1aa" font-size="9.5" font-family="Inter, sans-serif">1. SODYUM KISITLA</text>
-            <text x="206" y="190" fill="#d4d4d8" font-size="9.5" font-family="Inter, sans-serif">2. SU &amp; POTASYUM</text>
-            <text x="328" y="190" fill="#fafafa" font-size="9.5" font-weight="600" font-family="Inter, sans-serif">3. %10-12 YAĞ</text>
-            <text x="306" y="50" fill="#fafafa" font-size="10" font-weight="700" font-family="Inter, sans-serif">KEMİK HATTI NETLİĞİ</text>
-          </svg>`,
-        sections: [
-          {
-            title: '1. İdeal Vücut Yağ Oranı',
-            items: [
-              'Elmacık ve çene kemiği hattının görünür olması için erkeklerde %10–12, kadınlarda %18–20 bandı en yüksek netliği sağlar.',
-              'Hafif kalori açığı + yüksek protein + düzenli direnç antrenmanı ile kas kaybetmeden yüz yağını düşürün.'
-            ]
-          },
-          {
-            title: '2. Günlük Ödem Atma (Sodyum / Potasyum)',
-            items: [
-              'Aşırı tuzlu ve paketli gıdaları azaltın; gün içinde 2.5–3 litre su tüketin.',
-              'Potasyum açısından zengin besinler (muz, avokado, yeşil yapraklılar) su dengesini hızla toparlar.'
-            ]
-          },
-          {
-            title: '3. Uyku & Sabah Şişkinliği',
-            items: [
-              '7–8 saat düzenli uyku ve başın hafif yüksekte (ekstra yastık) konumlanması sabah yüz ödemini belirgin şekilde azaltır.',
-              'Yüzüstü uyumak yerine sırtüstü uyumak hem ödem hem simetri için daha uygundur.'
-            ]
-          }
-        ],
-        warning: 'Önemli Not: Aşırı susuz kalmak (dehidrasyon) ödemi azaltmaz; aksine vücudun su tutma refleksini tetikleyip yüzü daha şiş gösterir.'
-      },
-      {
-        id: 'framing',
-        title: 'Saç & Kaş Çerçevelemesi',
-        subtitle: 'Üst & Alt Yüz Dengesi (Framing)',
-        target: 'Yüz üçlüleri dengesi ve göz-kaş kontrastı',
-        preview: 'Yüz şekli ve alın oranına uygun saç kesimi ve kaş formuyla genel uyumu yukarı taşıma.',
-        overviewSummary: 'Doğru saç kesimi uzun alın veya dar çene algısını dengeleyebilir; düz ve doğal yoğunluktaki kaşlar bakış odağını doğrudan güçlendirir.',
-        svgCard: `
-          <svg viewBox="0 0 240 135" class="h-full w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="78" y="20" width="84" height="96" rx="22" stroke="#52525b" stroke-width="1.4" />
-            <line x1="62" y1="50" x2="178" y2="50" stroke="#fafafa" stroke-width="1" stroke-dasharray="3 2" />
-            <line x1="62" y1="84" x2="178" y2="84" stroke="#fafafa" stroke-width="1" stroke-dasharray="3 2" />
-            <line x1="94" y1="60" x2="114" y2="61" stroke="#fafafa" stroke-width="2.4" stroke-linecap="round" />
-            <line x1="146" y1="60" x2="126" y2="61" stroke="#fafafa" stroke-width="2.4" stroke-linecap="round" />
-            <text x="16" y="53" fill="#a1a1aa" font-size="7.5" font-family="Inter, sans-serif">ÜST 1/3</text>
-            <text x="16" y="87" fill="#a1a1aa" font-size="7.5" font-family="Inter, sans-serif">ORTA 1/3</text>
-          </svg>`,
-        svgDetail: `
-          <svg viewBox="0 0 480 240" class="h-full w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M180 78C180 42 204 28 240 28C276 28 300 42 300 78V148L278 190L240 208L202 190L180 148V78Z" stroke="#71717a" stroke-width="1.8" />
-            <line x1="112" y1="78" x2="368" y2="78" stroke="#fafafa" stroke-width="1" stroke-dasharray="4 3" />
-            <line x1="112" y1="138" x2="368" y2="138" stroke="#fafafa" stroke-width="1" stroke-dasharray="4 3" />
-            <line x1="196" y1="98" x2="230" y2="100" stroke="#fafafa" stroke-width="4" stroke-linecap="round" />
-            <line x1="284" y1="98" x2="250" y2="100" stroke="#fafafa" stroke-width="4" stroke-linecap="round" />
-            <text x="20" y="81" fill="#fafafa" font-size="10" font-weight="600" font-family="Inter, sans-serif">ALIN / SAÇ ÇİZGİSİ</text>
-            <text x="20" y="141" fill="#fafafa" font-size="10" font-weight="600" font-family="Inter, sans-serif">ORTA YÜZ SINIRI</text>
-            <text x="316" y="102" fill="#fafafa" font-size="10" font-weight="600" font-family="Inter, sans-serif">DÜZ &amp; DÜŞÜK KAŞ</text>
-          </svg>`,
-        sections: [
-          {
-            title: '1. Yüz Şekline Göre Saç Kesimi',
-            items: [
-              'Uzun/oval yüzlerde yanları çok kısaltıp üstü aşırı uzatmak yüzü daha uzun gösterir; alnı hafif örten dokulu kesimler oranı dengeler.',
-              'Yuvarlak/geniş yüzlerde üstte hafif hacim ve yanlarda toplu geçişler daha keskin bir çerçeve oluşturur.'
-            ]
-          },
-          {
-            title: '2. Kaş Formu & Yoğunluğu',
-            items: [
-              'Daha dengeli ve keskin bakış için düz ve düşük kaş kavisi korunmalıdır.',
-              'Sadece kaş ortası ve dışa taşan dağınık kılları temizleyin; doğal kalınlığı inceltmeyin.'
-            ]
-          },
-          {
-            title: '3. Sakal / Çene Çerçevesi',
-            items: [
-              'Çene gerideyse (recessed) hafif şekilli ve boyun çizgisi temizlenmiş kirli sakal yan profilde illüzyon desteği sağlar.',
-              'Zaten keskin bir çene hattınız varsa sinekkaydı veya çok kısa sakal kemik hatlarını daha net öne çıkarır.'
-            ]
-          }
-        ],
-        warning: 'İpucu: Aşırı yüksek alın ve ince kaş birleşimi yüz kontrastını düşürür. Saç ve kaş tonunun birbiriyle uyumlu olması odak noktasını göz bölgesinde toplar.'
-      },
-      {
-        id: 'skincare',
-        title: 'Cilt Bakımı & Kontur Netliği',
-        subtitle: 'Doku, Parlaklık & SPF',
-        target: 'Cilt bariyeri, pürüzsüz doku ve ışık-gölge kırılımı',
-        preview: 'Pürüzsüz cilt dokusu ve dengeli renk tonuyla ışığın kemik hatlarındaki kırılımını öne çıkarma.',
-        overviewSummary: 'Temiz ve dengeli cilt yüzeyi, gün ışığında elmacık kemiği ve çene hattının gölge geçişlerini çok daha keskin ve sağlıklı yansıtır.',
-        svgCard: `
-          <svg viewBox="0 0 240 135" class="h-full w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="46" y="34" width="148" height="18" rx="4" fill="#fafafa" fill-opacity="0.16" stroke="#fafafa" stroke-width="1.2" />
-            <rect x="46" y="58" width="148" height="22" rx="4" fill="#fafafa" fill-opacity="0.08" stroke="#a1a1aa" stroke-width="1.2" />
-            <rect x="46" y="86" width="148" height="22" rx="4" fill="#09090b" stroke="#52525b" stroke-width="1.2" />
-            <text x="56" y="46" fill="#fafafa" font-size="8" font-family="Inter, sans-serif">SPF 30+ / BARİYER</text>
-            <text x="56" y="72" fill="#d4d4d8" font-size="8" font-family="Inter, sans-serif">TEMİZLEME &amp; NEM</text>
-            <text x="56" y="100" fill="#a1a1aa" font-size="8" font-family="Inter, sans-serif">GECE YENİLEME</text>
-          </svg>`,
-        svgDetail: `
-          <svg viewBox="0 0 480 240" class="h-full w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="74" y="48" width="248" height="36" rx="8" fill="#fafafa" fill-opacity="0.2" stroke="#fafafa" stroke-width="1.8" />
-            <rect x="74" y="96" width="248" height="44" rx="8" fill="#fafafa" fill-opacity="0.09" stroke="#a1a1aa" stroke-width="1.5" />
-            <rect x="74" y="152" width="248" height="44" rx="8" fill="#09090b" stroke="#52525b" stroke-width="1.5" />
-            <line x1="322" y1="66" x2="358" y2="66" stroke="#fafafa" stroke-width="1.2" stroke-dasharray="3 2" />
-            <line x1="322" y1="118" x2="358" y2="118" stroke="#a1a1aa" stroke-width="1.2" stroke-dasharray="3 2" />
-            <line x1="322" y1="174" x2="358" y2="174" stroke="#71717a" stroke-width="1.2" stroke-dasharray="3 2" />
-            <text x="364" y="70" fill="#fafafa" font-size="10" font-weight="600" font-family="Inter, sans-serif">GÜNDÜZ: SPF 30+</text>
-            <text x="364" y="122" fill="#d4d4d8" font-size="10" font-weight="600" font-family="Inter, sans-serif">NEM &amp; TEMİZLİK</text>
-            <text x="364" y="178" fill="#a1a1aa" font-size="10" font-weight="600" font-family="Inter, sans-serif">AKŞAM: RETİNOİD</text>
-            <text x="92" y="71" fill="#fafafa" font-size="10" font-weight="600" font-family="Inter, sans-serif">EPİDERMİS KORUMA</text>
-            <text x="92" y="122" fill="#e4e4e7" font-size="10" font-family="Inter, sans-serif">SU &amp; BARİYER DENGESİ</text>
-            <text x="92" y="178" fill="#a1a1aa" font-size="10" font-family="Inter, sans-serif">GÖZENEK &amp; HÜCRE YENİLEME</text>
-          </svg>`,
-        sections: [
-          {
-            title: '1. Temel 3 Adımlı Günlük Rutin',
-            items: [
-              'Sabah-akşam cildi kurutmayan nazik bir yüz temizleyici kullanın.',
-              'Cilt tipinize uygun hafif bir nemlendirici ile bariyeri koruyun.',
-              'Gündüzleri bulutlu havalarda bile mutlaka geniş spektrumlu SPF 30+ güneş kremi sürün.'
-            ]
-          },
-          {
-            title: '2. Akşam Destek Adımı (Haftalık)',
-            items: [
-              'Doku yenileme için haftada 2–3 gece düşük konsantrasyonlu retinoid ile başlayabilirsiniz.',
-              'Siyah nokta ve gözenek görünümü için haftada 1–2 gece salisilik asit (BHA) ekleyin.'
-            ]
-          },
-          {
-            title: '3. Sık Yapılan Hatalar',
-            items: [
-              'Aynı gece hem retinoid hem güçlü asit kullanmak bariyeri yakıp kızarıklık oluşturur.',
-              'Güneş kremi olmadan kullanılan aktif içerikler leke riskini artırır.'
-            ]
-          }
-        ],
-        warning: 'Kontur Etkisi: Pürüzsüz ve mat-sağlıklı cilt yüzeyi, elmacık kemiği ve çene hattındaki ışık-gölge kırılımını çok daha keskin gösterir.'
-      },
-      {
-        id: 'height',
-        title: 'Boy Uzatma & Postür Optimizasyonu',
-        subtitle: 'Omurga Dekompresyonu & GH Desteği',
-        target: 'Omurga hizası, pelvik eğim (APT) ve potansiyel dik duruş kazanımı',
-        preview: 'Omurga dekompresyonu, postür düzeltme ve derin uyku/GH optimizasyonuyla 2–5 cm arası daha uzun ve dik bir duruş.',
-        overviewSummary: 'Yetişkinlerde büyüme plakları kapandıktan sonra kemik sınırı genetiktir; ancak omurgayı rahatlatmak (dekompresyon), kamburluk ve pelvik eğimi (APT) düzeltmek, derin uykuda doğal GH salınımını desteklemek 2–5 cm arası görünür/postürel boy artışı sağlar ve kalan büyüme potansiyelini maksimumda tutar.',
-        svgCard: `
-          <svg viewBox="0 0 240 135" class="h-full w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <line x1="176" y1="20" x2="176" y2="116" stroke="#3f3f46" stroke-width="1" stroke-dasharray="3 3" />
-            <line x1="170" y1="20" x2="182" y2="20" stroke="#fafafa" stroke-width="1.2" />
-            <line x1="170" y1="116" x2="182" y2="116" stroke="#fafafa" stroke-width="1.2" />
-            <path d="M176 26L173 32H179L176 26Z" fill="#fafafa" />
-            <path d="M176 110L173 104H179L176 110Z" fill="#fafafa" />
-            <path d="M84 30C70 48 92 68 78 90C74 98 76 106 80 112" stroke="#52525b" stroke-width="1.6" stroke-dasharray="3 2" stroke-linecap="round" />
-            <line x1="132" y1="24" x2="132" y2="112" stroke="#fafafa" stroke-width="2" stroke-linecap="round" />
-            <circle cx="132" cy="24" r="3" fill="#fafafa" />
-            <circle cx="132" cy="52" r="2.2" fill="#fafafa" />
-            <circle cx="132" cy="80" r="2.2" fill="#fafafa" />
-            <circle cx="132" cy="112" r="3" fill="#fafafa" />
-            <text x="48" y="124" fill="#71717a" font-size="7.5" font-family="Inter, sans-serif">EĞİK</text>
-            <text x="120" y="124" fill="#fafafa" font-size="7.5" font-family="Inter, sans-serif">DİK HİZA</text>
-            <text x="184" y="70" fill="#fafafa" font-size="7.5" font-family="Inter, sans-serif">+2-5 cm</text>
-          </svg>`,
-        svgDetail: `
-          <svg viewBox="0 0 480 240" class="h-full w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <line x1="220" y1="18" x2="220" y2="222" stroke="#27272a" stroke-width="1" stroke-dasharray="4 4" />
-            <path d="M168 48C142 78 182 116 158 158C152 174 156 190 162 204" stroke="#52525b" stroke-width="2" stroke-dasharray="4 3" stroke-linecap="round" />
-            <text x="120" y="218" fill="#71717a" font-size="9" font-family="Inter, sans-serif">EĞİK POSTÜR / APT</text>
-            <line x1="258" y1="30" x2="258" y2="204" stroke="#fafafa" stroke-width="3" stroke-linecap="round" />
-            <circle cx="258" cy="30" r="6" fill="#09090b" stroke="#fafafa" stroke-width="2" />
-            <circle cx="258" cy="76" r="4" fill="#fafafa" />
-            <circle cx="258" cy="118" r="4" fill="#fafafa" />
-            <circle cx="258" cy="160" r="4" fill="#fafafa" />
-            <circle cx="258" cy="204" r="5" fill="#fafafa" />
-            <line x1="306" y1="30" x2="306" y2="204" stroke="#a1a1aa" stroke-width="1.2" stroke-dasharray="3 3" />
-            <line x1="298" y1="30" x2="314" y2="30" stroke="#fafafa" stroke-width="1.5" />
-            <line x1="298" y1="204" x2="314" y2="204" stroke="#fafafa" stroke-width="1.5" />
-            <line x1="264" y1="54" x2="338" y2="54" stroke="#fafafa" stroke-width="1" stroke-dasharray="3 2" />
-            <text x="344" y="57" fill="#fafafa" font-size="10" font-weight="600" font-family="Inter, sans-serif">SERVİKAL HİZA</text>
-            <line x1="264" y1="118" x2="338" y2="118" stroke="#fafafa" stroke-width="1" stroke-dasharray="3 2" />
-            <text x="344" y="121" fill="#fafafa" font-size="10" font-weight="600" font-family="Inter, sans-serif">OMURGA DEKOMPRESYONU</text>
-            <line x1="264" y1="182" x2="338" y2="182" stroke="#fafafa" stroke-width="1" stroke-dasharray="3 2" />
-            <text x="344" y="185" fill="#fafafa" font-size="10" font-weight="600" font-family="Inter, sans-serif">PELVİK EĞİM / APT DÜZELTME</text>
-            <text x="234" y="218" fill="#fafafa" font-size="9.5" font-weight="600" font-family="Inter, sans-serif">DİK &amp; AÇIK HİZA (+2–5 cm)</text>
-          </svg>`,
-        sections: [
-          {
-            title: '1. Omurga Dekompresyonu (Günlük)',
-            items: [
-              'Barfiks Demirinde Asılma (Dead Hang): Her gün 3 set × 30–60 saniye omuzları gevşeterek asılın; gün boyu sıkışan omurlar arası diskleri rahatlatır.',
-              'Kobra Esnemesi (Cobra Stretch): Yere yüzüstü uzanıp ellerle gövdeyi yukarı kaldırarak 3 set × 30 saniye uygulayın.'
-            ]
-          },
-          {
-            title: '2. Postür & APT (Anterior Pelvic Tilt) Düzeltme',
-            items: [
-              'Glute Bridge (Kalça Köprüsü): 3 set × 15 tekrar ile pelvik tabanı ve kalça kaslarını güçlendirin.',
-              'Plank: 3 set × 45–60 saniye ile karın çekirdeğini (core) kilitleyerek bel çukurunu dengeleyin.',
-              'Kalça Fleksörü Esnetme (Lunging Hip Flexor Stretch): Her iki bacak için 2 set × 40 saniye uygulayarak öne devrilmiş pelvisi geri hizalayın.'
-            ]
-          },
-          {
-            title: '3. Derin Uyku & Doğal GH (Büyüme Hormonu) Optimizasyonu',
-            items: [
-              'Büyüme hormonu (GH) en yüksek seviyede derin uyku fazında salgılanır; her gece 8–9 saat kesintisiz uyuyun.',
-              'İnsülin yükselmesinin GH salınımını baskılamaması için yatmadan 2–3 saat önce ağır karbonhidrat ve şekeri kesin.'
-            ]
-          },
-          {
-            title: '4. Beslenme & Yüksek Yoğunluklu Egzersiz',
-            items: [
-              'Günlük yeterli protein alımı, D3 + K2 vitamini, kalsiyum ve çinko desteği kemik/kıkırdak sağlığını korur.',
-              'Haftada 2 gün yüksek yoğunluklu sprint veya zıplama (plyometrics) çalışmaları doğal hormon yanıtını destekler.'
-            ]
-          }
-        ],
-        warning: 'Gerçekçi Beklenti: Epifiz plakları kapandıktan sonra kemik boyu uzamaz; ancak kifoz, skolyoz eğilimi ve anterior pelvic tilt düzeltilip omurga dekompresyonu sağlandığında 2–5 cm arası daha uzun ve dik bir duruş elde edilir.'
-      },
-      {
         id: 'leanmaxxing',
         title: 'Leanmaxxing to Sub 10% BF',
         subtitle: 'Yüz Yağını Düşürme & Hollow Cheeks',
+        difficulty: 'Orta–Yüksek',
+        duration: '6–16 Hafta',
+        roi: 'Çok Yüksek',
         target: 'Elmacık kemiği görünürlüğü, çene hattı (jawline) keskinliği ve alt yüz hacmini daraltma',
         preview: 'Erkeklerde %10 altı yağ oranına inerek mevcut kemik yapısını ve yanak çukurlarını (hollow cheeks) maksimuma çıkarma.',
         overviewSummary: 'Görsel geri dönüşü (ROI) en yüksek adımdır. Çoğu kişide zayıf sanılan kemik yapısı aslında %15–20+ yağ oranı ve yüz ödeminin altında gizlidir. Kademeli yağ yakımı ile gonial açı ve zigoma hattı belirgin şekilde ortaya çıkar.',
-        svgCard: `
-          <svg viewBox="0 0 240 135" class="h-full w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M84 22H156V70L140 108L120 118L100 108L84 70V22Z" stroke="#52525b" stroke-width="1.3" stroke-dasharray="3 2" />
-            <path d="M90 26H150V66L134 102L120 110L106 102L90 66V26Z" stroke="#fafafa" stroke-width="1.7" />
-            <path d="M96 68L108 82L98 94" stroke="#fafafa" stroke-width="1.2" opacity="0.85" />
-            <path d="M144 68L132 82L142 94" stroke="#fafafa" stroke-width="1.2" opacity="0.85" />
-            <text x="16" y="72" fill="#a1a1aa" font-size="7.5" font-family="Inter, sans-serif">SUB %10</text>
-            <text x="168" y="72" fill="#fafafa" font-size="7.5" font-family="Inter, sans-serif">HOLLOW</text>
-          </svg>`,
-        svgDetail: `
-          <svg viewBox="0 0 480 240" class="h-full w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M170 28H310V116L278 190L240 210L202 190L170 116V28Z" stroke="#52525b" stroke-width="1.5" stroke-dasharray="5 4" />
-            <path d="M184 36H296V110L268 180L240 198L212 180L184 110V36Z" stroke="#fafafa" stroke-width="2.2" />
-            <path d="M196 112L218 140L200 166" stroke="#fafafa" stroke-width="1.8" />
-            <path d="M284 112L262 140L280 166" stroke="#fafafa" stroke-width="1.8" />
-            <line x1="88" y1="112" x2="184" y2="112" stroke="#a1a1aa" stroke-width="1" stroke-dasharray="3 2" />
-            <text x="14" y="115" fill="#fafafa" font-size="10" font-weight="600" font-family="Inter, sans-serif">ZİGOMA ÇIKINTISI</text>
-            <line x1="296" y1="142" x2="378" y2="142" stroke="#fafafa" stroke-width="1.2" stroke-dasharray="3 2" />
-            <text x="384" y="145" fill="#fafafa" font-size="10" font-weight="600" font-family="Inter, sans-serif">HOLLOW CHEEK</text>
-            <text x="192" y="226" fill="#a1a1aa" font-size="9.5" font-family="Inter, sans-serif">KONTROLLÜ YAĞ ORANI (%8–10)</text>
-          </svg>`,
-        sections: [
+        svgCard: `<svg viewBox="0 0 240 135" class="h-full w-full" fill="none"><path d="M84 22H156V70L140 108L120 118L100 108L84 70V22Z" stroke="#52525b" stroke-width="1.3" stroke-dasharray="3 2"/><path d="M90 26H150V66L134 102L120 110L106 102L90 66V26Z" stroke="#fafafa" stroke-width="1.7"/><path d="M96 68L108 82L98 94" stroke="#fafafa" stroke-width="1.2"/><path d="M144 68L132 82L142 94" stroke="#fafafa" stroke-width="1.2"/><text x="16" y="72" fill="#a1a1aa" font-size="7.5" font-family="Inter,sans-serif">SUB %10</text><text x="168" y="72" fill="#fafafa" font-size="7.5" font-family="Inter,sans-serif">HOLLOW</text></svg>`,
+        svgDetail: `<svg viewBox="0 0 480 240" class="h-full w-full" fill="none"><path d="M170 28H310V116L278 190L240 210L202 190L170 116V28Z" stroke="#52525b" stroke-width="1.5" stroke-dasharray="5 4"/><path d="M184 36H296V110L268 180L240 198L212 180L184 110V36Z" stroke="#fafafa" stroke-width="2.2"/><path d="M196 112L218 140L200 166" stroke="#fafafa" stroke-width="1.8"/><path d="M284 112L262 140L280 166" stroke="#fafafa" stroke-width="1.8"/><text x="18" y="115" fill="#fafafa" font-size="10" font-weight="600" font-family="Inter,sans-serif">ZİGOMA ÇIKINTISI</text><text x="380" y="145" fill="#fafafa" font-size="10" font-weight="600" font-family="Inter,sans-serif">HOLLOW CHEEK</text></svg>`,
+        steps: [
           {
-            title: '1. Kalori Açığı & Protein Hedefi',
-            items: [
-              'Günlük bakım kalorinizin 300–500 kcal altında kademeli açık oluşturun; haftada 0.5–0.7 kg kayıp kas dokusunu korur.',
-              'Vücut ağırlığının kg başına 1.8–2.2 g protein tüketerek yüzün çökük/yorgun değil keskin kalmasını sağlayın.'
-            ]
+            badge: 'ADIM 1',
+            title: 'Bukkal Bölge & Elmacık Altı Gölge Hattı',
+            svg: `<svg viewBox="0 0 320 200" class="h-full w-full" fill="none"><ellipse cx="160" cy="100" rx="68" ry="80" stroke="#52525b" stroke-width="1.4"/><path d="M108 92L134 114L114 138" fill="#fafafa" fill-opacity="0.16" stroke="#fafafa" stroke-width="2"/><path d="M212 92L186 114L206 138" fill="#fafafa" fill-opacity="0.16" stroke="#fafafa" stroke-width="2"/><circle cx="114" cy="92" r="4" fill="#fafafa"/><circle cx="206" cy="92" r="4" fill="#fafafa"/><line x1="26" y1="92" x2="108" y2="92" stroke="#a1a1aa" stroke-width="1" stroke-dasharray="3 2"/><text x="18" y="84" fill="#fafafa" font-size="9" font-weight="600" font-family="Inter,sans-serif">ZİGOMA</text><line x1="208" y1="126" x2="294" y2="126" stroke="#a1a1aa" stroke-width="1" stroke-dasharray="3 2"/><text x="236" y="118" fill="#fafafa" font-size="9" font-weight="600" font-family="Inter,sans-serif">BUKKAL ÇUKUR</text></svg>`,
+            text: 'Erkeklerde yüzdeki keskin hatların ortaya çıkmasını engelleyen temel etken kemik eksikliği değil, çoğu zaman %15–20 ve üzeri vücut yağ oranıyla birlikte bukkal yağ dokusunun ve deri altı ödemin elmacık altı çukurları doldurmasıdır. Vücut yağı kademeli olarak %8–10 bandına indiğinde yanak içindeki yumuşak doku hacmi küçülür ve zigomatik kemik çıkıntısı ile masseter arasındaki gölge çizgisi doğal olarak belirginleşir. Günlük 300–500 kcal arası kontrollü bir kalori açığı oluşturun ve kas kaybını önlemek için kilogram başına 1.8–2.2 g protein tüketin.'
           },
           {
-            title: '2. LISS Kardiyo & Direnç Antrenmanı',
-            items: [
-              'Her gün 10.000+ adım (düşük yoğunluklu yürüyüş) kortizolü fırlatmadan yağ yakımını hızlandırır.',
-              'Haftada 3–4 gün ağır bileşik hareketler (omuz, sırt, göğüs) ile omuz-bel oranını koruyun.'
-            ]
+            badge: 'ADIM 2',
+            title: 'Çene Hattı (Jawline) & Hyoid Deri Altı Yağ',
+            svg: `<svg viewBox="0 0 320 200" class="h-full w-full" fill="none"><path d="M110 34C152 34 176 58 180 94L196 122L178 134L174 158L128 158L118 182" stroke="#52525b" stroke-width="1.5"/><polyline points="122,126 128,158 174,158" stroke="#fafafa" stroke-width="2.4"/><circle cx="128" cy="158" r="4" fill="#fafafa"/><circle cx="174" cy="158" r="4" fill="#fafafa"/><line x1="178" y1="158" x2="250" y2="158" stroke="#a1a1aa" stroke-width="1" stroke-dasharray="3 2"/><text x="196" y="150" fill="#fafafa" font-size="9" font-weight="600" font-family="Inter,sans-serif">HYOID / GIDI HATTI</text><text x="36" y="158" fill="#fafafa" font-size="9" font-weight="600" font-family="Inter,sans-serif">GONION</text></svg>`,
+            text: 'Çene ucunun ve gonial açının yandan net okunabilmesi için boyun ile çene arasındaki deri altı yağ katmanının incelmesi gerekir. Sadece bölgesel yüz egzersizleriyle çene altı yağı erimez; toplam vücut yağ oranı düştükçe alt yüz ve gıdı bölgesindeki dolgunluk da azalır. Ağırlık antrenmanlarını haftada 3–4 gün koruyarak metabolizmayı yüksek tutun ve günlük 10.000+ adım (LISS kardiyo) ekleyerek kortizolü fırlatmadan yağ yakımını hızlandırın.'
           },
           {
-            title: '3. Ödem Temizliği (Son %2 Fark)',
-            items: [
-              'Günlük 3 litre su tüketip aşırı tuzlu ve paketli karbonhidratları sınırlayın.',
-              'Potasyum (muz, avokado, yeşil yapraklılar) alımını artırarak yanak altı su tutulumunu indirin.'
-            ]
+            badge: 'ADIM 3',
+            title: 'Sodyum / Potasyum Dengesi & Ödem Atımı',
+            svg: `<svg viewBox="0 0 320 200" class="h-full w-full" fill="none"><rect x="44" y="34" width="232" height="132" rx="12" stroke="#27272a" stroke-width="1.4"/><path d="M68 136 Q 130 116, 178 86 T 252 58" stroke="#fafafa" stroke-width="2.5"/><circle cx="68" cy="136" r="4" fill="#71717a"/><circle cx="178" cy="86" r="4" fill="#d4d4d8"/><circle cx="252" cy="58" r="5" fill="#fafafa"/><text x="58" y="154" fill="#a1a1aa" font-size="8.5" font-family="Inter,sans-serif">ÖDEMLİ</text><text x="148" y="154" fill="#d4d4d8" font-size="8.5" font-family="Inter,sans-serif">3L SU + K+</text><text x="218" y="48" fill="#fafafa" font-size="8.5" font-weight="700" font-family="Inter,sans-serif">NET KONTUR</text></svg>`,
+            text: 'Düşük yağ oranına ulaşılsa bile yüksek tuzlu, işlenmiş karbonhidrat ağırlıklı beslenme ve düzensiz su tüketimi yüzü 1–2 günde şiş (bloated) gösterebilir. Günlük 3 litre civarı su tüketimi, paketli/tuzlu gıdaların kesilmesi ve potasyum açısından zengin doğal besinlerin (muz, ıspanak, avokado, patates) dengeli alınması hücre dışı sıvı birikimini azaltarak yüz hatlarını keskinleştirir. %8 altında uzun süre kalmak hormon dengesini bozabileceği için %9–11 bandında koruma dönemine geçin.'
           }
         ],
         warning: 'Sağlık Uyarısı: %8 yağ oranının altında uzun süre kalmak hormon dengesini, uyku kalitesini ve enerji seviyesini düşürebilir. %9–11 bandını sürdürülebilir hedef olarak koruyun.'
@@ -1363,90 +1008,66 @@
         id: 'skincare_pro',
         title: 'Skincare: Akne & Göz Altı',
         subtitle: 'Akne Kontrolü & Dark Circles',
+        difficulty: 'Düşük',
+        duration: '3–8 Hafta',
+        roi: 'Çok Yüksek',
         target: 'Pürüzsüz cilt yüzeyi, leke kontrolü ve aydınlık göz altı kontrastı',
         preview: 'Akne inflamasyonunu durdurma ve göz altı morluklarını azaltarak ışık-gölge kırılımını ve bakış enerjisini düzeltme.',
         overviewSummary: 'Aktif akne ve göz altı morlukları (dark circles), yüzdeki kemik hatlarının okunabilirliğini düşürür ve kişiyi olduğundan yorgun gösterir. Hedefli aktif içerikler ve uyku düzeni birkaç haftada belirgin fark yaratır.',
-        svgCard: `
-          <svg viewBox="0 0 240 135" class="h-full w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M58 64C76 46 100 46 116 64C100 76 76 76 58 64Z" stroke="#fafafa" stroke-width="1.5" />
-            <path d="M124 64C140 46 164 46 182 64C164 76 140 76 124 64Z" stroke="#fafafa" stroke-width="1.5" />
-            <path d="M62 78C76 90 100 90 112 78" stroke="#a1a1aa" stroke-width="1.4" stroke-dasharray="3 2" />
-            <path d="M128 78C140 90 164 90 178 78" stroke="#a1a1aa" stroke-width="1.4" stroke-dasharray="3 2" />
-            <text x="64" y="106" fill="#fafafa" font-size="7.5" font-family="Inter, sans-serif">BHA + KAFEİN + SPF</text>
-          </svg>`,
-        svgDetail: `
-          <svg viewBox="0 0 480 240" class="h-full w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="44" y="34" width="392" height="172" rx="14" stroke="#27272a" stroke-width="1.5" />
-            <path d="M116 104C146 74 186 74 216 104C186 124 146 124 116 104Z" stroke="#fafafa" stroke-width="2" />
-            <path d="M264 104C294 74 334 74 364 104C334 124 294 124 264 104Z" stroke="#fafafa" stroke-width="2" />
-            <path d="M122 132C148 152 184 152 210 132" stroke="#a1a1aa" stroke-width="1.8" stroke-dasharray="4 3" />
-            <path d="M270 132C296 152 332 152 358 132" stroke="#a1a1aa" stroke-width="1.8" stroke-dasharray="4 3" />
-            <text x="116" y="180" fill="#fafafa" font-size="10" font-weight="600" font-family="Inter, sans-serif">AKŞAM: BHA / RETİNOİD (AKNE)</text>
-            <text x="292" y="180" fill="#d4d4d8" font-size="10" font-weight="600" font-family="Inter, sans-serif">SABAH: KAFEİN + SPF 50</text>
-          </svg>`,
-        sections: [
+        svgCard: `<svg viewBox="0 0 240 135" class="h-full w-full" fill="none"><path d="M58 64C76 46 100 46 116 64C100 76 76 76 58 64Z" stroke="#fafafa" stroke-width="1.5"/><path d="M124 64C140 46 164 46 182 64C164 76 140 76 124 64Z" stroke="#fafafa" stroke-width="1.5"/><path d="M62 78C76 90 100 90 112 78" stroke="#a1a1aa" stroke-width="1.4" stroke-dasharray="3 2"/><path d="M128 78C140 90 164 90 178 78" stroke="#a1a1aa" stroke-width="1.4" stroke-dasharray="3 2"/><text x="64" y="106" fill="#fafafa" font-size="7.5" font-family="Inter,sans-serif">BHA + KAFEİN + SPF</text></svg>`,
+        svgDetail: `<svg viewBox="0 0 480 240" class="h-full w-full" fill="none"><rect x="44" y="34" width="392" height="172" rx="14" stroke="#27272a" stroke-width="1.5"/><path d="M116 104C146 74 186 74 216 104C186 124 146 124 116 104Z" stroke="#fafafa" stroke-width="2"/><path d="M264 104C294 74 334 74 364 104C334 124 294 124 264 104Z" stroke="#fafafa" stroke-width="2"/><text x="116" y="180" fill="#fafafa" font-size="10" font-weight="600" font-family="Inter,sans-serif">AKŞAM: BHA / RETİNOİD (AKNE)</text><text x="292" y="180" fill="#d4d4d8" font-size="10" font-weight="600" font-family="Inter,sans-serif">SABAH: KAFEİN + SPF 50</text></svg>`,
+        steps: [
           {
-            title: '1. Akne & Kızarıklık Protokolü',
-            items: [
-              'Sabah-akşam nazik, sülfatsız temizleyici kullanın; yüzü sert havluyla ovmayın.',
-              'Haftada 2–3 gece %2 Salisilik Asit (BHA) veya düşük doz retinoid ile gözenekleri temizleyin.',
-              'Sivilce lekelerinin koyulaşmaması için her sabah geniş spektrumlu SPF 30–50+ sürün.'
-            ]
+            badge: 'ADIM 1',
+            title: 'T-Bölgesi & Gözenek / BHA-Retinoid',
+            svg: `<svg viewBox="0 0 320 200" class="h-full w-full" fill="none"><ellipse cx="160" cy="100" rx="64" ry="78" stroke="#52525b" stroke-width="1.4"/><path d="M120 52H200V74H174V136H146V74H120V52Z" fill="#fafafa" fill-opacity="0.16" stroke="#fafafa" stroke-width="1.8"/><text x="22" y="66" fill="#fafafa" font-size="9" font-weight="600" font-family="Inter,sans-serif">T-BÖLGESİ</text><line x1="88" y1="62" x2="120" y2="62" stroke="#a1a1aa" stroke-width="1" stroke-dasharray="3 2"/><text x="224" y="114" fill="#fafafa" font-size="9" font-weight="600" font-family="Inter,sans-serif">BHA / RETİNOİD</text></svg>`,
+            text: 'Akne, siyah nokta ve ciltteki kızarıklıklar yüzdeki ışık-gölge kırılımını bozarak kemik yapısının pürüzsüz ve net okunmasını engeller. Akşamları cildi kurutmayan nazik bir jel temizleyiciyle yüzünüzü yıkayın; ardından haftada 2–3 gece gözenek içine nüfuz eden %2 salisilik asit (BHA) veya hücre yenilenmesini hızlandıran düşük doz retinoid uygulayın. Bariyeri korumak için gözenek tıkamayan (non-comedogenic) hafif bir nemlendiriciyle tamamlayın.'
           },
           {
-            title: '2. Göz Altı Morlukları (Dark Circles)',
-            items: [
-              'Sabahları kafeinli göz serumu + 2–3 dakika soğuk kompres ile damar şişkinliğini indirin.',
-              'Burundan nefes alıp sırtüstü 7–8 saat düzenli uyumak kan göllenmesini azaltır.'
-            ]
+            badge: 'ADIM 2',
+            title: 'Periorbital Göz Altı Damarları / Kafein + Soğuk Kompres',
+            svg: `<svg viewBox="0 0 320 200" class="h-full w-full" fill="none"><path d="M64 92C88 68 122 68 144 92C122 110 88 110 64 92Z" stroke="#a1a1aa" stroke-width="1.6"/><path d="M176 92C198 68 232 68 256 92C232 110 198 110 176 92Z" stroke="#a1a1aa" stroke-width="1.6"/><path d="M70 112C90 132 122 132 138 112" stroke="#fafafa" stroke-width="2.2" stroke-dasharray="4 2"/><path d="M182 112C198 132 230 132 250 112" stroke="#fafafa" stroke-width="2.2" stroke-dasharray="4 2"/><text x="90" y="156" fill="#fafafa" font-size="9" font-weight="600" font-family="Inter,sans-serif">KAFEİN SERUM + SOĞUK KOMPRES</text></svg>`,
+            text: 'Göz altı morlukları ve torbalanma kişiyi olduğundan daha yorgun ve düşük enerjili gösterir. Sabahları damarları geçici olarak büzüştürüp şişliği indiren kafein içerikli göz serumu ve 2–3 dakika soğuk kompres uygulayabilirsiniz. Uzun vadede 7–8 saat düzenli sırtüstü uyku, burun solunumu ve yeterli su tüketimi göz çevresindeki kan dolaşımını ve lenfatik drenajı toparlar.'
           },
           {
-            title: '3. Hijyen & Bariyer Koruma',
-            items: [
-              'Yastık kılıfını haftada en az 2 kez değiştirin ve gün içinde ellerinizi yüzünüze götürmeyin.',
-              'Yağsız (non-comedogenic) bir nemlendirici ile bariyeri onarın.'
-            ]
+            badge: 'ADIM 3',
+            title: 'UV Bariyeri & SPF 50 Koruma',
+            svg: `<svg viewBox="0 0 320 200" class="h-full w-full" fill="none"><rect x="46" y="44" width="228" height="28" rx="6" fill="#fafafa" fill-opacity="0.22" stroke="#fafafa" stroke-width="1.8"/><rect x="46" y="84" width="228" height="34" rx="6" fill="#fafafa" fill-opacity="0.08" stroke="#a1a1aa" stroke-width="1.4"/><rect x="46" y="130" width="228" height="34" rx="6" fill="#09090b" stroke="#52525b" stroke-width="1.4"/><text x="64" y="62" fill="#fafafa" font-size="9.5" font-weight="700" font-family="Inter,sans-serif">SPF 30–50+ UV KALKANI</text><text x="64" y="105" fill="#d4d4d8" font-size="9" font-family="Inter,sans-serif">NEM &amp; BARİYER KATMANI</text><text x="64" y="151" fill="#a1a1aa" font-size="9" font-family="Inter,sans-serif">LEKE ÖNLEME (PIH KONTROLÜ)</text></svg>`,
+            text: 'Sivilce sonrası kalan kırmızı veya kahverengi izler (PIH) güneş ışığına maruz kaldığında koyulaşır ve aylarca geçmez. Bu yüzden her sabah (bulutlu havalarda bile) geniş spektrumlu SPF 30–50+ güneş kremi sürün. Cilt tonu eşitlendiğinde yüzdeki doğal ışık yansıması düzelir ve konturlar daha temiz görünür.'
           }
         ],
-        warning: 'Uyarı: BHA asit ve retinoidi aynı gece üst üste sürmek bariyeri tahriş eder ve kızarıklığı artırır; farklı gecelere bölün.'
+        warning: 'Uyarı: BHA asit ve retinoidi aynı gece üst üste sürmek bariyeri tahriş eder ve kızarıklığı artırır; mutlaka farklı gecelere bölün.'
       },
       {
         id: 'hairstyle_prettyboy',
         title: 'Hairstyle: Pretty Boy',
         subtitle: 'Alnı Örten Dokulu Kesimler',
+        difficulty: 'Düşük',
+        duration: 'Anında',
+        roi: 'Çok Yüksek',
         target: 'Üst 1/3 yüz oranı dengesi (alın) ve göz bölgesine odak toplama',
         preview: 'Geniş veya yüksek alnı doğal dökümle kapatan hacimli, mat ve katmanlı kesimlerle (mod cut, textured fringe, curtain bangs) yüz dengesi.',
         overviewSummary: 'Alın bölgesinin aşırı açık olması yüzü daha uzun gösterir. Ön kısımda katmanlı doku ve doğal döküm bırakan "pretty boy" kesimler üst yüz üçlüsünü dengeler ve tüm dikkati göz-kaş hattına çeker.',
-        svgCard: `
-          <svg viewBox="0 0 240 135" class="h-full w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M84 54C84 30 100 18 120 18C140 18 156 30 156 54V92L142 114L120 124L98 114L84 92V54Z" stroke="#52525b" stroke-width="1.3" />
-            <path d="M78 52C82 20 158 20 162 52C150 48 136 58 120 48C104 58 90 48 78 52Z" fill="#fafafa" fill-opacity="0.2" stroke="#fafafa" stroke-width="1.5" />
-            <line x1="62" y1="54" x2="178" y2="54" stroke="#a1a1aa" stroke-width="0.9" stroke-dasharray="3 2" />
-            <text x="16" y="57" fill="#fafafa" font-size="7.5" font-family="Inter, sans-serif">FRINGE</text>
-          </svg>`,
-        svgDetail: `
-          <svg viewBox="0 0 480 240" class="h-full w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M174 88C174 44 202 24 240 24C278 24 306 44 306 88V154L280 194L240 212L200 194L174 154V88Z" stroke="#71717a" stroke-width="1.6" />
-            <path d="M162 96C166 28 314 28 318 96C296 86 270 108 240 88C210 108 184 86 162 96Z" fill="#fafafa" fill-opacity="0.22" stroke="#fafafa" stroke-width="2" />
-            <line x1="108" y1="92" x2="372" y2="92" stroke="#a1a1aa" stroke-width="1" stroke-dasharray="4 3" />
-            <text x="18" y="95" fill="#fafafa" font-size="10" font-weight="600" font-family="Inter, sans-serif">ALIN DENGELEME</text>
-            <text x="328" y="56" fill="#d4d4d8" font-size="10" font-weight="600" font-family="Inter, sans-serif">KATMANLI DOKU</text>
-            <text x="190" y="228" fill="#a1a1aa" font-size="9.5" font-family="Inter, sans-serif">MAT HACİM • YANLAR TAPER</text>
-          </svg>`,
-        sections: [
+        svgCard: `<svg viewBox="0 0 240 135" class="h-full w-full" fill="none"><path d="M84 54C84 30 100 18 120 18C140 18 156 30 156 54V92L142 114L120 124L98 114L84 92V54Z" stroke="#52525b" stroke-width="1.3"/><path d="M78 52C82 20 158 20 162 52C150 48 136 58 120 48C104 58 90 48 78 52Z" fill="#fafafa" fill-opacity="0.2" stroke="#fafafa" stroke-width="1.5"/><text x="16" y="57" fill="#fafafa" font-size="7.5" font-family="Inter,sans-serif">FRINGE</text></svg>`,
+        svgDetail: `<svg viewBox="0 0 480 240" class="h-full w-full" fill="none"><path d="M174 88C174 44 202 24 240 24C278 24 306 44 306 88V154L280 194L240 212L200 194L174 154V88Z" stroke="#71717a" stroke-width="1.6"/><path d="M162 96C166 28 314 28 318 96C296 86 270 108 240 88C210 108 184 86 162 96Z" fill="#fafafa" fill-opacity="0.22" stroke="#fafafa" stroke-width="2"/><text x="18" y="95" fill="#fafafa" font-size="10" font-weight="600" font-family="Inter,sans-serif">ALIN DENGELEME</text></svg>`,
+        steps: [
           {
-            title: '1. Doğru Kesim İsteği (Berber Notları)',
-            items: [
-              'Üstte 8–12 cm katmanlı uzunluk bırakın; yanları sıfıra vurmak yerine makas geçişli veya düşük taper tutun.',
-              'Textured fringe, curtain bangs veya mod cut modelleri alın bölgesini doğal biçimde örter.'
-            ]
+            badge: 'ADIM 1',
+            title: 'Üst 1/3 Alın Oranı & Çerçeveleme',
+            svg: `<svg viewBox="0 0 320 200" class="h-full w-full" fill="none"><ellipse cx="160" cy="104" rx="56" ry="74" stroke="#52525b" stroke-width="1.4"/><line x1="80" y1="74" x2="240" y2="74" stroke="#fafafa" stroke-width="1.2" stroke-dasharray="4 3"/><line x1="80" y1="126" x2="240" y2="126" stroke="#a1a1aa" stroke-width="1" stroke-dasharray="3 3"/><path d="M100 72C106 32 214 32 220 72C198 62 178 82 160 66C142 82 122 62 100 72Z" fill="#fafafa" fill-opacity="0.2" stroke="#fafafa" stroke-width="1.8"/><text x="16" y="77" fill="#fafafa" font-size="8.5" font-weight="600" font-family="Inter,sans-serif">ÜST 1/3</text></svg>`,
+            text: 'İdeal yüz dengesinde alın, orta yüz ve alt yüz üçlülerinin birbiriyle uyumlu olması beklenir. Alın bölgesinin geniş, yüksek veya geride olması yüzü olduğundan uzun gösterebilir. Mod cut, textured fringe, curtain bangs veya middle part gibi hacimli ve alnı kısmen örten kesimler üst yüz üçlüsünü görsel olarak kısaltıp dengeleyerek dikkati doğrudan göz ve kaş bölgesine taşır.'
           },
           {
-            title: '2. Günlük Şekillendirme',
-            items: [
-              'Nemli saça deniz tuzu spreyi (sea salt spray) sıkıp parmaklarla doğal hacim verin.',
-              'Son dokunuş olarak çok az mat kil/pudra kullanın; parlak jöle saçı sönük ve seyrek gösterir.'
-            ]
+            badge: 'ADIM 2',
+            title: 'Yan Geçişler (Taper) & Siluet Dengesi',
+            svg: `<svg viewBox="0 0 320 200" class="h-full w-full" fill="none"><path d="M102 64C102 36 218 36 218 64V136L194 172H126L102 136V64Z" stroke="#52525b" stroke-width="1.4"/><path d="M96 76L106 122" stroke="#fafafa" stroke-width="3" stroke-linecap="round"/><path d="M224 76L214 122" stroke="#fafafa" stroke-width="3" stroke-linecap="round"/><text x="16" y="102" fill="#fafafa" font-size="8.5" font-weight="600" font-family="Inter,sans-serif">DÜŞÜK TAPER</text><text x="234" y="102" fill="#fafafa" font-size="8.5" font-weight="600" font-family="Inter,sans-serif">MAKAS GEÇİŞ</text></svg>`,
+            text: 'Yanları tamamen sıfıra vurmak (high fade/buzz) yüzün üst kısmını sivri ve orantısız gösterebilir. Bunun yerine kulak ve ense çevresinde doğal, makas geçişli veya düşük taper bırakmak başın yan siluetini yumuşatır ve yüzün daha dolgun, genç ve orantılı algılanmasını sağlar.'
+          },
+          {
+            badge: 'ADIM 3',
+            title: 'Mat Doku & Sea Salt Spray Şekillendirme',
+            svg: `<svg viewBox="0 0 320 200" class="h-full w-full" fill="none"><path d="M72 134C92 86 124 94 146 66C166 96 196 84 222 118C236 104 248 92 256 126" stroke="#fafafa" stroke-width="2.4" stroke-linecap="round"/><circle cx="112" cy="70" r="2.5" fill="#fafafa"/><circle cx="176" cy="52" r="2.5" fill="#fafafa"/><circle cx="228" cy="68" r="2.5" fill="#fafafa"/><text x="64" y="166" fill="#fafafa" font-size="9" font-weight="600" font-family="Inter,sans-serif">DENİZ TUZU SPREYİ + MAT KİL</text></svg>`,
+            text: 'Ağır jöleler veya ıslak görünümlü kremler saç tellerini birbirine yapıştırıp saçı söndürür ve seyrek gösterir. Duştan çıktıktan sonra hafif nemli saça deniz tuzu spreyi (sea salt spray) sıkıp parmaklarla/fönle doğal dalga vererek kurutmak, ardından az miktarda mat kil veya hacim pudrası kullanmak saçın gün boyu doğal dökümde kalmasını sağlar.'
           }
         ],
         warning: 'İpucu: Aşırı uzun ve düz perçem gözleri tamamen gölgelememelidir; kaşların hemen üstünde veya kenarında doğal çerçeve oluşturması en estetik sonucu verir.'
@@ -1455,39 +1076,32 @@
         id: 'shoelifts',
         title: 'Shoelifts',
         subtitle: 'Gizli Boy Yükseltici Tabanlık',
+        difficulty: 'Düşük',
+        duration: 'Anında',
+        roi: 'Çok Yüksek',
         target: 'Boy algısı ve vücut silueti (özellikle 170 cm / 5\'7 altı için öncelikli)',
         preview: 'Dışarıdan fark edilmeyen 2–4 cm gizli tabanlık ve kalın tabanlı ayakkabılarla orantılı +4–5 cm duruş kazanımı.',
         overviewSummary: 'Özellikle 170 cm (5\'7) altındaki kullanıcılar için en hızlı görsel algı artışı sağlayan araçlardan biridir. Doğru bilek yüksekliğinde ayakkabı ile birleştirildiğinde dışarıdan belli olmadan dengeli bir boy artışı sunar.',
-        svgCard: `
-          <svg viewBox="0 0 240 135" class="h-full w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M52 88H188L178 102H58L52 88Z" stroke="#52525b" stroke-width="1.3" />
-            <path d="M62 84H120L148 70L164 84" fill="#fafafa" fill-opacity="0.18" stroke="#fafafa" stroke-width="1.5" />
-            <line x1="176" y1="68" x2="176" y2="88" stroke="#fafafa" stroke-width="1.3" />
-            <text x="182" y="81" fill="#fafafa" font-size="8" font-family="Inter, sans-serif">+2-4cm</text>
-          </svg>`,
-        svgDetail: `
-          <svg viewBox="0 0 480 240" class="h-full w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M110 154H370L352 184H124L110 154Z" stroke="#71717a" stroke-width="1.8" />
-            <path d="M132 146H236L310 108L340 146" fill="#fafafa" fill-opacity="0.2" stroke="#fafafa" stroke-width="2" />
-            <line x1="358" y1="108" x2="358" y2="154" stroke="#fafafa" stroke-width="1.6" />
-            <line x1="350" y1="108" x2="366" y2="108" stroke="#fafafa" stroke-width="1.5" />
-            <line x1="350" y1="154" x2="366" y2="154" stroke="#fafafa" stroke-width="1.5" />
-            <text x="372" y="135" fill="#fafafa" font-size="11" font-weight="700" font-family="Inter, sans-serif">+2–4 CM</text>
-            <text x="148" y="208" fill="#a1a1aa" font-size="9.5" font-family="Inter, sans-serif">BİLEĞİ KAVRAYAN (HIGH-TOP / BOT) AYAKKABI İLE KULLANIM</text>
-          </svg>`,
-        sections: [
+        svgCard: `<svg viewBox="0 0 240 135" class="h-full w-full" fill="none"><path d="M52 88H188L178 102H58L52 88Z" stroke="#52525b" stroke-width="1.3"/><path d="M62 84H120L148 70L164 84" fill="#fafafa" fill-opacity="0.18" stroke="#fafafa" stroke-width="1.5"/><text x="182" y="81" fill="#fafafa" font-size="8" font-family="Inter,sans-serif">+2-4cm</text></svg>`,
+        svgDetail: `<svg viewBox="0 0 480 240" class="h-full w-full" fill="none"><path d="M110 154H370L352 184H124L110 154Z" stroke="#71717a" stroke-width="1.8"/><path d="M132 146H236L310 108L340 146" fill="#fafafa" fill-opacity="0.2" stroke="#fafafa" stroke-width="2"/><text x="372" y="135" fill="#fafafa" font-size="11" font-weight="700" font-family="Inter,sans-serif">+2–4 CM</text></svg>`,
+        steps: [
           {
-            title: '1. Kademeli Kullanım & Ayakkabı Seçimi',
-            items: [
-              'İlk hafta 2 cm ile başlayıp aşil tendonunun alışmasını sağlayın; ardından 3–4 cm seviyesine geçin.',
-              'Topuğun dışarıdan taşmaması için yüksek bilekli (high-top) sneaker, bot veya derin topuklu modeller tercih edin.'
-            ]
+            badge: 'ADIM 1',
+            title: '2–4 cm Tabanlık & Aşil Tendonu Açısı',
+            svg: `<svg viewBox="0 0 320 200" class="h-full w-full" fill="none"><path d="M66 142H254L242 162H78L66 142Z" stroke="#52525b" stroke-width="1.5"/><path d="M84 134H154L212 102L236 134" fill="#fafafa" fill-opacity="0.2" stroke="#fafafa" stroke-width="2"/><line x1="254" y1="102" x2="254" y2="134" stroke="#fafafa" stroke-width="1.5"/><text x="260" y="122" fill="#fafafa" font-size="9.5" font-weight="700" font-family="Inter,sans-serif">2–4 CM</text></svg>`,
+            text: 'Özellikle 170 cm (5\'7) altı kullanıcılar için oran ve duruş algısında hızlı geri dönüş sağlayan bir yöntemdir. Dışarıdan belli olmayan 2–4 cm arası iç tabanlıklar kullanıldığında bacak-gövde oranı ve ilk izlenim belirgin şekilde yukarı taşınır. İlk hafta 2 cm ile başlayarak ayak bileğinin ve aşil tendonunun yeni açıya alışmasını sağlayın.'
           },
           {
-            title: '2. Doğal Yürüyüş Mekanikleri',
-            items: [
-              'Adımlarınızı dik ve doğal atın; dizleri kırmadan yürümek dışarıdan fark edilme ihtimalini sıfıra indirir.'
-            ]
+            badge: 'ADIM 2',
+            title: 'High-Top Bilek Gizleme (Stealth)',
+            svg: `<svg viewBox="0 0 320 200" class="h-full w-full" fill="none"><path d="M90 156H246V122C212 120 198 106 196 58H126V126C106 130 92 140 90 156Z" stroke="#fafafa" stroke-width="2"/><line x1="126" y1="86" x2="196" y2="86" stroke="#a1a1aa" stroke-width="1.2" stroke-dasharray="3 2"/><text x="206" y="89" fill="#fafafa" font-size="8.5" font-weight="600" font-family="Inter,sans-serif">YÜKSEK BİLEK</text></svg>`,
+            text: 'Düşük bilekli ayakkabılara kalın tabanlık konulduğunda topuk ayakkabının arkasından yukarı fırlar ve yürürken çıkıyormuş gibi görünür. Bu yüzden bileği kavrayan (high-top) sneaker, bot veya arka topuk derinliği yüksek günlük modeller tercih edilmelidir.'
+          },
+          {
+            badge: 'ADIM 3',
+            title: 'Yürüyüş Mekaniği & Postür Dengesi',
+            svg: `<svg viewBox="0 0 320 200" class="h-full w-full" fill="none"><line x1="160" y1="28" x2="160" y2="170" stroke="#fafafa" stroke-width="2.4"/><circle cx="160" cy="28" r="6" fill="#09090b" stroke="#fafafa" stroke-width="2"/><line x1="130" y1="68" x2="190" y2="68" stroke="#fafafa" stroke-width="1.6"/><line x1="118" y1="170" x2="202" y2="170" stroke="#52525b" stroke-width="1.4"/><text x="88" y="188" fill="#fafafa" font-size="8.5" font-weight="600" font-family="Inter,sans-serif">DİK ADIM • MAX 4 CM GÜVENLİ</text></svg>`,
+            text: '5 cm üzeri sert tabanlıklar parmak ucunda yürüyormuş gibi bir görüntü oluşturur, diz/bel yükünü artırır ve ayak bileği burkulması riski doğurur. Maksimum doğallık ve rahatlık için 2–4 cm aralığında kalıp omuzları geride, başı dik tutmak gerekir.'
           }
         ],
         warning: 'Uyarı: 5 cm üzerindeki sert tabanlıklar yürüyüş açısını bozar, ayak bileği burkulması riskini artırır ve dışarıdan kolayca anlaşılır.'
@@ -1496,37 +1110,32 @@
         id: 'gymmaxxing',
         title: 'Gymmaxxing: Frame',
         subtitle: 'Omuz Genişliği, V-Sırt & Boyun',
+        difficulty: 'Orta',
+        duration: '12+ Hafta',
+        roi: 'Çok Yüksek',
         target: 'Biacromial omuz genişliği, V-taper oranı ve boyun kalınlığı',
         preview: 'Sadece kas kütlesi değil, görsel çerçeveyi (frame) büyüterek giysi duruşunu ve yüz-vücut oranını üst seviyeye taşıma.',
         overviewSummary: 'Geniş yan omuzlar (lateral delt), V-sırt (latissimus dorsi) ve orantılı bir boyun, hem ayakta duruşta hem de sade kıyafetlerle çok daha güçlü bir siluet oluşturur.',
-        svgCard: `
-          <svg viewBox="0 0 240 135" class="h-full w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M62 36H178L142 108H98L62 36Z" fill="#fafafa" fill-opacity="0.14" stroke="#fafafa" stroke-width="1.6" />
-            <line x1="62" y1="24" x2="178" y2="24" stroke="#a1a1aa" stroke-width="1.1" stroke-dasharray="3 2" />
-            <text x="92" y="19" fill="#fafafa" font-size="7.5" font-family="Inter, sans-serif">V-TAPER FRAME</text>
-          </svg>`,
-        svgDetail: `
-          <svg viewBox="0 0 480 240" class="h-full w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M126 62H354L282 196H198L126 62Z" fill="#fafafa" fill-opacity="0.16" stroke="#fafafa" stroke-width="2.2" />
-            <line x1="126" y1="42" x2="354" y2="42" stroke="#fafafa" stroke-width="1.4" stroke-dasharray="4 3" />
-            <text x="176" y="34" fill="#fafafa" font-size="10.5" font-weight="700" font-family="Inter, sans-serif">YAN OMUZ (BIACROMIAL)</text>
-            <line x1="198" y1="212" x2="282" y2="212" stroke="#a1a1aa" stroke-width="1.2" stroke-dasharray="3 2" />
-            <text x="206" y="228" fill="#a1a1aa" font-size="9.5" font-family="Inter, sans-serif">DAR BEL ORANI</text>
-          </svg>`,
-        sections: [
+        svgCard: `<svg viewBox="0 0 240 135" class="h-full w-full" fill="none"><path d="M62 36H178L142 108H98L62 36Z" fill="#fafafa" fill-opacity="0.14" stroke="#fafafa" stroke-width="1.6"/><text x="92" y="19" fill="#fafafa" font-size="7.5" font-family="Inter,sans-serif">V-TAPER FRAME</text></svg>`,
+        svgDetail: `<svg viewBox="0 0 480 240" class="h-full w-full" fill="none"><path d="M126 62H354L282 196H198L126 62Z" fill="#fafafa" fill-opacity="0.16" stroke="#fafafa" stroke-width="2.2"/><text x="176" y="34" fill="#fafafa" font-size="10.5" font-weight="700" font-family="Inter,sans-serif">YAN OMUZ (BIACROMIAL)</text></svg>`,
+        steps: [
           {
-            title: '1. Öncelikli Frame Hareketleri',
-            items: [
-              'Yan Omuz (Lateral Raises): Haftada 3–4 gün yüksek tekrar (12–20) ile yan deltoidi genişletin.',
-              'Üst Sırt (Barfiks / Lat Pulldown): Sırt kanatlarını açarak V-taper görünümünü hızla kurun.',
-              'Boyun (Neck Training): Haftada 2 gün düşük dirençle kontrollü fleksiyon/ekstansiyon uygulayın.'
-            ]
+            badge: 'ADIM 1',
+            title: 'Yan Omuz / Lateral Deltoid Biakromiyal Genişlik',
+            svg: `<svg viewBox="0 0 320 200" class="h-full w-full" fill="none"><path d="M76 74H244L214 134H106L76 74Z" stroke="#52525b" stroke-width="1.5"/><circle cx="76" cy="74" r="16" fill="#fafafa" fill-opacity="0.2" stroke="#fafafa" stroke-width="2"/><circle cx="244" cy="74" r="16" fill="#fafafa" fill-opacity="0.2" stroke="#fafafa" stroke-width="2"/><line x1="60" y1="42" x2="260" y2="42" stroke="#fafafa" stroke-width="1.2" stroke-dasharray="4 3"/><text x="108" y="34" fill="#fafafa" font-size="9" font-weight="700" font-family="Inter,sans-serif">BİAKROMİYAL GENİŞLİK</text></svg>`,
+            text: 'Frame maxxing\'in temel amacı sadece ağırlık kaldırmak değil, görsel üst vücut genişliğini artırmaktır. Yan omuz (lateral deltoid) hacmi omuz başlarını dışarı doğru genişleterek kıyafetlerin omuzda çok daha iyi durmasını sağlar. Haftada 3–4 gün, yüksek tekrar (12–20) ve sallanmadan kontrollü formda lateral raise (dambıl/kablo) çalışmak en etkili yaklaşımdır.'
           },
           {
-            title: '2. Denge & Estetik Oran',
-            items: [
-              'Aşırı trapez çalışmak omuzları eğimli ve dar gösterebilir; odağı her zaman yan omuz ve sırt genişliğinde tutun.'
-            ]
+            badge: 'ADIM 2',
+            title: 'V-Taper / Latissimus Dorsi',
+            svg: `<svg viewBox="0 0 320 200" class="h-full w-full" fill="none"><path d="M84 48H236L190 162H130L84 48Z" fill="#fafafa" fill-opacity="0.16" stroke="#fafafa" stroke-width="2.2"/><line x1="130" y1="176" x2="190" y2="176" stroke="#a1a1aa" stroke-width="1.2" stroke-dasharray="3 2"/><text x="132" y="191" fill="#fafafa" font-size="9" font-weight="600" font-family="Inter,sans-serif">DAR BEL / V-SIRT</text></svg>`,
+            text: 'Geniş omuzların görsel etkisini ikiye katlayan şey ince bir belle birleşen geniş sırt kanatlarıdır. Barfiks (pull-up) ve geniş tutuş lat pulldown hareketleriyle üst sırt genişletildiğinde vücut dışarıdan üçgen (V-taper) bir siluet kazanır.'
+          },
+          {
+            badge: 'ADIM 3',
+            title: 'Orantılı Boyun & Trapez Dengesi',
+            svg: `<svg viewBox="0 0 320 200" class="h-full w-full" fill="none"><rect x="134" y="42" width="52" height="72" rx="10" fill="#fafafa" fill-opacity="0.18" stroke="#fafafa" stroke-width="2"/><path d="M82 154L134 114H186L238 154" stroke="#a1a1aa" stroke-width="1.8" stroke-dasharray="4 3"/><text x="98" y="178" fill="#fafafa" font-size="9" font-weight="600" font-family="Inter,sans-serif">BOYUN HAFTADA 2 GÜN</text></svg>`,
+            text: 'Yüz ve çene genişliğinin vücutla güçlü bir bütünlük oluşturması için boyun kalınlığı kritik rol oynar. Haftada 2 gün, iyice ısındıktan sonra düşük dirençle kontrollü boyun fleksiyon/ekstansiyon çalışmaları eklenebilir. Aşırı ağır trapez (shrug) çalışmak omuzları eğimli ve dar gösterebileceği için odağı yan omuz ve üst sırt genişliğinde tutun.'
           }
         ],
         warning: 'Uyarı: Boyun çalışmasına asla ısınmadan ve ağır kiloyla başlamayın; kontrollü, düşük dirençli tekrarlarla ilerleyin.'
@@ -1535,71 +1144,66 @@
         id: 'voicemaxx',
         title: 'Deep Voicemaxx',
         subtitle: 'Yavaş Konuşma & Derin Rezonans',
+        difficulty: 'Düşük',
+        duration: '2–6 Hafta',
+        roi: 'Yüksek',
         target: 'Ses tonu derinliği, göğüs rezonansı ve konuşma temposu',
         preview: 'Konuşma hızını düşürüp diyafram nefesi ve rahat gırtlak pozisyonuyla daha tok, sakin ve otoriter bir ses tonu.',
         overviewSummary: 'Hızlı ve gırtlaktan konuşmak sesin tiz ve gergin çıkmasına neden olur. Diyaframdan nefes alıp tempoyu %20 yavaşlatmak ve dil kökünü rahat/geride konumlandırmak doğal rezonansı güçlendirir.',
-        svgCard: `
-          <svg viewBox="0 0 240 135" class="h-full w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M24 68 Q 48 30, 72 68 T 120 68 T 168 68 T 216 68" stroke="#fafafa" stroke-width="1.8" fill="none" />
-            <path d="M24 68 Q 48 50, 72 68 T 120 68 T 168 68 T 216 68" stroke="#52525b" stroke-width="1.1" stroke-dasharray="3 2" fill="none" />
-            <text x="64" y="110" fill="#a1a1aa" font-size="7.5" font-family="Inter, sans-serif">DERİN REZONANS &amp; TEMPO</text>
-          </svg>`,
-        svgDetail: `
-          <svg viewBox="0 0 480 240" class="h-full w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="44" y="42" width="392" height="156" rx="14" stroke="#27272a" stroke-width="1.5" />
-            <path d="M68 120 Q 112 52, 156 120 T 244 120 T 332 120 T 412 120" stroke="#fafafa" stroke-width="2.6" fill="none" />
-            <line x1="68" y1="120" x2="412" y2="120" stroke="#3f3f46" stroke-width="1" stroke-dasharray="4 4" />
-            <text x="86" y="176" fill="#fafafa" font-size="10" font-weight="600" font-family="Inter, sans-serif">DİYAFRAM NEFESİ • %20 DAHA YAVAŞ KONUŞMA • RAHAT GIRTLAK</text>
-          </svg>`,
-        sections: [
+        svgCard: `<svg viewBox="0 0 240 135" class="h-full w-full" fill="none"><path d="M24 68 Q 48 30, 72 68 T 120 68 T 168 68 T 216 68" stroke="#fafafa" stroke-width="1.8" fill="none"/><text x="64" y="110" fill="#a1a1aa" font-size="7.5" font-family="Inter,sans-serif">DERİN REZONANS &amp; TEMPO</text></svg>`,
+        svgDetail: `<svg viewBox="0 0 480 240" class="h-full w-full" fill="none"><path d="M68 120 Q 112 52, 156 120 T 244 120 T 332 120 T 412 120" stroke="#fafafa" stroke-width="2.6" fill="none"/><text x="86" y="176" fill="#fafafa" font-size="10" font-weight="600" font-family="Inter,sans-serif">DİYAFRAM • %20 YAVAŞ TEMPO</text></svg>`,
+        steps: [
           {
-            title: '1. Günlük Rezonans Alıştırması',
-            items: [
-              'Omuzları kaldırmadan karnınızı genişleterek diyafram nefesi alın.',
-              'Esnerken gırtlağın indiği o gevşek konumu konuşurken koruyun; zorlamayın.',
-              'Cümleler arasında acele etmeyip %20 daha yavaş ve net telaffuzla konuşun.'
-            ]
+            badge: 'ADIM 1',
+            title: 'Diyafram Nefesi & Karın Desteği',
+            svg: `<svg viewBox="0 0 320 200" class="h-full w-full" fill="none"><rect x="116" y="34" width="88" height="128" rx="22" stroke="#52525b" stroke-width="1.5"/><path d="M126 116C146 98 174 98 194 116" stroke="#fafafa" stroke-width="2.4"/><line x1="160" y1="126" x2="160" y2="152" stroke="#fafafa" stroke-width="1.8"/><text x="82" y="182" fill="#fafafa" font-size="9" font-weight="600" font-family="Inter,sans-serif">KARINDAN DERİN NEFES</text></svg>`,
+            text: 'Sığ ve göğüs üstünden alınan nefes sesin gergin, ince ve titrek çıkmasına neden olur. Konuşmaya başlamadan önce omuzları yukarı kaldırmadan, karnı yana ve öne doğru genişleterek derin diyafram nefesi almak sese güçlü ve stabil bir hava akışı sağlar.'
+          },
+          {
+            badge: 'ADIM 2',
+            title: 'Dil Kökü & Gırtlak (Larynx) İndirme',
+            svg: `<svg viewBox="0 0 320 200" class="h-full w-full" fill="none"><path d="M132 32C168 32 186 58 188 94L198 118L182 128V168" stroke="#52525b" stroke-width="1.6"/><circle cx="172" cy="142" r="8" fill="#fafafa" fill-opacity="0.22" stroke="#fafafa" stroke-width="2"/><line x1="172" y1="112" x2="172" y2="132" stroke="#fafafa" stroke-width="1.8"/><text x="206" y="146" fill="#fafafa" font-size="9" font-weight="600" font-family="Inter,sans-serif">RAHAT GIRTLAK</text></svg>`,
+            text: 'Hızlı ve burundan konuşulduğunda gırtlak yukarı kalkar ve ses tizleşir. Esnerken gırtlağın doğal olarak aşağı indiği rahat konumu hissedip konuşma sırasında bu gevşekliği korumak ve dil kökünü hafif geride/aşağıda tutmak daha tok bir rezonans üretir.'
+          },
+          {
+            badge: 'ADIM 3',
+            title: '%20 Yavaş Tempo & Göğüs Rezonansı',
+            svg: `<svg viewBox="0 0 320 200" class="h-full w-full" fill="none"><path d="M36 100 Q 72 42, 108 100 T 180 100 T 252 100 T 292 100" stroke="#fafafa" stroke-width="2.4" fill="none"/><line x1="36" y1="100" x2="292" y2="100" stroke="#3f3f46" stroke-width="1" stroke-dasharray="4 4"/><text x="72" y="156" fill="#fafafa" font-size="9" font-weight="600" font-family="Inter,sans-serif">%20 YAVAŞ • GÖĞÜS REZONANSI</text></svg>`,
+            text: 'Cümleleri acele etmeden, normal hızdan yaklaşık %20 daha yavaş ve kelimeler arasında kısa doğal duraklamalar bırakarak söylemek hem özgüvenli bir izlenim verir hem de sesin göğüs boşluğunda yankılanmasını (chest resonance) artırır.'
           }
         ],
-        warning: 'Uyarı: Sesi yapay olarak bastırıp gırtlağı sıkmak (vocal strain) ses tellerini yorar; derinlik zorlamayla değil gevşeme ile gelir.'
+        warning: 'Uyarı: Sesi yapay olarak bastırıp gırtlağı sıkmak (vocal strain) ses tellerini yorar; derinlik zorlamayla değil gevşeme ve nefes desteğiyle gelir.'
       },
       {
         id: 'eyebrow_minox',
         title: 'Minoxidil + Eyebrow Dye',
         subtitle: 'Kaş Yoğunluğu & Kontrast',
+        difficulty: 'Düşük',
+        duration: '1–12 Hafta',
+        roi: 'Yüksek',
         target: 'Kaş kalınlığı, düz-düşük kaş formu ve göz çevresi kontrastı',
         preview: 'Doğal saç tonuyla uyumlu kaş boyama ve hedefli kıl kökü desteğiyle bakış odağını doğrudan güçlendirme.',
         overviewSummary: 'Seyrek veya açık renkli kaşlar göz bölgesi kontrastını düşürür. Kaş yoğunluğunu ve rengini doğal sınırında koyulaştırmak yüzün en güçlü odak noktasını belirginleştirir.',
-        svgCard: `
-          <svg viewBox="0 0 240 135" class="h-full w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <line x1="48" y1="54" x2="108" y2="57" stroke="#fafafa" stroke-width="5" stroke-linecap="round" />
-            <line x1="192" y1="54" x2="132" y2="57" stroke="#fafafa" stroke-width="5" stroke-linecap="round" />
-            <ellipse cx="78" cy="76" rx="18" ry="8" stroke="#a1a1aa" stroke-width="1.3" />
-            <ellipse cx="162" cy="76" rx="18" ry="8" stroke="#a1a1aa" stroke-width="1.3" />
-            <text x="66" y="106" fill="#a1a1aa" font-size="7.5" font-family="Inter, sans-serif">YOĞUN &amp; DÜZ KAŞ</text>
-          </svg>`,
-        svgDetail: `
-          <svg viewBox="0 0 480 240" class="h-full w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <line x1="94" y1="92" x2="216" y2="98" stroke="#fafafa" stroke-width="9" stroke-linecap="round" />
-            <line x1="386" y1="92" x2="264" y2="98" stroke="#fafafa" stroke-width="9" stroke-linecap="round" />
-            <path d="M106 138C136 116 176 116 206 138C176 154 136 154 106 138Z" stroke="#a1a1aa" stroke-width="1.8" />
-            <path d="M274 138C304 116 344 116 374 138C344 154 304 154 274 138Z" stroke="#a1a1aa" stroke-width="1.8" />
-            <text x="116" y="196" fill="#fafafa" font-size="10" font-weight="600" font-family="Inter, sans-serif">DOĞAL SAÇ TONUYLA +1 TON KONTRAST UYUMU</text>
-          </svg>`,
-        sections: [
+        svgCard: `<svg viewBox="0 0 240 135" class="h-full w-full" fill="none"><line x1="48" y1="54" x2="108" y2="57" stroke="#fafafa" stroke-width="5" stroke-linecap="round"/><line x1="192" y1="54" x2="132" y2="57" stroke="#fafafa" stroke-width="5" stroke-linecap="round"/><ellipse cx="78" cy="76" rx="18" ry="8" stroke="#a1a1aa" stroke-width="1.3"/><ellipse cx="162" cy="76" rx="18" ry="8" stroke="#a1a1aa" stroke-width="1.3"/></svg>`,
+        svgDetail: `<svg viewBox="0 0 480 240" class="h-full w-full" fill="none"><line x1="94" y1="92" x2="216" y2="98" stroke="#fafafa" stroke-width="9" stroke-linecap="round"/><line x1="386" y1="92" x2="264" y2="98" stroke="#fafafa" stroke-width="9" stroke-linecap="round"/><text x="116" y="196" fill="#fafafa" font-size="10" font-weight="600" font-family="Inter,sans-serif">DOĞAL SAÇ TONUYLA +1 TON UYUM</text></svg>`,
+        steps: [
           {
-            title: '1. Kaş Boyama (Eyebrow Dye)',
-            items: [
-              'Doğal saç renginizle aynı tonda veya en fazla 1 ton koyu sakal/kaş boyası kullanın.',
-              'Ciltte leke kalmaması için kaş çevresine ince bir tabaka vazelin sürün ve süreyi aşmayın.'
-            ]
+            badge: 'ADIM 1',
+            title: 'Kaş Çerçevesi & Vazelin Bariyeri',
+            svg: `<svg viewBox="0 0 320 200" class="h-full w-full" fill="none"><rect x="64" y="68" width="192" height="58" rx="14" stroke="#a1a1aa" stroke-width="1.2" stroke-dasharray="4 3"/><line x1="86" y1="96" x2="234" y2="96" stroke="#fafafa" stroke-width="6" stroke-linecap="round"/><text x="80" y="156" fill="#fafafa" font-size="9" font-weight="600" font-family="Inter,sans-serif">ETRAFA İNCE VAZELİN BARİYERİ</text></svg>`,
+            text: 'Seyrek, dağınık veya açık renkli kaşlar göz çevresindeki keskin kontrastı azaltır. Boyama işleminden önce kaşın etrafındaki deriye (özellikle alt ve üst sınırlarına) ince bir tabaka vazelin sürülerek boyanın cilde taşması ve leke bırakması önlenir.'
           },
           {
-            title: '2. Minoxidil Uygulama Notları',
-            items: [
-              'Çok ince bir katman olarak kulak çubuğu yardımıyla yalnızca kaş çizgisine uygulanabilir.',
-              'Uygulamadan sonra ellerinizi mutlaka sabunla yıkayın; göze temasından kesinlikle kaçının.'
-            ]
+            badge: 'ADIM 2',
+            title: '1 Ton Koyu Kaş Boyası Uygulaması',
+            svg: `<svg viewBox="0 0 320 200" class="h-full w-full" fill="none"><line x1="56" y1="88" x2="146" y2="92" stroke="#fafafa" stroke-width="8" stroke-linecap="round"/><line x1="264" y1="88" x2="174" y2="92" stroke="#fafafa" stroke-width="8" stroke-linecap="round"/><text x="82" y="148" fill="#fafafa" font-size="9" font-weight="600" font-family="Inter,sans-serif">SAÇ TONUYLA MAX +1 TON • 3–5 DK</text></svg>`,
+            text: 'Doğal saç renginden aşırı koyu veya siyah boya kullanmak yapay ve sert bir görüntü yaratır. Saç rengiyle aynı tonda veya en fazla 1 ton koyu özel kaş/sakal boyası tercih edilmeli, ince fırçayla sadece kıllara sürülüp kutudaki önerilen kısa süre (3–5 dakika) sonunda silinmelidir.'
+          },
+          {
+            badge: 'ADIM 3',
+            title: 'İnce Minoxidil & Göz Güvenliği',
+            svg: `<svg viewBox="0 0 320 200" class="h-full w-full" fill="none"><line x1="76" y1="74" x2="244" y2="74" stroke="#fafafa" stroke-width="5" stroke-linecap="round"/><path d="M96 124C128 96 192 96 224 124C192 146 128 146 96 124Z" stroke="#a1a1aa" stroke-width="1.6"/><text x="78" y="172" fill="#fafafa" font-size="9" font-weight="600" font-family="Inter,sans-serif">GÖZLE TEMAS ETMEZ • ELLERİ YIKA</text></svg>`,
+            text: 'Boşlukları doldurmak için kıl köklerine kulak çubuğuyla çok ince bir katman olarak uygulanabilir. Minoxidil bir ilaçtır; gözle kesinlikle temas etmemeli, uygulama sonrası eller iyice yıkanmalıdır. Ciltte aşırı kuruluk veya kızarıklık görülürse kullanım sıklığını azaltın veya bırakın.'
           }
         ],
         warning: 'Uyarı: Minoxidil bir ilaçtır; cilt kuruluğu, kaşıntı veya istenmeyen bölgelerde tüylenme yapabilir. Herhangi bir hassasiyette kullanımı bırakın.'
@@ -1608,30 +1212,32 @@
         id: 'hardchewing',
         title: 'Hard Chewing',
         subtitle: 'Sert Çiğneme / Masseter Direnci',
+        difficulty: 'Orta',
+        duration: '8–16 Hafta',
+        roi: 'Orta–Yüksek',
         target: 'Alt yüz genişliği (bigonial width) ve çene köşesi kas dolgunluğu',
         preview: 'Haftalık kontrollü direnç antrenmanı ile masseter kaslarını geliştirip daha köşeli bir çene çerçevesi elde etme.',
         overviewSummary: 'Hammer Method ile benzer biyomekanik temelde çalışır; orta-sert sakız veya aparatlarla çift taraflı eşit direnç uygulayarak çene köşesini güçlendirir.',
-        svgCard: `
-          <svg viewBox="0 0 240 135" class="h-full w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M84 22H156V70L142 104L120 116L98 104L84 70V22Z" stroke="#52525b" stroke-width="1.3" />
-            <rect x="86" y="64" width="14" height="28" rx="4" fill="#fafafa" fill-opacity="0.22" stroke="#fafafa" stroke-width="1.5" />
-            <rect x="140" y="64" width="14" height="28" rx="4" fill="#fafafa" fill-opacity="0.22" stroke="#fafafa" stroke-width="1.5" />
-            <text x="72" y="128" fill="#a1a1aa" font-size="7.5" font-family="Inter, sans-serif">HAFTADA 2–3 GÜN</text>
-          </svg>`,
-        svgDetail: `
-          <svg viewBox="0 0 480 240" class="h-full w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M174 30H306V118L278 184L240 206L202 184L174 118V30Z" stroke="#71717a" stroke-width="1.6" />
-            <rect x="178" y="110" width="26" height="54" rx="8" fill="#fafafa" fill-opacity="0.22" stroke="#fafafa" stroke-width="2" />
-            <rect x="276" y="110" width="26" height="54" rx="8" fill="#fafafa" fill-opacity="0.22" stroke="#fafafa" stroke-width="2" />
-            <text x="150" y="226" fill="#fafafa" font-size="10" font-weight="600" font-family="Inter, sans-serif">SAĞ VE SOL EŞİT SÜRE • 48 SAAT DİNLENME</text>
-          </svg>`,
-        sections: [
+        svgCard: `<svg viewBox="0 0 240 135" class="h-full w-full" fill="none"><path d="M84 22H156V70L142 104L120 116L98 104L84 70V22Z" stroke="#52525b" stroke-width="1.3"/><rect x="86" y="64" width="14" height="28" rx="4" fill="#fafafa" fill-opacity="0.22" stroke="#fafafa" stroke-width="1.5"/><rect x="140" y="64" width="14" height="28" rx="4" fill="#fafafa" fill-opacity="0.22" stroke="#fafafa" stroke-width="1.5"/></svg>`,
+        svgDetail: `<svg viewBox="0 0 480 240" class="h-full w-full" fill="none"><path d="M174 30H306V118L278 184L240 206L202 184L174 118V30Z" stroke="#71717a" stroke-width="1.6"/><rect x="178" y="110" width="26" height="54" rx="8" fill="#fafafa" fill-opacity="0.22" stroke="#fafafa" stroke-width="2"/><rect x="276" y="110" width="26" height="54" rx="8" fill="#fafafa" fill-opacity="0.22" stroke="#fafafa" stroke-width="2"/></svg>`,
+        steps: [
           {
-            title: '1. Program & Tempo',
-            items: [
-              'Haftada yalnızca 2–3 gün, toplam 10–15 dakika uygulayın.',
-              'Sağ ve sol tarafta birebir eşit süre çiğneyin; yavaş ve kontrollü sıkış yapın.'
-            ]
+            badge: 'ADIM 1',
+            title: 'Arka Azı Dişleri & Masseter Kası',
+            svg: `<svg viewBox="0 0 320 200" class="h-full w-full" fill="none"><path d="M104 34H216V102L196 154L160 172L124 154L104 102V34Z" stroke="#52525b" stroke-width="1.4"/><rect x="108" y="96" width="20" height="44" rx="5" fill="#fafafa" fill-opacity="0.22" stroke="#fafafa" stroke-width="2"/><rect x="192" y="96" width="20" height="44" rx="5" fill="#fafafa" fill-opacity="0.22" stroke="#fafafa" stroke-width="2"/><text x="22" y="122" fill="#fafafa" font-size="9" font-weight="600" font-family="Inter,sans-serif">MASSETER</text><text x="224" y="122" fill="#fafafa" font-size="9" font-weight="600" font-family="Inter,sans-serif">ARKA AZILAR</text></svg>`,
+            text: 'Hard chewing\'de amaç ön dişlerle değil, doğrudan arka azı dişleri (molars) üzerinden dengeli baskı üreterek alt çenenin iki yanındaki masseter kasını çalıştırmaktır. Yeterli ve kontrollü dirençle çiğnemek, zamanla alt yüz genişliğini (bigonial width) ve çene köşesi dolgunluğunu destekler. Orta-sertlikte şekersiz sakız ile haftada 2–3 gün, 10–15 dakika başlayın.'
+          },
+          {
+            badge: 'ADIM 2',
+            title: 'Elmacık Kemiği / Zigomatik & Şakak Bağlantısı',
+            svg: `<svg viewBox="0 0 320 200" class="h-full w-full" fill="none"><ellipse cx="160" cy="100" rx="64" ry="76" stroke="#52525b" stroke-width="1.4"/><path d="M108 62C122 52 134 74 128 96" stroke="#fafafa" stroke-width="2.4"/><path d="M212 62C198 52 186 74 192 96" stroke="#fafafa" stroke-width="2.4"/><circle cx="118" cy="102" r="5" fill="#fafafa"/><circle cx="202" cy="102" r="5" fill="#fafafa"/><text x="22" y="72" fill="#fafafa" font-size="8.5" font-weight="600" font-family="Inter,sans-serif">TEMPORALİS</text><text x="220" y="106" fill="#fafafa" font-size="8.5" font-weight="600" font-family="Inter,sans-serif">ZİGOMATİK</text></svg>`,
+            text: 'Aşırı sert ve hızlı çiğneme yapıldığında yük yalnızca masseter\'de kalmaz; yukarı doğru elmacık kemiği (zigomatik yay) ve şakak kası (temporalis) bölgesine de gerilim bindirir. Bu yüzden çiğneme sırasında çene yavaş ve kontrollü sıkılmalı, yüz kasları kasılmadan sadece arka azılarda ritmik baskı tutulmalıdır.'
+          },
+          {
+            badge: 'ADIM 3',
+            title: 'Çene Ucu Simetrisi & TMJ Eklem Güvenliği',
+            svg: `<svg viewBox="0 0 320 200" class="h-full w-full" fill="none"><line x1="160" y1="22" x2="160" y2="176" stroke="#3f3f46" stroke-width="1.2" stroke-dasharray="4 4"/><circle cx="106" cy="96" r="8" stroke="#fafafa" stroke-width="2"/><circle cx="214" cy="96" r="8" stroke="#fafafa" stroke-width="2"/><circle cx="160" cy="166" r="6" fill="#fafafa"/><text x="16" y="100" fill="#fafafa" font-size="8.5" font-weight="600" font-family="Inter,sans-serif">TMJ EKLEMİ</text><text x="116" y="190" fill="#fafafa" font-size="8.5" font-weight="600" font-family="Inter,sans-serif">ÇENE UCU SİMETRİSİ</text></svg>`,
+            text: 'Tek taraflı çiğnemek çene ucunun ve alt yüzün bir tarafının daha kalın gelişmesine (asimetriye) yol açar. Sağ ve sol tarafta birebir eşit süre çiğnenmelidir. Çene ekleminde (TMJ) tıklama, ağrı, kilitlenme veya kulak önünde hassasiyet başlarsa egzersiz derhal bırakılmalıdır.'
           }
         ],
         warning: 'Kritik TMJ Uyarısı: Çene ekleminde tıklama sesi, kilitlenme, ağrı veya baş ağrısı başlarsa derhal bırakın.'
@@ -1640,30 +1246,32 @@
         id: 'jutting_squinting',
         title: 'Jutting Chin + Squinting',
         subtitle: 'Kamera Önü Pozisyonlama',
+        difficulty: 'Düşük',
+        duration: 'Anında',
+        roi: 'Orta',
         target: 'Kısa süreli fotoğraf/kamera açısında çene hattı ve göz keskinliği',
         preview: 'Hafif çene ileri hizalaması ve mikro alt göz kapağı kaldırma (squinching) ile fotoğraflarda daha net ve keskin ifade.',
         overviewSummary: 'Fotoğraf ve kamera önünde abartmadan uygulanan mikro pozisyonlama teknikleri, çene altı dokuyu gerer ve bakışlara daha odaklı bir görünüm kazandırır.',
-        svgCard: `
-          <svg viewBox="0 0 240 135" class="h-full w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M92 22C118 22 132 36 134 56L144 76L134 84L138 100H94" stroke="#fafafa" stroke-width="1.5" />
-            <line x1="140" y1="92" x2="162" y2="92" stroke="#fafafa" stroke-width="1.4" />
-            <polygon points="166,92 158,88 158,96" fill="#fafafa" />
-            <text x="68" y="120" fill="#a1a1aa" font-size="7.5" font-family="Inter, sans-serif">SUBTLE FORWARD</text>
-          </svg>`,
-        svgDetail: `
-          <svg viewBox="0 0 480 240" class="h-full w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M196 34C244 34 270 60 274 96L294 134L276 148L282 182H196" stroke="#fafafa" stroke-width="2" />
-            <line x1="286" y1="168" x2="342" y2="168" stroke="#fafafa" stroke-width="2" />
-            <polygon points="350,168 338,161 338,175" fill="#fafafa" />
-            <text x="150" y="216" fill="#fafafa" font-size="10" font-weight="600" font-family="Inter, sans-serif">ALT GÖZ KAPAĞI %10–15 YUKARI • MİKRO ÇENE İLERİ</text>
-          </svg>`,
-        sections: [
+        svgCard: `<svg viewBox="0 0 240 135" class="h-full w-full" fill="none"><path d="M92 22C118 22 132 36 134 56L144 76L134 84L138 100H94" stroke="#fafafa" stroke-width="1.5"/><line x1="140" y1="92" x2="162" y2="92" stroke="#fafafa" stroke-width="1.4"/></svg>`,
+        svgDetail: `<svg viewBox="0 0 480 240" class="h-full w-full" fill="none"><path d="M196 34C244 34 270 60 274 96L294 134L276 148L282 182H196" stroke="#fafafa" stroke-width="2"/><line x1="286" y1="168" x2="342" y2="168" stroke="#fafafa" stroke-width="2"/></svg>`,
+        steps: [
           {
-            title: '1. Kamera Önü Mikro Teknik',
-            items: [
-              'Başı öne uzatırken boynu dik tutun ve çene ucunu abartmadan çok hafif ileri alın.',
-              'Gözleri tamamen kısmak yerine yalnızca alt göz kapağını %10–15 yukarı kaldırın (squinching).'
-            ]
+            badge: 'ADIM 1',
+            title: 'Hafif Çene İleri & Boyun Hattı',
+            svg: `<svg viewBox="0 0 320 200" class="h-full w-full" fill="none"><path d="M116 32C154 32 178 56 180 92L194 118L182 130L188 158H116" stroke="#fafafa" stroke-width="2"/><line x1="192" y1="146" x2="246" y2="146" stroke="#fafafa" stroke-width="2"/><polygon points="254,146 242,140 242,152" fill="#fafafa"/><text x="192" y="132" fill="#fafafa" font-size="8.5" font-weight="600" font-family="Inter,sans-serif">MİKRO İLERİ</text></svg>`,
+            text: 'Baş ve boyun dik tutulurken çene ucu çok hafif (abartmadan) ileri ve aşağı hizalandığında çene altındaki deri gerilir ve çene hattı yandan daha keskin okunur.'
+          },
+          {
+            badge: 'ADIM 2',
+            title: 'Alt Göz Kapağı Squinching (%10–15)',
+            svg: `<svg viewBox="0 0 320 200" class="h-full w-full" fill="none"><path d="M64 98C96 68 136 68 168 98C136 116 96 116 64 98Z" stroke="#a1a1aa" stroke-width="1.6"/><path d="M72 104C100 94 132 94 160 104" stroke="#fafafa" stroke-width="2.4"/><line x1="116" y1="126" x2="116" y2="104" stroke="#fafafa" stroke-width="1.8"/><text x="182" y="102" fill="#fafafa" font-size="9" font-weight="600" font-family="Inter,sans-serif">+%10–15 YUKARI</text></svg>`,
+            text: 'Gözleri tamamen kısmak (squinting) sahte ve zorlama bir ifade yaratır. Bunun yerine yalnızca alt göz kapağını %10–15 oranında hafifçe yukarı kaldırarak (squinching) daha odaklı ve keskin bir bakış elde edilir.'
+          },
+          {
+            badge: 'ADIM 3',
+            title: '45° Işık Açısı & Doğal Duruş',
+            svg: `<svg viewBox="0 0 320 200" class="h-full w-full" fill="none"><circle cx="72" cy="52" r="14" stroke="#fafafa" stroke-width="1.6"/><line x1="86" y1="62" x2="152" y2="104" stroke="#fafafa" stroke-width="1.4" stroke-dasharray="4 3"/><ellipse cx="182" cy="116" rx="44" ry="56" stroke="#a1a1aa" stroke-width="1.6"/><text x="18" y="34" fill="#fafafa" font-size="8.5" font-weight="600" font-family="Inter,sans-serif">45° IŞIK KAYNAĞI</text></svg>`,
+            text: 'Göz hizasının biraz yukarısından veya 45 derece yandan gelen yumuşak ışık elmacık kemiği ve çene altı gölgesini belirginleştirir. Günlük konuşmalarda sürekli çene itmek yapay görüneceğinden yalnızca kamera karşısında mikro düzeyde uygulanmalıdır.'
           }
         ],
         warning: 'Uyarı: Günlük hayatta abartılı şekilde yapmak gergin ve yapay görünür; yalnızca doğal ışıkta/kamerada mikro düzeyde kullanın.'
@@ -1672,104 +1280,307 @@
         id: 'fashion_clean',
         title: 'Fashion: Temiz & Uyumlu',
         subtitle: 'Tailored Fit & Nötr Tonlar',
+        difficulty: 'Düşük',
+        duration: 'Anında',
+        roi: 'Yüksek',
         target: 'Genel siluet, omuz genişliği vurgusu ve bakım algısı',
         preview: 'Abartılı trendler yerine yeni, temiz, vücuda tam oturan ve monokrom/nötr tonlarda sade parçalarla yüksek ilk izlenim.',
-        overviewSummary: 'Temiz, ütülü, omuz dikişi tam oturan ve nötr tonlarda (siyah, beyaz, gri, lacivert) kombinlenmiş sade parçalar omuz-bel oranını vurgular ve bakım algısını anında yükseltir.',
-        svgCard: `
-          <svg viewBox="0 0 240 135" class="h-full w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M84 30L106 20H134L156 30L170 52L152 60V114H88V60L70 52L84 30Z" fill="#fafafa" fill-opacity="0.14" stroke="#fafafa" stroke-width="1.5" />
-            <text x="72" y="128" fill="#a1a1aa" font-size="7.5" font-family="Inter, sans-serif">CLEAN &amp; TAILORED</text>
-          </svg>`,
-        svgDetail: `
-          <svg viewBox="0 0 480 240" class="h-full w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M174 44L214 26H266L306 44L334 86L298 100V204H182V100L146 86L174 44Z" fill="#fafafa" fill-opacity="0.14" stroke="#fafafa" stroke-width="2" />
-            <text x="150" y="226" fill="#fafafa" font-size="10" font-weight="600" font-family="Inter, sans-serif">OMUZ DİKİŞİ TAM OTURAN • NÖTR MONOKROM TONLAR</text>
-          </svg>`,
-        sections: [
+        overviewSummary: 'Temiz, ütülü, omuz dikişi tam oturan ve nötr tonlarda (siyah, beyaz, gri, lacivert) kombinlenmiş sade parçalar omuz-bel oranını vurgular.',
+        svgCard: `<svg viewBox="0 0 240 135" class="h-full w-full" fill="none"><path d="M84 30L106 20H134L156 30L170 52L152 60V114H88V60L70 52L84 30Z" fill="#fafafa" fill-opacity="0.14" stroke="#fafafa" stroke-width="1.5"/></svg>`,
+        svgDetail: `<svg viewBox="0 0 480 240" class="h-full w-full" fill="none"><path d="M174 44L214 26H266L306 44L334 86L298 100V204H182V100L146 86L174 44Z" fill="#fafafa" fill-opacity="0.14" stroke="#fafafa" stroke-width="2"/></svg>`,
+        steps: [
           {
-            title: '1. Temel Gardırop İlkeleri',
-            items: [
-              'Büyük logolu ve abartılı parçalar yerine sade, düz ve kaliteli kumaşlı ürünler seçin.',
-              'Omuz dikişleri tam omuz başında bitmeli; ayakkabı ve üst giyim her zaman temiz ve yıpranmamış olmalıdır.'
-            ]
+            badge: 'ADIM 1',
+            title: 'Tam Omuz Dikişi / Tailored Fit',
+            svg: `<svg viewBox="0 0 320 200" class="h-full w-full" fill="none"><path d="M98 48L134 32H186L222 48L244 82L218 94V166H102V94L76 82L98 48Z" stroke="#fafafa" stroke-width="1.8"/><circle cx="98" cy="48" r="5" fill="#fafafa"/><circle cx="222" cy="48" r="5" fill="#fafafa"/><text x="16" y="42" fill="#fafafa" font-size="8.5" font-weight="600" font-family="Inter,sans-serif">OMUZ DİKİŞİ</text></svg>`,
+            text: 'Giyimdeki en hızlı seviye atlama pahalı marka logoları değil, kıyafetin vücut oranlarına tam oturmasıdır. Tişört, gömlek ve ceketlerde omuz dikişleri tam omuz başının bittiği noktada durmalıdır.'
+          },
+          {
+            badge: 'ADIM 2',
+            title: 'Monokrom / Nötr Renk Uyumu',
+            svg: `<svg viewBox="0 0 320 200" class="h-full w-full" fill="none"><rect x="44" y="64" width="52" height="72" rx="8" fill="#09090b" stroke="#52525b" stroke-width="1.5"/><rect x="108" y="64" width="52" height="72" rx="8" fill="#27272a" stroke="#71717a" stroke-width="1.5"/><rect x="172" y="64" width="52" height="72" rx="8" fill="#a1a1aa" stroke="#d4d4d8" stroke-width="1.5"/><rect x="236" y="64" width="52" height="72" rx="8" fill="#fafafa"/><text x="86" y="164" fill="#fafafa" font-size="9" font-weight="600" font-family="Inter,sans-serif">SİYAH • GRİ • BEYAZ • LACİVERT</text></svg>`,
+            text: 'Göz yoran büyük baskılar veya aşırı renkli kombinler yerine siyah, beyaz, gri, lacivert ve toprak tonları gibi sade ve nötr renkler kullanmak dikkati doğrudan yüze ve genel siluete taşır.'
+          },
+          {
+            badge: 'ADIM 3',
+            title: 'Pantolon Dökümü & Temiz Ayakkabı',
+            svg: `<svg viewBox="0 0 320 200" class="h-full w-full" fill="none"><path d="M116 32H204L194 148H166L160 88L154 148H126L116 32Z" stroke="#fafafa" stroke-width="1.8"/><rect x="114" y="156" width="44" height="18" rx="4" fill="#fafafa" fill-opacity="0.2" stroke="#fafafa" stroke-width="1.4"/><rect x="164" y="156" width="44" height="18" rx="4" fill="#fafafa" fill-opacity="0.2" stroke="#fafafa" stroke-width="1.4"/></svg>`,
+            text: 'Pantolon paçalarının ayakkabı üzerinde yığılmadan temiz bitmesi boyu daha uzun ve orantılı gösterir. Ayakkabıların ve üst giysilerin her zaman temiz, ütülü ve yıpranmamış olması genel bakım algısını belirgin şekilde yükseltir.'
           }
         ],
-        warning: 'İpucu: Yeni, temiz ve ütülü tek bir siyah/beyaz tişört ile düzgün kesim pantolon, karmaşık ve pahalı kombinlerden daha güçlü görünür.'
+        warning: 'İpucu: Yeni, temiz ve ütülü tek bir siyah/beyaz tişört ile düzgün kesim pantolon, karmaşık kombinlerden daha güçlü görünür.'
       },
       {
         id: 'color_lenses',
         title: 'Color Contact Lenses',
         subtitle: 'Doğal Göz Rengi Desteği',
+        difficulty: 'Düşük',
+        duration: 'Anında',
+        roi: 'Orta',
         target: 'Göz kontrastı ve doğal ışık yansıması',
         preview: 'Sahte mavi tonlar yerine cilt ve saç tonuyla uyumlu doğal açık kahverengi, ela veya bal tonlarıyla kontrast artırma.',
         overviewSummary: 'Koyu ten/saç kontrastına sahip kişilerde aşırı açık mavi lensler yapay (fraud) durur. En yüksek estetik uyumu şeffaf kenarlı doğal açık kahverengi veya ela tonları verir.',
-        svgCard: `
-          <svg viewBox="0 0 240 135" class="h-full w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M46 68C72 36 168 36 194 68C168 100 72 100 46 68Z" stroke="#a1a1aa" stroke-width="1.5" />
-            <circle cx="120" cy="68" r="20" stroke="#fafafa" stroke-width="1.8" />
-            <circle cx="120" cy="68" r="8" fill="#fafafa" />
-            <text x="68" y="118" fill="#a1a1aa" font-size="7.5" font-family="Inter, sans-serif">AÇIK KAHVE / ELA</text>
-          </svg>`,
-        svgDetail: `
-          <svg viewBox="0 0 480 240" class="h-full w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M88 120C140 56 340 56 392 120C340 184 140 184 88 120Z" stroke="#a1a1aa" stroke-width="2" />
-            <circle cx="240" cy="120" r="40" stroke="#fafafa" stroke-width="2.4" />
-            <circle cx="240" cy="120" r="16" fill="#fafafa" />
-            <text x="130" y="216" fill="#fafafa" font-size="10" font-weight="600" font-family="Inter, sans-serif">DOĞAL LİMBAL RİNG • HİJYENİK GÜNLÜK KULLANIM</text>
-          </svg>`,
-        sections: [
+        svgCard: `<svg viewBox="0 0 240 135" class="h-full w-full" fill="none"><path d="M46 68C72 36 168 36 194 68C168 100 72 100 46 68Z" stroke="#a1a1aa" stroke-width="1.5"/><circle cx="120" cy="68" r="20" stroke="#fafafa" stroke-width="1.8"/><circle cx="120" cy="68" r="8" fill="#fafafa"/></svg>`,
+        svgDetail: `<svg viewBox="0 0 480 240" class="h-full w-full" fill="none"><path d="M88 120C140 56 340 56 392 120C340 184 140 184 88 120Z" stroke="#a1a1aa" stroke-width="2"/><circle cx="240" cy="120" r="40" stroke="#fafafa" stroke-width="2.4"/><circle cx="240" cy="120" r="16" fill="#fafafa"/></svg>`,
+        steps: [
           {
-            title: '1. Doğal Ton & Hijyen',
-            items: [
-              'Koyu göz/cilt tonunuz varsa mavi/yeşil yerine açık kahverengi veya ela tonlarını tercih edin.',
-              'Lensle asla uyumayın ve günlük solüsyon hijyenini aksatmayın.'
-            ]
+            badge: 'ADIM 1',
+            title: 'Doğal Kontrast — Açık Kahverengi / Ela / Bal',
+            svg: `<svg viewBox="0 0 320 200" class="h-full w-full" fill="none"><circle cx="160" cy="96" r="46" stroke="#fafafa" stroke-width="2"/><circle cx="160" cy="96" r="22" fill="#fafafa" fill-opacity="0.22" stroke="#fafafa" stroke-width="1.4"/><text x="86" y="170" fill="#fafafa" font-size="9" font-weight="600" font-family="Inter,sans-serif">AÇIK KAHVE / ELA / BAL</text></svg>`,
+            text: 'Koyu göz ve sıcak cilt tonuna sahip kişilerde aşırı parlak mavi lensler yapay (fraud) durur ve ters etki yaratır. En doğal ve yüksek estetik uyumu genellikle açık kahverengi, bal veya ela tonları verir.'
+          },
+          {
+            badge: 'ADIM 2',
+            title: 'Yumuşak Limbal Ring & Çap Seçimi',
+            svg: `<svg viewBox="0 0 320 200" class="h-full w-full" fill="none"><circle cx="160" cy="96" r="48" stroke="#71717a" stroke-width="4" stroke-dasharray="4 2"/><circle cx="160" cy="96" r="36" stroke="#fafafa" stroke-width="1.8"/><text x="90" y="172" fill="#fafafa" font-size="9" font-weight="600" font-family="Inter,sans-serif">DOĞAL GEÇİŞLİ KENAR</text></svg>`,
+            text: 'İrisin dış çevresindeki halkanın (limbal ring) yumuşak ve doğal geçişli olması, lens çapının göz bebeğiyle uyumlu seçilmesi yakından bakıldığında bile yapay durmamasını sağlar.'
+          },
+          {
+            badge: 'ADIM 3',
+            title: 'Hijyen & Solüsyon Rutini',
+            svg: `<svg viewBox="0 0 320 200" class="h-full w-full" fill="none"><rect x="128" y="42" width="64" height="106" rx="12" stroke="#fafafa" stroke-width="2"/><line x1="128" y1="78" x2="192" y2="78" stroke="#a1a1aa" stroke-width="1.4"/><text x="88" y="174" fill="#fafafa" font-size="9" font-weight="600" font-family="Inter,sans-serif">TAZE SOLÜSYON • UYUNMAZ</text></svg>`,
+            text: 'Lensler her kullanımda taze solüsyonla temizlenmeli ve lensle kesinlikle uyunmamalıdır. Gözde kuruluk, kızarıklık veya batma oluşursa hemen çıkarılmalı ve göz doktoruna danışılmalıdır.'
           }
         ],
         warning: 'Sağlık Uyarısı: Göz kuruluğu, batma veya kızarıklık hissederseniz lensi hemen çıkarıp bir göz doktoruna danışın.'
       },
       {
-        id: 'teeth_eyelash',
-        title: 'Teeth Whitening & Lash',
-        subtitle: 'Diş Beyazlatma & Kirpik Kıvırma',
-        target: 'Gülüş kontrastı ve göz açıklığı/kirpik çerçevesi',
-        preview: 'Hassasiyet yapmayan diş beyazlatma ve hafif kirpik kıvırma ile gülüşte ve bakışlarda anında temiz kontrast.',
-        overviewSummary: 'Parlak, doğal beyaz dişler gülüşte sağlıklı bir ilk izlenim bırakır. Düz veya aşağı bakan kirpikleri hafifçe kıvırmak ise gözleri daha açık, dinlenmiş ve keskin gösterir.',
-        svgCard: `
-          <svg viewBox="0 0 240 135" class="h-full w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="64" y="34" width="112" height="24" rx="8" stroke="#fafafa" stroke-width="1.5" />
-            <line x1="88" y1="34" x2="88" y2="58" stroke="#52525b" stroke-width="1" />
-            <line x1="110" y1="34" x2="110" y2="58" stroke="#52525b" stroke-width="1" />
-            <line x1="130" y1="34" x2="130" y2="58" stroke="#52525b" stroke-width="1" />
-            <line x1="152" y1="34" x2="152" y2="58" stroke="#52525b" stroke-width="1" />
-            <path d="M74 96C94 74 146 74 166 96" stroke="#fafafa" stroke-width="1.6" />
-            <text x="58" y="118" fill="#a1a1aa" font-size="7.5" font-family="Inter, sans-serif">BEYAZLATMA &amp; KIVIRMA</text>
-          </svg>`,
-        svgDetail: `
-          <svg viewBox="0 0 480 240" class="h-full w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="116" y="54" width="248" height="52" rx="14" stroke="#fafafa" stroke-width="2" />
-            <line x1="166" y1="54" x2="166" y2="106" stroke="#71717a" stroke-width="1.2" />
-            <line x1="216" y1="54" x2="216" y2="106" stroke="#71717a" stroke-width="1.2" />
-            <line x1="264" y1="54" x2="264" y2="106" stroke="#71717a" stroke-width="1.2" />
-            <line x1="314" y1="54" x2="314" y2="106" stroke="#71717a" stroke-width="1.2" />
-            <path d="M138 176C184 128 296 128 342 176" stroke="#fafafa" stroke-width="2.4" />
-            <text x="128" y="214" fill="#fafafa" font-size="10" font-weight="600" font-family="Inter, sans-serif">DÜZENLİ BAKIM • 5–8 SN NAZİK KİRPİK KIVIRMA</text>
-          </svg>`,
-        sections: [
+        id: 'teeth_whitening',
+        title: 'Teeth Whitening',
+        subtitle: 'Diş Beyazlatma & Gülüş Kontrastı',
+        difficulty: 'Düşük',
+        duration: '1–2 Hafta',
+        roi: 'Yüksek',
+        target: 'Gülüş kontrastı ve ağız hijyeni algısı',
+        preview: 'Hassasiyet yapmayan kontrollü beyazlatma ve dil temizleyici ile gülüşte anında temiz kontrast.',
+        overviewSummary: 'Sararmış dişler yüzdeki en net bakımsızlık göstergelerinden biridir. Düzenli hijyen ve kontrollü beyazlatma kürü gülüş estetiğini hızla yukarı taşır.',
+        svgCard: `<svg viewBox="0 0 240 135" class="h-full w-full" fill="none"><rect x="64" y="48" width="112" height="34" rx="10" stroke="#fafafa" stroke-width="1.6"/><line x1="92" y1="48" x2="92" y2="82" stroke="#52525b" stroke-width="1.2"/><line x1="120" y1="48" x2="120" y2="82" stroke="#52525b" stroke-width="1.2"/><line x1="148" y1="48" x2="148" y2="82" stroke="#52525b" stroke-width="1.2"/></svg>`,
+        svgDetail: `<svg viewBox="0 0 480 240" class="h-full w-full" fill="none"><rect x="116" y="84" width="248" height="68" rx="18" stroke="#fafafa" stroke-width="2.2"/><line x1="178" y1="84" x2="178" y2="152" stroke="#71717a" stroke-width="1.4"/><line x1="240" y1="84" x2="240" y2="152" stroke="#71717a" stroke-width="1.4"/><line x1="302" y1="84" x2="302" y2="152" stroke="#71717a" stroke-width="1.4"/></svg>`,
+        steps: [
           {
-            title: '1. Diş Beyazlatma',
-            items: [
-              'Düzenli fırçalama + dil temizleyici + hassasiyet yapmayan beyazlatıcı bant/jel (yılda 1–2 kür).'
-            ]
+            badge: 'ADIM 1',
+            title: 'Temel Hijyen & Dil Temizleyici',
+            svg: `<svg viewBox="0 0 320 200" class="h-full w-full" fill="none"><path d="M92 64H228V116C228 144 198 158 160 158C122 158 92 144 92 116V64Z" stroke="#fafafa" stroke-width="2"/><text x="78" y="182" fill="#fafafa" font-size="9" font-weight="600" font-family="Inter,sans-serif">FIRÇA + DİŞ İPİ + DİL TEMİZLEYİCİ</text></svg>`,
+            text: 'Düzenli fırçalama ve diş ipine ek olarak sabahları dil temizleyici (tongue scraper) kullanmak ağız içi görünümünü ve hijyeni anında iyileştirir.'
           },
           {
-            title: '2. Kirpik Kıvırma (Eyelash Curling)',
-            items: [
-              'Temiz ve kuru kirpiği dipten uca doğru 5–8 saniye nazik baskıyla kıvırın; maskara olmadan da doğal etki verir.'
-            ]
+            badge: 'ADIM 2',
+            title: 'Kontrollü Beyazlatıcı Bant / Jel',
+            svg: `<svg viewBox="0 0 320 200" class="h-full w-full" fill="none"><rect x="64" y="72" width="192" height="46" rx="12" fill="#fafafa" fill-opacity="0.16" stroke="#fafafa" stroke-width="2"/><line x1="112" y1="72" x2="112" y2="118" stroke="#71717a" stroke-width="1.2"/><line x1="160" y1="72" x2="160" y2="118" stroke="#71717a" stroke-width="1.2"/><line x1="208" y1="72" x2="208" y2="118" stroke="#71717a" stroke-width="1.2"/><text x="90" y="152" fill="#fafafa" font-size="9" font-weight="600" font-family="Inter,sans-serif">YILDA 1–2 KONTROLLÜ KÜR</text></svg>`,
+            text: 'Aşındırıcı karbonat veya limon gibi mineye zarar veren yöntemler yerine, hassasiyet yapmayan güvenilir beyazlatıcı bant veya jel ürünleri yılda 1–2 kontrollü kür halinde kullanılabilir.'
+          },
+          {
+            badge: 'ADIM 3',
+            title: 'Renklendirici İçeceklerden Koruma',
+            svg: `<svg viewBox="0 0 320 200" class="h-full w-full" fill="none"><path d="M126 52H194L184 148H136L126 52Z" stroke="#a1a1aa" stroke-width="1.8"/><line x1="176" y1="28" x2="154" y2="132" stroke="#fafafa" stroke-width="2"/><text x="72" y="176" fill="#fafafa" font-size="9" font-weight="600" font-family="Inter,sans-serif">SONRASINDA SU İLE ÇALKALA</text></svg>`,
+            text: 'Kahve, çay ve kola gibi diş minesini lekeleyen içeceklerden sonra ağızı suyla çalkalamak (veya pipet kullanmak) elde edilen beyazlığın uzun süre korunmasına yardımcı olur.'
           }
         ],
-        warning: 'Uyarı: Aşırı aşındırıcı karbonat/limon karışımları diş minesine zarar verir. Kirpik kıvırıcıyı ıslak veya çekerek kullanmayın.'
+        warning: 'Uyarı: Karbonat ve limon karışımları diş minesini aşındırır; hassasiyet oluşursa beyazlatıcı bantlara ara verin.'
+      },
+      {
+        id: 'eyelash_curling',
+        title: 'Eyelash Curling',
+        subtitle: 'Kirpik Kıvırma & Göz Açıklığı',
+        difficulty: 'Düşük',
+        duration: 'Anında',
+        roi: 'Orta',
+        target: 'Göz açıklığı ve üst göz kapağı çerçevesi',
+        preview: 'Düz veya aşağı bakan kirpikleri nazikçe kıvırarak maskarasız doğal, dinlenmiş ve keskin bir bakış.',
+        overviewSummary: 'Düz veya aşağı doğru bakan kirpikler göz kapağının üzerinde gölge oluşturarak gözü daha küçük ve uykulu gösterir. 5–8 saniyelik nazik kıvırma gözü anında açar.',
+        svgCard: `<svg viewBox="0 0 240 135" class="h-full w-full" fill="none"><path d="M64 84C92 48 148 48 176 84" stroke="#fafafa" stroke-width="2"/><path d="M72 84L64 62M98 66L92 44M120 60V38M142 66L148 44M168 84L176 62" stroke="#fafafa" stroke-width="1.4"/></svg>`,
+        svgDetail: `<svg viewBox="0 0 480 240" class="h-full w-full" fill="none"><path d="M128 148C184 76 296 76 352 148" stroke="#fafafa" stroke-width="2.6"/><path d="M144 148L128 104M196 112L184 68M240 100V56M284 112L296 68M336 148L352 104" stroke="#fafafa" stroke-width="1.8"/></svg>`,
+        steps: [
+          {
+            badge: 'ADIM 1',
+            title: 'Temiz & Kuru Kirpik Hazırlığı',
+            svg: `<svg viewBox="0 0 320 200" class="h-full w-full" fill="none"><path d="M76 112C116 86 204 86 244 112" stroke="#a1a1aa" stroke-width="2"/><text x="86" y="152" fill="#fafafa" font-size="9" font-weight="600" font-family="Inter,sans-serif">TEMİZ &amp; TAMAMEN KURU</text></svg>`,
+            text: 'Düz veya aşağı doğru bakan kirpikler göz kapağının üzerinde gölge oluşturarak gözü daha küçük ve uykulu gösterir. Kıvırma işlemi mutlaka kirpikler tamamen temiz ve kuruyken yapılmalıdır.'
+          },
+          {
+            badge: 'ADIM 2',
+            title: 'Dipten Uca 5–8 Saniye Kıvırma',
+            svg: `<svg viewBox="0 0 320 200" class="h-full w-full" fill="none"><path d="M78 134C116 74 204 74 242 134" stroke="#fafafa" stroke-width="2.4"/><line x1="160" y1="68" x2="160" y2="38" stroke="#fafafa" stroke-width="1.8"/><text x="86" y="168" fill="#fafafa" font-size="9" font-weight="600" font-family="Inter,sans-serif">5–8 SN NAZİK SABİT BASKI</text></svg>`,
+            text: 'Kirpik kıvırıcıyı göz kapağına sıkıştırmadan kirpik dibine yerleştirip 5–8 saniye hafif ve sabit baskı uygulayın. Daha doğal bir eğim için ortada ve uçta 2–3 saniyelik ikinci bir yumuşak baskı eklenebilir.'
+          },
+          {
+            badge: 'ADIM 3',
+            title: 'Doğal Göz Açıklığı & Işık',
+            svg: `<svg viewBox="0 0 320 200" class="h-full w-full" fill="none"><path d="M76 108C112 68 208 68 244 108C208 134 112 134 76 108Z" stroke="#fafafa" stroke-width="2"/><circle cx="160" cy="102" r="14" fill="#fafafa" fill-opacity="0.22" stroke="#fafafa" stroke-width="1.6"/></svg>`,
+            text: 'Maskara veya herhangi bir boya kullanmadan sadece kıvrılan kirpikler bile ışığın göze daha net girmesini sağlayarak bakışı daha canlı ve keskin gösterir.'
+          }
+        ],
+        warning: 'Uyarı: Kirpik kıvırıcıyı asla ıslak kirpikte veya çekerek kullanmayın; kirpik kırılmasına yol açar.'
+      },
+      {
+        id: 'hammer',
+        title: 'Hammer Method',
+        subtitle: 'Çene & Postür Farkındalığı',
+        difficulty: 'Düşük',
+        duration: 'Sürekli',
+        roi: 'Orta',
+        target: 'Nötr çene postürü ve eklem sağlığı',
+        preview: 'Diş sıkmayı bırakma ve baş-kulak hizasını koruyarak çene altı dokuyu doğal biçimde toparlama.',
+        overviewSummary: 'Gün içinde nötr diş aralığını ve dik baş postürünü korumak, eklemlere zarar vermeden alt yüz siluetini toparlar.',
+        svgCard: `<svg viewBox="0 0 240 135" class="h-full w-full" fill="none"><path d="M84 22H156V70L142 104L120 116L98 104L84 70V22Z" stroke="#fafafa" stroke-width="1.6"/></svg>`,
+        svgDetail: `<svg viewBox="0 0 480 240" class="h-full w-full" fill="none"><path d="M178 30H302V116L278 182L240 206L202 182L178 116V30Z" stroke="#fafafa" stroke-width="2"/></svg>`,
+        steps: [
+          {
+            badge: 'ADIM 1',
+            title: 'Nötr Diş Aralığı & Gevşek Çene',
+            svg: `<svg viewBox="0 0 320 200" class="h-full w-full" fill="none"><rect x="96" y="64" width="128" height="22" rx="6" stroke="#fafafa" stroke-width="1.8"/><rect x="96" y="102" width="128" height="22" rx="6" stroke="#fafafa" stroke-width="1.8"/><text x="108" y="156" fill="#fafafa" font-size="9" font-weight="600" font-family="Inter,sans-serif">1–2 MM ARALIK • SIKMA</text></svg>`,
+            text: 'Gün içinde stres anlarında dişleri sıkmak (bruksizm) hem eklemleri yorar hem yüzü kasar. Dişlerin hafif aralık (1–2 mm), dudakların kapalı ve çene kaslarının gevşek olduğu nötr pozisyonu koruyun.'
+          },
+          {
+            badge: 'ADIM 2',
+            title: 'Kulak–Omuz Baş Hizası',
+            svg: `<svg viewBox="0 0 320 200" class="h-full w-full" fill="none"><line x1="160" y1="24" x2="160" y2="176" stroke="#fafafa" stroke-width="1.6" stroke-dasharray="4 3"/><circle cx="160" cy="56" r="14" stroke="#fafafa" stroke-width="2"/><rect x="132" y="132" width="56" height="22" rx="6" stroke="#fafafa" stroke-width="1.8"/></svg>`,
+            text: 'Başın sürekli öne düşmesi (forward head posture) çene altı dokuyu katlayarak gıdı varmış gibi bir görüntü oluşturur. Kulak hizasının omuz hizasıyla aynı dikey çizgide tutulması alt yüz siluetini anında toparlar.'
+          },
+          {
+            badge: 'ADIM 3',
+            title: 'Güvenlik & Darbeden Kaçınma',
+            svg: `<svg viewBox="0 0 320 200" class="h-full w-full" fill="none"><circle cx="160" cy="96" r="46" stroke="#fafafa" stroke-width="2"/><line x1="128" y1="64" x2="192" y2="128" stroke="#fafafa" stroke-width="2.4"/><text x="86" y="172" fill="#fafafa" font-size="9" font-weight="600" font-family="Inter,sans-serif">DARBE / VURMA KESİNLİKLE YOK</text></svg>`,
+            text: 'Fiziksel darbe veya sert cisimlerle kemiklere vurmak (bone smashing) kırık, asimetri ve kalıcı sinir/eklem hasarı riski taşır; gerçek gelişim kontrollü postür, yağ oranı ve kas dengesiyle sağlanır.'
+          }
+        ],
+        warning: 'Kritik Uyarı: Kemiklere darbe uygulamak kesinlikle tehlikelidir ve kalıcı yüz asimetrisine yol açar.'
+      },
+      {
+        id: 'mewing',
+        title: 'Mewing & Chin Tuck',
+        subtitle: 'Dil Duruşu & Boyun Hizalaması',
+        difficulty: 'Düşük',
+        duration: 'Sürekli',
+        roi: 'Yüksek',
+        target: 'Çene altı yumuşak doku (submental line) ve baş-boyun postürü',
+        preview: 'Doğru dil postürü ve boyun hizalama ile çene altı dokuyu toparlayıp profil netliğini artırma.',
+        overviewSummary: 'Dilin arka kısmını yumuşak damağa yaslamak ve başı öne eğik postürden kurtarmak, yan profilde çene altı sarkmasını anında toparlar.',
+        svgCard: `<svg viewBox="0 0 240 135" class="h-full w-full" fill="none"><path d="M98 18C122 18 136 32 138 54L146 72L136 78L134 94C134 102 126 108 114 108H92V120" stroke="#71717a" stroke-width="1.5"/><path d="M98 62C112 58 124 62 132 70" stroke="#fafafa" stroke-width="2"/></svg>`,
+        svgDetail: `<svg viewBox="0 0 480 240" class="h-full w-full" fill="none"><path d="M210 26C254 26 282 54 286 94L302 126L282 136L278 164C278 182 264 194 242 194H198V220" stroke="#71717a" stroke-width="2"/><path d="M206 106C232 96 258 104 274 118" stroke="#fafafa" stroke-width="3"/></svg>`,
+        steps: [
+          {
+            badge: 'ADIM 1',
+            title: 'Dil Kökü & Yumuşak Damak Teması',
+            svg: `<svg viewBox="0 0 320 200" class="h-full w-full" fill="none"><path d="M126 42C164 42 186 64 188 98L198 122L180 134" stroke="#52525b" stroke-width="1.6"/><path d="M122 104C144 92 166 96 180 110" stroke="#fafafa" stroke-width="3"/><line x1="150" y1="132" x2="150" y2="104" stroke="#fafafa" stroke-width="1.8"/><text x="196" y="106" fill="#fafafa" font-size="8.5" font-weight="600" font-family="Inter,sans-serif">YUMUŞAK DAMAK</text></svg>`,
+            text: 'Sadece dil ucunu değil, özellikle dilin arka üçte birlik kısmını (dil kökü) damağa nazikçe yaslayıp yaymak (“NG” sesi tekniği) çene altı yumuşak dokuyu yukarı doğru toplar.'
+          },
+          {
+            badge: 'ADIM 2',
+            title: 'Servikal Omurga & Chin Tuck Hizası',
+            svg: `<svg viewBox="0 0 320 200" class="h-full w-full" fill="none"><line x1="132" y1="24" x2="132" y2="176" stroke="#3f3f46" stroke-width="1.2" stroke-dasharray="4 4"/><line x1="186" y1="112" x2="140" y2="112" stroke="#fafafa" stroke-width="2.4"/><polygon points="132,112 144,106 144,118" fill="#fafafa"/><text x="192" y="116" fill="#fafafa" font-size="9" font-weight="600" font-family="Inter,sans-serif">GERİYE HİZALA</text></svg>`,
+            text: 'Çeneyi aşağı eğmeden yatay olarak hafifçe geriye çekip (chin tuck) boyun arkasını uzatmak duruşu düzeltir ve yan profilden çene-boyun açısını belirginleştirir.'
+          },
+          {
+            badge: 'ADIM 3',
+            title: 'Dudak Mühürü & Burun Solunumu',
+            svg: `<svg viewBox="0 0 320 200" class="h-full w-full" fill="none"><path d="M104 96H216" stroke="#fafafa" stroke-width="3" stroke-linecap="round"/><text x="84" y="142" fill="#fafafa" font-size="9" font-weight="600" font-family="Inter,sans-serif">DUDAKLAR KAPALI • BURUN SOLUNUMU</text></svg>`,
+            text: 'Ağızdan nefes almak zamanla yüzün daha uzun ve alt çenenin geride görünmesine katkıda bulunur. Gün boyu ve uykuda dudaklar kapalı, burun solunumu alışkanlığı sürdürülmelidir.'
+          }
+        ],
+        warning: 'Gerçekçi Beklenti: Yetişkinlerde kemik yapısı mucizevi şekilde değişmez; ancak doğru postür gıdı altı dokuyu anında toparlar.'
+      },
+      {
+        id: 'debloat',
+        title: 'Vücut Yağı & Ödem Kontrolü',
+        subtitle: 'Yüz Konturu Netliği (Debloating)',
+        difficulty: 'Düşük',
+        duration: '3–7 Gün',
+        roi: 'Çok Yüksek',
+        target: 'Elmacık kemiği görünürlüğü ve çene hattı keskinliği',
+        preview: 'En yüksek görsel geri dönüş (ROI) sağlayan adım: elmacık ve çene hattını en hızlı belirginleştirme.',
+        overviewSummary: 'Sodyum-potasyum dengesi ve su kontrolü birkaç günde gözle görülür netlik sağlar.',
+        svgCard: `<svg viewBox="0 0 240 135" class="h-full w-full" fill="none"><polyline points="62,92 98,78 134,58 178,40" stroke="#fafafa" stroke-width="2"/></svg>`,
+        svgDetail: `<svg viewBox="0 0 480 240" class="h-full w-full" fill="none"><path d="M104 152 Q 190 128, 250 96 T 376 66" stroke="#fafafa" stroke-width="3" fill="none"/></svg>`,
+        steps: [
+          {
+            badge: 'ADIM 1',
+            title: '2.5–3 L Su & Tuz Dengesi',
+            svg: `<svg viewBox="0 0 320 200" class="h-full w-full" fill="none"><path d="M160 44C160 44 120 96 120 124C120 146 138 164 160 164C182 164 200 146 200 124C200 96 160 44 160 44Z" stroke="#fafafa" stroke-width="2.2"/><text x="112" y="186" fill="#fafafa" font-size="9" font-weight="600" font-family="Inter,sans-serif">2.5–3 LİTRELİK DENGE</text></svg>`,
+            text: 'Yeterli su içilmediğinde vücut savunma mekanizması olarak suyu tutar ve ilk şişen bölgelerden biri yüz olur. Günde 2.5–3 litre su içmek ödemi hızla atar.'
+          },
+          {
+            badge: 'ADIM 2',
+            title: 'Akşam Karbonhidrat / Şeker Kontrolü',
+            svg: `<svg viewBox="0 0 320 200" class="h-full w-full" fill="none"><circle cx="160" cy="96" r="44" stroke="#fafafa" stroke-width="2"/><path d="M160 52V96L190 114" stroke="#fafafa" stroke-width="2.2"/><text x="86" y="170" fill="#fafafa" font-size="9" font-weight="600" font-family="Inter,sans-serif">YATMADAN 3 SAAT ÖNCE KES</text></svg>`,
+            text: 'Yatmadan hemen önce tüketilen yüksek tuzlu ve şekerli yiyecekler sabah yüzün ve göz kapaklarının şiş uyanmasına yol açar. Akşam öğününü daha hafif ve protein ağırlıklı tutun.'
+          },
+          {
+            badge: 'ADIM 3',
+            title: 'Sırtüstü Uyku & Lenfatik Drenaj',
+            svg: `<svg viewBox="0 0 320 200" class="h-full w-full" fill="none"><rect x="64" y="112" width="192" height="24" rx="8" stroke="#52525b" stroke-width="1.6"/><path d="M84 112L126 92H144L144 112" fill="#fafafa" fill-opacity="0.2" stroke="#fafafa" stroke-width="1.8"/><text x="82" y="164" fill="#fafafa" font-size="9" font-weight="600" font-family="Inter,sans-serif">SIRTÜSTÜ &amp; HAFİF YÜKSEK YASTIK</text></svg>`,
+            text: 'Yüzüstü veya tek tarafa yatarak uyumak hem yüz ödemi hem de uzun vadede ince çizgi asimetrisi oluşturabilir. Sırtüstü ve hafif yüksek yastıkla uyumak sıvının yüzde birikmesini azaltır.'
+          }
+        ],
+        warning: 'Önemli Not: Aşırı susuz kalmak ödemi azaltmaz; aksine vücudun su tutma refleksini tetikler.'
+      },
+      {
+        id: 'framing',
+        title: 'Saç & Kaş Çerçevelemesi',
+        subtitle: 'Üst & Alt Yüz Dengesi (Framing)',
+        difficulty: 'Düşük',
+        duration: 'Anında',
+        roi: 'Yüksek',
+        target: 'Yüz üçlüleri dengesi ve göz-kaş kontrastı',
+        preview: 'Yüz şekli ve alın oranına uygun saç kesimi ve kaş formuyla genel uyumu yukarı taşıma.',
+        overviewSummary: 'Doğru saç kesimi uzun alın veya dar çene algısını dengeleyebilir; düz ve doğal yoğunluktaki kaşlar bakış odağını güçlendirir.',
+        svgCard: `<svg viewBox="0 0 240 135" class="h-full w-full" fill="none"><rect x="78" y="20" width="84" height="96" rx="22" stroke="#52525b" stroke-width="1.4"/><line x1="94" y1="60" x2="114" y2="61" stroke="#fafafa" stroke-width="2.4"/><line x1="146" y1="60" x2="126" y2="61" stroke="#fafafa" stroke-width="2.4"/></svg>`,
+        svgDetail: `<svg viewBox="0 0 480 240" class="h-full w-full" fill="none"><path d="M180 78C180 42 204 28 240 28C276 28 300 42 300 78V148L278 190L240 208L202 190L180 148V78Z" stroke="#71717a" stroke-width="1.8"/></svg>`,
+        steps: [
+          {
+            badge: 'ADIM 1',
+            title: 'Yüz Tipine Göre Kesim Seçimi',
+            svg: `<svg viewBox="0 0 320 200" class="h-full w-full" fill="none"><ellipse cx="160" cy="100" rx="58" ry="72" stroke="#fafafa" stroke-width="1.8"/><line x1="88" y1="74" x2="232" y2="74" stroke="#a1a1aa" stroke-width="1.2" stroke-dasharray="3 3"/><line x1="88" y1="126" x2="232" y2="126" stroke="#a1a1aa" stroke-width="1.2" stroke-dasharray="3 3"/></svg>`,
+            text: 'Kare, oval, uzun veya yuvarlak yüz tiplerinin her biri farklı saç hacmi dengesi ister. Amaç, zayıf kalan bölgeyi destekleyip güçlü kemik hatlarını ortaya çıkaran çerçeveyi seçmektir.'
+          },
+          {
+            badge: 'ADIM 2',
+            title: 'Kaş Altı Temizliği & Düz Form',
+            svg: `<svg viewBox="0 0 320 200" class="h-full w-full" fill="none"><line x1="68" y1="96" x2="148" y2="96" stroke="#fafafa" stroke-width="6" stroke-linecap="round"/><line x1="252" y1="96" x2="172" y2="96" stroke="#fafafa" stroke-width="6" stroke-linecap="round"/><text x="90" y="142" fill="#fafafa" font-size="9" font-weight="600" font-family="Inter,sans-serif">ORTA VE DAĞINIK KILLARI AL</text></svg>`,
+            text: 'İki kaş ortasındaki ve göz kapağına taşan dağınık kılları düzenli temizlemek göz çevresini ferahlatır; doğal kalınlığı inceltmeden hafif düz ve dengeli bir çizgi korumak daha keskin bir ifade verir.'
+          },
+          {
+            badge: 'ADIM 3',
+            title: '3–4 Haftada Bir Bakım Döngüsü',
+            svg: `<svg viewBox="0 0 320 200" class="h-full w-full" fill="none"><rect x="76" y="54" width="168" height="96" rx="12" stroke="#fafafa" stroke-width="1.8"/><text x="96" y="110" fill="#fafafa" font-size="14" font-weight="800" font-family="Inter,sans-serif">HER 3–4 HAFTA</text></svg>`,
+            text: 'Saç kesiminin formunu kaybetmemesi için 3–4 haftada bir ense ve yan toparlama yapılması görünümü her zaman taze tutar.'
+          }
+        ],
+        warning: 'İpucu: Aşırı yüksek alın ve ince kaş birleşimi yüz kontrastını düşürür.'
+      },
+      {
+        id: 'height',
+        title: 'Boy Uzatma & Postür Optimizasyonu',
+        subtitle: 'Omurga Dekompresyonu & GH Desteği',
+        difficulty: 'Düşük–Orta',
+        duration: '4–12 Hafta',
+        roi: 'Yüksek',
+        target: 'Omurga hizası, pelvik eğim (APT) ve potansiyel dik duruş kazanımı',
+        preview: 'Omurga dekompresyonu ve postür düzeltme ile 2–5 cm arası daha uzun ve dik bir duruş.',
+        overviewSummary: 'Yetişkinlerde omurgayı rahatlatmak ve pelvik eğimi (APT) düzeltmek 2–5 cm arası görünür/postürel boy artışı sağlar.',
+        svgCard: `<svg viewBox="0 0 240 135" class="h-full w-full" fill="none"><line x1="132" y1="24" x2="132" y2="112" stroke="#fafafa" stroke-width="2"/><text x="148" y="70" fill="#fafafa" font-size="7.5" font-family="Inter,sans-serif">+2-5 cm</text></svg>`,
+        svgDetail: `<svg viewBox="0 0 480 240" class="h-full w-full" fill="none"><line x1="258" y1="30" x2="258" y2="204" stroke="#fafafa" stroke-width="3"/></svg>`,
+        steps: [
+          {
+            badge: 'ADIM 1',
+            title: 'Dead Hang / Omurga Dekompresyonu',
+            svg: `<svg viewBox="0 0 320 200" class="h-full w-full" fill="none"><line x1="64" y1="38" x2="256" y2="38" stroke="#fafafa" stroke-width="4"/><line x1="160" y1="38" x2="160" y2="162" stroke="#fafafa" stroke-width="2.2"/><text x="86" y="186" fill="#fafafa" font-size="9" font-weight="600" font-family="Inter,sans-serif">3 SET × 30–60 SN ASILMA</text></svg>`,
+            text: 'Gün boyu masa başında oturmak omurlar arasındaki diskleri sıkıştırarak boyun 1–2 cm kısa görünmesine neden olabilir. Düzenli barfiks asılması (dead hang) omurgayı rahatlatıp doğal dikliğe döndürür.'
+          },
+          {
+            badge: 'ADIM 2',
+            title: 'Pelvik Tilt (Bel Çukuru) Düzeltmesi',
+            svg: `<svg viewBox="0 0 320 200" class="h-full w-full" fill="none"><path d="M138 38C118 76 156 112 138 158" stroke="#52525b" stroke-width="2" stroke-dasharray="4 3"/><line x1="186" y1="38" x2="186" y2="158" stroke="#fafafa" stroke-width="2.6"/><text x="88" y="184" fill="#fafafa" font-size="9" font-weight="600" font-family="Inter,sans-serif">GLUTE BRIDGE + PLANK</text></svg>`,
+            text: 'Aşırı bel çukuru (anterior pelvic tilt) göbeği öne çıkarır ve dikey boy kaybına yol açar. Karın (core) ve kalça kaslarını güçlendirip kalça fleksörlerini esnetmek duruşu hizalar.'
+          },
+          {
+            badge: 'ADIM 3',
+            title: 'Omuz & Baş Konumu',
+            svg: `<svg viewBox="0 0 320 200" class="h-full w-full" fill="none"><circle cx="160" cy="48" r="14" stroke="#fafafa" stroke-width="2"/><line x1="108" y1="88" x2="212" y2="88" stroke="#fafafa" stroke-width="2.4"/><line x1="160" y1="62" x2="160" y2="166" stroke="#fafafa" stroke-width="2"/></svg>`,
+            text: 'Yuvarlanmış omuzları geriye alıp göğsü hafif açmak hem omuz genişliğini daha belirgin gösterir hem de duruş boyunu anında yükseltir.'
+          }
+        ],
+        warning: 'Gerçekçi Beklenti: Epifiz plakları kapandıktan sonra kemik boyu uzamaz; ancak postür düzeltmeyle 2–5 cm daha dik görünülür.'
       }
     ];
 
@@ -2070,40 +1881,46 @@
       window.closeOverviewModal();
       document.getElementById('guideModalTitle').textContent = guide.title;
       document.getElementById('guideModalSubtitle').textContent = guide.subtitle;
-      document.getElementById('guideModalDiagram').innerHTML = guide.svgDetail;
-      document.getElementById('detailMetaDifficulty').textContent = guide.difficulty || 'Orta';
-      document.getElementById('detailMetaDuration').textContent = guide.duration || '4–12 Hafta';
-      document.getElementById('detailMetaRoi').textContent = guide.roi || 'Yüksek';
-      document.getElementById('detailMetaTarget').textContent = guide.target;
 
       const mechHtml = `
         <div class="rounded-xl border border-[#27272a] bg-[#09090b] p-4 sm:p-5">
-          <h4 class="text-xs font-bold uppercase tracking-wider text-zinc-400">Biyomekanik / Estetik Mekanizma</h4>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-zinc-400">Biyomekanik Özet</span>
+            <span class="text-[11px] text-zinc-400">Zorluk: <strong class="text-[#fafafa]">${guide.difficulty || 'Orta'}</strong> • Süre: <strong class="text-[#fafafa]">${guide.duration || '4–12 Hafta'}</strong> • ROI: <strong class="text-[#fafafa]">${guide.roi || 'Yüksek'}</strong></span>
+          </div>
           <p class="mt-2 text-xs leading-relaxed text-zinc-200 sm:text-sm">${guide.overviewSummary}</p>
         </div>
       `;
 
-      const bodyHtml =
-        mechHtml +
-        guide.sections
-          .map(
-            (sec) => `
-            <div class="rounded-xl border border-[#27272a] bg-[#09090b] p-4 sm:p-5">
-              <h4 class="text-xs font-bold text-[#fafafa] sm:text-sm">${sec.title}</h4>
-              <ul class="mt-2.5 space-y-2 text-zinc-300">
-                ${sec.items.map((item) => `<li class="flex items-start gap-2.5"><span class="mt-0.5 text-zinc-500">•</span><span>${item}</span></li>`).join('')}
-              </ul>
-            </div>`
-          )
-          .join('') +
-        `
-          <div class="rounded-xl border border-red-500/30 bg-red-500/5 p-4 sm:p-5">
-            <h4 class="text-xs font-bold uppercase tracking-wider text-red-400">Kritik Güvenlik &amp; Sağlık Uyarısı</h4>
-            <p class="mt-1.5 text-xs leading-relaxed text-zinc-200">${guide.warning}</p>
-          </div>
-        `;
+      const stepsList = Array.isArray(guide.steps) ? guide.steps : [];
+      const stepsHtml = stepsList
+        .map(
+          (step) => `
+          <div class="grid gap-5 rounded-2xl border border-[#27272a] bg-[#09090b] p-4 sm:p-5 lg:grid-cols-12 lg:items-center">
+            <div class="lg:col-span-5">
+              <div class="flex aspect-[16/10] w-full items-center justify-center overflow-hidden rounded-xl border border-[#27272a] bg-[#18181b]/60 p-3" style="background-image: linear-gradient(to right, rgba(39,39,42,0.45) 1px, transparent 1px), linear-gradient(to bottom, rgba(39,39,42,0.45) 1px, transparent 1px); background-size: 20px 20px;">
+                ${step.svg}
+              </div>
+            </div>
+            <div class="lg:col-span-7 space-y-2.5">
+              <span class="inline-flex items-center rounded-md border border-[#fafafa] bg-[#fafafa] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#09090b]">
+                ${step.badge}
+              </span>
+              <h4 class="text-sm font-bold text-[#fafafa] sm:text-base">${step.title}</h4>
+              <p class="text-xs leading-relaxed text-zinc-300 sm:text-sm">${step.text}</p>
+            </div>
+          </div>`
+        )
+        .join('');
 
-      document.getElementById('guideModalBody').innerHTML = bodyHtml;
+      const warningHtml = `
+        <div class="rounded-xl border border-red-500/30 bg-red-500/5 p-4 sm:p-5">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-red-400">Kritik Güvenlik &amp; Sağlık Uyarısı</h4>
+          <p class="mt-1.5 text-xs leading-relaxed text-zinc-200">${guide.warning}</p>
+        </div>
+      `;
+
+      document.getElementById('guideModalBody').innerHTML = mechHtml + stepsHtml + warningHtml;
       const modal = document.getElementById('guideDetailModal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
